@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pip's Playground</title>
-<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 4, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi and Malay. Children colour twelve pictures, drag shapes, count and share picnic food, explore letters, play memory match with animals, fruit, vehicles, numbers and letters, name feelings and talk to Pip, who repeats them in a funny voice. Big touch buttons, spoken instructions and celebration screens suit tablets.">
+<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 4, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi and Malay. Children colour twelve pictures, drag shapes, count and share picnic food, explore letters, play memory match, name feelings, finish patterns, play gentle mini games like a worm that eats fruit, a seed maze and bubble popping, and talk to Pip, who repeats them in a funny voice. Big touch buttons, spoken instructions and celebration screens suit tablets.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pip's Playground">
-<meta name="theme-color" content="#7fd3f7">
+<meta name="theme-color" content="#8ed8f8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Baloo+Thambi+2:wght@500;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
@@ -188,6 +190,44 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 .btn.warn{background:#ffe1e1}
 .vnote{font-size:14px;color:#6b6480;font-family:system-ui,sans-serif}
 
+/* v0.3 */
+.tiles.many{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none}
+.tiles{overflow:hidden}
+@media (orientation:portrait){.tiles.many{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.many .tile .ic{width:min(62%,20vmin)}}
+@media (max-width:900px){.tiles{padding-bottom:140px}.foot .gate{margin-left:0}}
+.tiles.many .tile b{font-size:clamp(18px,2.6vmin,26px)}
+.ages button{font-size:16px}
+#welcome{background:linear-gradient(#8ed8f8,#d8f3ff);align-items:center;justify-content:center;gap:14px;padding:20px;overflow:auto}
+#welcome .wp{width:clamp(120px,22vmin,200px)}
+#welcome h2{margin:0;font-size:clamp(28px,5vmin,46px);text-align:center;color:#2a2140}
+#welcome label{font-size:16px;font-weight:600;display:block;margin:0 0 6px;text-align:center}
+#welcome input,.panel input{font:inherit;font-size:22px;padding:12px 18px;border-radius:20px;border:3px solid #2a2140;width:min(80vw,360px);text-align:center;background:#fff;-webkit-user-select:text;user-select:text}
+.wrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.skip{background:none;text-decoration:underline;font-size:17px;min-height:44px}
+.dance{animation:dance 1s}
+.spin{animation:spin2 .9s}
+@keyframes dance{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) translateY(-6%)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg) translateY(-8%)}80%{transform:rotate(8deg)}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.pat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,48px);width:100%;height:100%}
+.prow{display:flex;gap:clamp(6px,1.4vw,16px);flex-wrap:wrap;justify-content:center;background:#fff;border-radius:28px;padding:16px 20px;box-shadow:0 8px 0 rgba(0,0,0,.08)}
+.pc{font-size:clamp(40px,8.5vmin,84px);line-height:1;width:1.25em;height:1.25em;display:grid;place-items:center}
+.pc.q{border:4px dashed #9b6bff;border-radius:18px;color:#9b6bff;font-weight:700;font-size:clamp(32px,6vmin,60px)}
+.popts{display:flex;gap:clamp(14px,3vw,36px)}
+.popt{width:clamp(100px,18vmin,170px);aspect-ratio:1;border-radius:30px;background:#fff;font-size:clamp(50px,10vmin,96px);box-shadow:0 8px 0 rgba(0,0,0,.12);line-height:1}
+.popt.no{opacity:.45}
+.bs{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,4vw,60px);flex:1}
+.bsi{background:none;line-height:1;padding:8px}
+.gmenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,28px);width:min(100%,1000px)}
+@media (orientation:portrait){.gmenu{grid-template-columns:1fr}}
+.gcard{border-radius:28px;padding:20px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 8px 0 rgba(0,0,0,.14);font-size:clamp(22px,3.2vmin,30px);font-weight:700}
+.gcard span{font-size:clamp(56px,11vmin,110px);line-height:1}
+.game{display:flex;gap:16px;align-items:center;justify-content:center;width:100%;height:100%}
+.game canvas{background:#fff;border-radius:24px;box-shadow:0 8px 0 rgba(0,0,0,.1);touch-action:none;max-width:100%;max-height:100%}
+.pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);gap:6px;flex:none}
+.pad button{border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);font-size:30px;font-weight:700}
+.pad button:active{transform:translateY(3px)}
+@media (orientation:portrait){.game{flex-direction:column}}
+
 /* effects */
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:58}
 .confetti i{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
@@ -216,9 +256,20 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   <div class="tiles" id="tiles"></div>
   <div class="foot">
     <div class="langs" id="langs"></div>
+    <div class="langs ages" id="ages"></div>
     <button class="vol" id="vol" aria-label="Volume"></button>
     <button id="gate" class="gate" aria-label="Grown-ups area: press and hold">Grown-ups · press and hold</button>
   </div>
+</section>
+
+<section id="welcome" class="screen">
+  <div class="langs" id="wlangs"></div>
+  <div class="wp" id="wpip"></div>
+  <h2 id="wq"></h2>
+  <div><label for="wname" id="wlbl"></label><input id="wname" maxlength="24" autocomplete="off" enterkeyhint="done"></div>
+  <div class="langs" id="wages"></div>
+  <div class="wrow"><button class="cta" id="wgo"></button></div>
+  <button class="skip" id="wskip"></button>
 </section>
 
 <section id="play" class="screen">
@@ -236,8 +287,15 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
     <h2 id="ptitle">Grown-ups area</h2>
     <p>Pip's Playground is an early version for ages 3 to 4. It has no ads, no purchases, no accounts and no tracking. Drawings, stars and settings stay on this device. Talk to Pip records 3 seconds of sound, plays it back in Pip's voice and then throws it away; nothing is saved or sent.</p>
     <h3>Settings</h3>
+    <div class="set"><span>Child's name (stays on this device)</span><span><input id="pname" maxlength="24" style="width:200px;font-size:18px;padding:8px 12px"> <button class="btn" id="pnameSave">Save</button></span></div>
     <div id="sets"></div>
+    <div class="set" id="accRow"><span>English accent</span><select id="vacc" class="btn" style="font-size:16px"></select></div>
+    <div class="set"><span>Exact voice (optional)</span><select id="vname" class="btn" style="font-size:16px;max-width:320px"></select></div>
+    <div class="set"><span>Hear it</span><button class="btn" id="vtest">Test voice</button></div>
     <p class="vnote" id="vnote"></p>
+    <p class="vnote">Tip for a natural, less robotic voice on iPad: Settings › Accessibility › Spoken Content › Voices › English, then download an "Enhanced" or "Premium" voice (for example Karen, Serena or Daniel). Tamil, Hindi and Malay voices are in the same place. Then pick it here.</p>
+    <div class="set"><span>Install as an app (desktop shortcut or home-screen icon)</span><button class="btn" id="install">Install</button></div>
+    <p class="vnote" id="installNote"></p>
     <div class="set"><span>Saved drawings</span><button class="btn warn" id="resetD">Clear all drawings</button></div>
     <h3>Playing together</h3>
     <ul>
@@ -246,34 +304,36 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
       <li>Take it off-screen: count real fruit, find letters on signs, colour on paper, name feelings during the day.</li>
     </ul>
     <h3>About the content</h3>
-    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
+    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop) are original games made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
     <p style="text-align:right;margin-top:16px"><button class="btn" id="closeP" style="background:#2a2140;color:#fff">Done</button></p>
   </div>
 </div>
 
-<script type="application/json" id="team-log">
-{
+<script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.2",
+ "version": "0.3",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
-  "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters"
+  "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
+  "v0.3 2026-12-14 (Selva's feedback): welcome screen asking the child's name (used in greetings and celebrations); Ages 3-4 / 4-5 switch; counting up to 10 by default; ages 4-5: Pattern Party, One More!, Letter Pictures, harder Memory Match and all letters; ages 3-4: Big and Small; Mini Games for both ages: Wiggle Worm (snake-style), Pip's Seed Maze (maze-chase style, friendly clouds, no losing), Bubble Pop; Pip dances when tapped; Colour Garden now 18 pictures (oil lamp, ketupat, lantern, Christmas tree, cat, elephant); voice choice in Grown-ups (woman/man, English accent, exact device voice, test button; prefers Enhanced/Premium voices, woman by default, less robotic pitch); install as an app (desktop shortcut / home-screen icon) with manifest, icons and offline cache on the public site"
  ],
  "backlog": [
-  "Any fixes from Selva's feedback on the real iPad (always first)",
-  "Native-speaker check of Tamil, Hindi and Malay words: ask Selva to review Tamil; list any phrases needing review in the report",
-  "Pip companion: tap Pip on home for dances, giggles and 3 short original stories (in all 4 languages); trial Phaser (MIT, pinned UMD from cdnjs) only if it stays smooth on iPad",
-  "Pattern Party (bridge to 4-5): complete simple colour and shape patterns",
-  "Big and Small: sort objects by size; then opposites (hot/cold, up/down)",
-  "Starting Sounds (4-5): which picture starts with the sound",
-  "My Day: put 3 daily-routine pictures in order",
-  "Gentle Maze: drag Pip along a wide path to a friend",
-  "Grown-ups area: simple progress view (activities played, stars), stored on device only",
-  "Recorded voice clips for Tamil/Hindi/Malay if many devices lack those voices (needs volunteer recordings with permission)",
-  "Parent login with free Supabase tier + privacy notice (only when Selva confirms)"
- ]
-}
-</script>
+  "[all] Any fixes from Selva's feedback on the real iPad (always first)",
+  "[all] More mini games in the same gentle style: Memory Tiles (Simon-style colour sequence), Fruit Catch (move a basket), Jigsaw (4-6 piece picture puzzles from the colouring pictures), Spot the Difference",
+  "[all] Google Play release as an Android app (Trusted Web Activity via PWABuilder/Bubblewrap). Blocked on Selva: Google Play developer account (one-time US$25), privacy policy page, Families policy and Data safety form. Prepare the package and the privacy policy page once he has the account.",
+  "[4-5] Count to 10 and add: '2 and 3 make?' with pictures",
+  "[3-4] Pip companion: tap Pip on home for dances, giggles and 3 short original stories in all 4 languages; trial Phaser only if smooth on iPad",
+  "[4-5] Starting Sounds: hear a sound, pick the picture that starts with it (English and Malay; Tamil and Hindi use the first letter instead)",
+  "[3-4] Native-speaker check of Tamil, Hindi and Malay words: apply Selva's Tamil corrections; list any phrases needing review in the report",
+  "[4-5] Letter Tracing: trace big letters with a finger along a dotted path, with gentle guidance (all 4 scripts)",
+  "[4-5] My Day: put 3-4 daily-routine pictures in order and tell the story",
+  "[4-5] Gentle Maze: drag Pip along a path to a friend, mazes getting a little harder",
+  "[all] Grown-ups area: simple progress view (activities played, stars), stored on device only",
+  "[all] Recorded voice clips for Tamil/Hindi/Malay if many devices lack those voices (needs volunteer recordings with permission)",
+  "[all] Parent login with free Supabase tier + privacy notice (only when Selva confirms)"
+ ],
+ "plan": "Release every 2 days. Each run: one improvement for ages 3-4 AND one step for ages 4-5. Items are tagged [3-4], [4-5] or [all]."
+}</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -281,12 +341,14 @@ const stage=$('#stage');
 const R=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- settings ---------- */
-const S={sound:true,vol:0.7,rate:0.9,countMax:5,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
+const S={ver:3,vg:'f',vacc:'',vname:'',name:'',age:'34',welcomed:false,sound:true,vol:0.7,rate:0.9,countMax:10,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('pip.v1')||'{}'))}catch(e){}
 if(!S.bags)S.bags={};if(!S.doneP)S.doneP={};
+if((S.ver||0)<3){S.ver=3;S.countMax=10}
 const save=()=>{try{localStorage.setItem('pip.v1',JSON.stringify(S))}catch(e){}};
 /* shuffle bag: no repeats until every option has been used, kept between visits */
 const bag=(key,n)=>{let b=S.bags[key];if(!Array.isArray(b)||!b.length||b.some(x=>x>=n)){b=shuffle([...Array(n).keys()]);const lastV=S.bags[key+'_l'];if(n>1&&b[0]===lastV)b.push(b.shift())}const v=b.shift();S.bags[key]=b;S.bags[key+'_l']=v;save();return v};
@@ -367,10 +429,18 @@ const clearT=()=>{T.forEach(clearTimeout);T.length=0};
 let voices=[];
 const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
-const voiceFor=code=>{const p=code.slice(0,2);const m=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(p));if(!m.length)return null;return m.find(v=>v.lang.replace('_','-').toLowerCase()===code.toLowerCase())||(p==='en'&&m.find(v=>/GB|AU|SG|IE|NZ/i.test(v.lang)))||m[0]};
+const FEM=/samantha|karen|moira|tessa|fiona|victoria|allison|ava|susan|serena|kate|zoe|nicky|lekha|veena|damayanti|amira|zira|hazel|catherine|martha|kathy|nora|sara|ellen|anna|sangeeta|swara|neerja|heera|kalpana|vani|isha|aditi|raveena|shelley|sandy|flo|grandma|female|woman|libby|sonia|natasha|clara|aria|jenny|emma|michelle|neural2-c|wavenet-c|-f\b/i;
+const MAL=/daniel|alex\b|fred|rishi|oliver|arthur|aaron|gordon|\btom\b|\blee\b|david|mark|george|james|ravi|hemant|prabhat|valluvar|thomas|rocko|grandpa|eddy|reed|albert|ralph|junior|male|man\b|ryan|guy|william|liam|madhur|prabhat|-m\b/i;
+const NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ/i;
+const ACC={'en-GB':'British','en-US':'American','en-AU':'Australian','en-IN':'Indian','en-IE':'Irish','en-ZA':'South African','en-SG':'Singaporean','en-NZ':'New Zealand','en-GB-u-sd-gbsct':'Scottish'};
+const vlang=v=>v.lang.replace('_','-');
+const voiceFor=code=>{const p=code.slice(0,2);const m=voices.filter(v=>vlang(v).toLowerCase().startsWith(p)&&!NOVELTY.test(v.name));if(!m.length)return null;
+ if(S.vname){const f=m.find(v=>v.name===S.vname);if(f)return f}
+ const score=v=>{let s=0;const fem=FEM.test(v.name),mal=MAL.test(v.name)&&!fem;if(S.vg==='m'?mal:fem)s+=6;else if(S.vg==='m'?fem:mal)s-=4;if(/enhanced|premium|natural|neural|wavenet|online/i.test(v.name))s+=3;if(p==='en'){if(S.vacc&&vlang(v)===S.vacc)s+=5;else if(!S.vacc&&/GB|AU|SG|IE|NZ|IN/i.test(vlang(v)))s+=1}else if(vlang(v).toLowerCase()===code.toLowerCase())s+=1;if(v.localService)s+=.5;return s};
+ return m.slice().sort((a,b)=>score(b)-score(a))[0]};
 const setBubble=t=>{$('#hbubble').textContent=t;$('#pbubble').textContent=t};
 let last='';
-const say=(t,show=true)=>{last=t;if(show)setBubble(t);if(!S.sound||!S.vol)return;try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en')return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=S.rate;u.pitch=1.2;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;speechSynthesis.speak(u)}catch(e){}};
+const say=(t,show=true)=>{last=t;if(show)setBubble(t);if(!S.sound||!S.vol)return;try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en')return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=S.rate;u.pitch=1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;speechSynthesis.speak(u)}catch(e){}};
 let ac=null;
 const getAC=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
 const tone=notes=>{if(!S.sound||!S.vol)return;try{getAC();const t0=ac.currentTime,pk=.25*S.vol;notes.forEach(([f,d,at])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(pk,t0+at+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+at+d);o.connect(g);g.connect(ac.destination);o.start(t0+at);o.stop(t0+at+d+.05)})}catch(e){}};
@@ -382,7 +452,7 @@ const soft=()=>tone([[392,.18,0],[330,.22,.12]]);
 const confetti=()=>{if(reduce)return;const box=document.createElement('div');box.className='confetti';const cols=['#ff5d5d','#ffd93d','#4cd471','#4da3ff','#a77bff','#ff8fc7','#ff9f43'];box.innerHTML=Array.from({length:50},()=>`<i style="left:${Math.random()*100}%;background:${R(cols)};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()).toFixed(2)}s"></i>`).join('');document.body.appendChild(box);setTimeout(()=>box.remove(),3600)};
 const jump=el=>{if(!el)return;el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump')};
 const wob=el=>{el.classList.remove('wob');void el.offsetWidth;el.classList.add('wob')};
-const celebrate=t=>{yay();confetti();say(t);jump($('#ppip'));jump($('#hpip'))};
+const celebrate=t=>{yay();confetti();say(nm()&&Math.random()<.4?w('wellName',{n:nm()})+' '+t:t);jump($('#ppip'));jump($('#hpip'))};
 
 /* ---------- Pip ---------- */
 const EYES={
@@ -429,8 +499,8 @@ const splash=(title,btns)=>{
  S.stars=(S.stars||0)+1;save();updateStars();
  document.querySelector('.splash')?.remove();
  const d=document.createElement('div');d.className='splash';
- d.innerHTML=`<div class="sbox"><div class="burst">${RAYS}<div class="sp">${pip('happy')}</div></div><h2>${title}</h2><div class="starn">⭐ ${starTxt()}</div><div class="sbtns">${btns.map((b,i)=>`<button class="cta${i?' alt':''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;
- document.body.appendChild(d);fanfare();confetti();say(title+' '+starTxt());
+ d.innerHTML=`<div class="sbox"><div class="burst">${RAYS}<div class="sp">${pip('happy')}</div></div><h2>${title}</h2>${nm()?`<div class="starn" style="font-size:clamp(26px,4.5vmin,40px)">${w('wellName',{n:esc(nm())})}</div>`:''}<div class="starn">⭐ ${starTxt()}</div><div class="sbtns">${btns.map((b,i)=>`<button class="cta${i?' alt':''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;
+ document.body.appendChild(d);fanfare();confetti();say(title+' '+(nm()?w('wellName',{n:nm()})+' ':'')+starTxt());
  d.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;d.remove();btns[b.dataset.i][1]()};
 };
 
@@ -541,13 +611,13 @@ const ITEMS=[['🍎','apples','ஆப்பிள்கள்','सेब','epal
 const itName=it=>X(it.slice(1));
 function counting(){
  let streak=0,busy=false;
- const pickN=(min=1)=>{const max=S.countMax;return min+bag('cn'+max+'_'+min,max-min+1)};
+ const pickN=(min=1)=>{const max=cm();return min+bag('cn'+max+'_'+min,max-min+1)};
  const rot=()=>`style="transform:rotate(${Math.round(Math.random()*24-12)}deg)"`;
  const win=t=>{busy=true;streak++;if(streak%5===0){celebrate(t);later(()=>splash(w('countStar'),[[w('keep'),next],[w('home'),goHome]]),1600)}else{celebrate(t);later(next,2800)}};
  const next=()=>{busy=false;clearT();const mode=['count','feed','more'][bag('cmode',3)];const it=ITEMS[bag('citem',ITEMS.length)];({count,feed,more})[mode](it)};
  const count=it=>{
   const n=pickN();let c=0;
-  stage.innerHTML=`<div class="cnt"><div class="blanket">${Array.from({length:n},()=>`<button class="item popin" ${rot()} aria-label="${it[1]}">${it[0]}</button>`).join('')}</div><div class="nums">${Array.from({length:S.countMax},(_,i)=>`<button class="num" data-n="${i+1}">${i+1}<small>${'●'.repeat(i+1)}</small></button>`).join('')}</div></div>`;
+  stage.innerHTML=`<div class="cnt"><div class="blanket">${Array.from({length:n},()=>`<button class="item popin" ${rot()} aria-label="${it[1]}">${it[0]}</button>`).join('')}</div><div class="nums">${Array.from({length:cm()},(_,i)=>`<button class="num" data-n="${i+1}">${i+1}<small>${'●'.repeat(i+1)}</small></button>`).join('')}</div></div>`;
   stage.querySelectorAll('.item').forEach(el=>el.onclick=()=>{if(el.querySelector('i')||busy)return;c++;el.insertAdjacentHTML('beforeend',`<i>${c}</i>`);el.classList.add('on');pop();say(cap(num(c))+'!')});
   stage.querySelector('.nums').onclick=e=>{const b=e.target.closest('.num');if(!b||busy)return;const v=+b.dataset.n;
    if(v===n)win(w('yesN',{n:cap(num(n))})+' '+R(X(W.praise)));
@@ -564,7 +634,7 @@ function counting(){
   $('#fdone').onclick=()=>{if(busy)return;const k=upd();if(k===n)win(w('feedOk'));else{soft();say(w('feedNo',{h:num(k),n:num(n)}))}};
   say(w('feed',{n:num(n)}))};
  const more=it=>{
-  const cap5=Math.min(S.countMax,6);let a=1+Math.floor(Math.random()*cap5),b;do{b=1+Math.floor(Math.random()*cap5)}while(Math.abs(a-b)<(cap5>=5?2:1));
+  const cap5=Math.min(cm(),6);let a=1+Math.floor(Math.random()*cap5),b;do{b=1+Math.floor(Math.random()*cap5)}while(Math.abs(a-b)<(cap5>=5?2:1));
   stage.innerHTML=`<div class="cnt"><div class="plates">${[a,b].map((k,i)=>`<button class="plate popin" data-k="${k}" aria-label="plate ${i+1}">${it[0].repeat(k)}</button>`).join('')}</div></div>`;
   stage.querySelector('.plates').onclick=e=>{const p=e.target.closest('.plate');if(!p||busy)return;if(+p.dataset.k===Math.max(a,b)){p.classList.add('ok');win(w('morePlateOk'))}else{soft();wob(p);say(X(W.retry)[0]+' '+w('morePlate'))}};
   say(w('morePlate'))};
@@ -597,7 +667,7 @@ function abc(){
   $('#an').onclick=()=>{i=(i+1)%list.length;saveI();learn();say(lline(list[i]))};
  };
  const find=()=>{
-  busy=false;const pool=S.letters==='af'?list.slice(0,6):list;const t=pool[bag('abc_'+S.lang+S.letters,pool.length)];
+  busy=false;const pool=lt()==='af'?list.slice(0,6):list;const t=pool[bag('abc_'+S.lang+lt(),pool.length)];
   const opts=shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,2)]);
   stage.innerHTML=`<div class="find"><div class="pic popin">${t[2]}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-l="${o[0]}" style="color:${LC[(k*2+1)%LC.length]}">${o[0]}</button>`).join('')}</div></div>`;
   stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||busy||b.classList.contains('no'))return;const L=b.dataset.l;
@@ -614,7 +684,7 @@ const CARS=[['🚗',['car','கார்','कार','kereta']],['🚌',['bus',
 const THEMES=[['animals','🐮'],['fruit','🍎'],['vehicles','🚗'],['numbers','🔢'],['letters','🔤']];
 const LEVELS=[{p:3,c:3,r:2},{p:4,c:4,r:2},{p:6,c:4,r:3}];
 const deckFor=(th,p)=>{
- if(th==='numbers'){const ns=shuffle([...Array(Math.max(p,S.countMax)).keys()].map(x=>x+1)).slice(0,p);return ns.flatMap(n=>[{k:n,h:String(n),s:cap(num(n))},{k:n,h:'●'.repeat(n),dots:1,s:cap(num(n))}])}
+ if(th==='numbers'){const ns=shuffle([...Array(Math.max(p,cm())).keys()].map(x=>x+1)).slice(0,p);return ns.flatMap(n=>[{k:n,h:String(n),s:cap(num(n))},{k:n,h:'●'.repeat(n),dots:1,s:cap(num(n))}])}
  if(th==='letters'){const ls=shuffle(abList()).slice(0,p);return ls.flatMap(l=>[{k:l[0],h:l[0],s:lline(l)},{k:l[0],h:l[2],s:lline(l)}])}
  const src=th==='animals'?ANI:th==='fruit'?FRUIT:CARS;
  return shuffle(src).slice(0,p).flatMap(a=>{const s=cap(X(a[1]))+'!'+(a[2]?' '+X(a[2]):'');return[{k:a[0],h:a[0],s},{k:a[0],h:a[0],s}]});
@@ -623,7 +693,7 @@ function match(){
  let open=[],lock=false,got=0;
  const tabs=()=>{$('#pextra').innerHTML=THEMES.map(([k,e])=>`<button class="pill${S.mtheme===k?' sel':''}" data-t="${k}" aria-label="${k}">${e}</button>`).join('');$('#pextra').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.mtheme=b.dataset.t;save();tabs();clearT();start()}};
  const start=()=>{
-  const L=LEVELS[Math.min(S.level||0,2)];open=[];lock=false;got=0;
+  const L=LEVELS[Math.min(lvl(),2)];open=[];lock=false;got=0;
   const deck=shuffle(deckFor(S.mtheme,L.p));
   const portrait=innerHeight>innerWidth;const c=portrait?L.r:L.c,r=portrait?L.c:L.r;
   stage.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:repeat(${r},minmax(0,1fr));--ar:${c*0.82}/${r}">${deck.map((d,k)=>`<button class="mc" data-k="${k}" aria-label="Card"><span class="b">${I.leaf}</span><span class="f${d.dots?' dots':''}">${d.h}</span></button>`).join('')}</div>`;
@@ -631,7 +701,7 @@ function match(){
    const d=deck[b.dataset.k];b.classList.add('up','popin');open.push(b);say(d.s);pop();
    if(open.length===2){lock=true;const[x,y]=open;
     if(deck[x.dataset.k].k===deck[y.dataset.k].k){later(()=>{x.classList.add('got');y.classList.add('got');open=[];lock=false;got++;
-      if(got===L.p){const lv=S.level||0;const btns=[[w('again'),start]];if(lv<2)btns.push([w('more'),()=>{S.level=lv+1;save();start()}]);btns.push([w('home'),goHome]);later(()=>splash(w('foundAll'),btns),700)}else{yay();say(w('pair')+' '+R(X(W.praise)))}},700)}
+      if(got===L.p){const lv=lvl();const btns=[[w('again'),start]];if(lv<2)btns.push([w('more'),()=>{S.level=lv+1;save();start()}]);btns.push([w('home'),goHome]);later(()=>splash(w('foundAll'),btns),700)}else{yay();say(w('pair')+' '+R(X(W.praise)))}},700)}
     else later(()=>{x.classList.remove('up','popin');y.classList.remove('up','popin');open=[];lock=false;say(R(X(W.notSame)))},1400)}};
   say(w('findTwo'))};
  tabs();start();
@@ -686,7 +756,191 @@ function feel(){
   say(txt+' '+w('howFeel'))};
  show();
 }
-const FN={colour,shapes,count:counting,abc,match,feel};
+/* ===== v0.3 additions ===== */
+Object.assign(W,{
+ hiName:['Hi {n}! What shall we play?','வணக்கம் {n}! என்ன விளையாடலாம்?','नमस्ते {n}! क्या खेलें?','Hai {n}! Jom main apa?'],
+ wellName:['Well done, {n}!','சபாஷ் {n}!','शाबाश {n}!','Syabas {n}!'],
+ askName:["Hello! I'm Pip. What's your name?",'வணக்கம்! நான் பிப். உன் பெயர் என்ன?','नमस्ते! मैं पिप हूँ। तुम्हारा नाम क्या है?','Hai! Saya Pip. Siapa nama kamu?'],
+ nameLbl:["Child's name (a grown-up can type it)",'குழந்தையின் பெயர் (பெரியவர் தட்டச்சு செய்யலாம்)','बच्चे का नाम (कोई बड़ा लिख सकता है)','Nama anak (orang dewasa boleh taip)'],
+ letsPlay:["Let's play!",'விளையாடலாம்!','चलो खेलें!','Jom main!'],
+ skip:['Skip','தவிர்','छोड़ें','Langkau'],
+ nice:['Nice to meet you, {n}!','உன்னைப் பார்த்ததில் மகிழ்ச்சி, {n}!','तुमसे मिलकर खुशी हुई, {n}!','Gembira berjumpa kamu, {n}!'],
+ age34:['Ages 3–4','வயது 3–4','उम्र 3–4','Umur 3–4'],
+ age45:['Ages 4–5','வயது 4–5','उम्र 4–5','Umur 4–5'],
+ whatNext:['What comes next?','அடுத்து என்ன வரும்?','आगे क्या आएगा?','Apa yang seterusnya?'],
+ patStar:['You are a pattern star!','நீ ஒரு வரிசை நட்சத்திரம்!','तुम पैटर्न के सितारे हो!','Kamu bintang corak!'],
+ oneMoreQ:['Here are {n}. One more is coming! How many now?','இங்கே {n} இருக்கு. இன்னும் ஒன்று வருகிறது! இப்போ எத்தனை?','यहाँ {n} हैं। एक और आ रहा है! अब कितने हुए?','Ini ada {n}. Satu lagi datang! Berapa sekarang?'],
+ oneMoreOk:['Yes! {a} and one more makes {b}!','ஆமாம்! {a}-உடன் இன்னும் ஒன்று சேர்த்தால் {b}!','हाँ! {a} और एक मिलकर {b}!','Ya! {a} tambah satu jadi {b}!'],
+ picQ:['Which picture starts with {l}?','{l} எழுத்தில் தொடங்கும் படம் எது?','{l} से कौन-सी तस्वीर शुरू होती है?','Gambar mana bermula dengan {l}?'],
+ picNo:['That is {w}. Try another one!','அது {w}. வேறொன்றைப் பார்!','यह {w} है। दूसरी देखो!','Itu {w}. Cuba yang lain!'],
+ tapBig:['Tap the big one!','பெரியதைத் தொடு!','बड़े वाले को छुओ!','Sentuh yang besar!'],
+ tapSmall:['Tap the small one!','சிறியதைத் தொடு!','छोटे वाले को छुओ!','Sentuh yang kecil!'],
+ bigOk:['Yes! That is the big one!','ஆமாம்! அதுதான் பெரியது!','हाँ! यही बड़ा है!','Ya! Itulah yang besar!'],
+ smallOk:['Yes! That is the small one!','ஆமாம்! அதுதான் சிறியது!','हाँ! यही छोटा है!','Ya! Itulah yang kecil!'],
+ bsStar:['You know big and small!','உனக்குப் பெரியது சிறியது தெரியும்!','तुम्हें बड़ा और छोटा पता है!','Kamu tahu besar dan kecil!'],
+ games:['Pick a game!','ஒரு விளையாட்டைத் தேர்ந்தெடு!','एक खेल चुनो!','Pilih satu permainan!'],
+ wormGo:['Help Wiggle Worm eat the fruit! Swipe or tap the arrows.','விக்கிள் புழு பழம் சாப்பிட உதவு! தள்ளு அல்லது அம்புகளைத் தொடு.','विगल कीड़े को फल खाने में मदद करो! उंगली सरकाओ या तीर छुओ।','Bantu Cacing Wiggle makan buah! Leret atau sentuh anak panah.'],
+ wormStar:['Wiggle Worm is so full! Yum!','விக்கிள் புழுவுக்கு வயிறு நிறைந்தது! யம்மி!','विगल कीड़े का पेट भर गया! वाह!','Cacing Wiggle sudah kenyang! Sedap!'],
+ mazeGo:['Help Pip collect all the seeds! Swipe or tap the arrows.','எல்லா விதைகளையும் சேகரிக்க பிப்புக்கு உதவு! தள்ளு அல்லது அம்புகளைத் தொடு.','सारे बीज इकट्ठा करने में पिप की मदद करो! उंगली सरकाओ या तीर छुओ।','Bantu Pip kumpul semua biji! Leret atau sentuh anak panah.'],
+ mazeBoo:['Boo! Hello, cloud friend!','பூ! வணக்கம் மேக நண்பா!','भू! नमस्ते बादल दोस्त!','Bu! Hai kawan awan!'],
+ mazeStar:['Pip found all the seeds!','பிப் எல்லா விதைகளையும் கண்டுபிடித்தது!','पिप ने सारे बीज ढूँढ लिए!','Pip jumpa semua biji!'],
+ bubGo:['Pop the bubbles!','குமிழிகளை உடை!','बुलबुले फोड़ो!','Pecahkan buih!'],
+ bubStar:['So many bubbles popped!','எத்தனை குமிழிகள் உடைந்தன!','इतने सारे बुलबुले फूटे!','Banyaknya buih pecah!']
+});
+const nm=()=>(S.name||'').trim();
+const cm=()=>S.age==='45'?10:S.countMax;
+const lt=()=>S.age==='45'?'az':S.letters;
+const lvl=()=>S.age==='45'?Math.max(1,S.level||0):(S.level||0);
+const cleanups=[];
+const runCleanups=()=>{while(cleanups.length){try{cleanups.pop()()}catch(e){}}};
+
+PICS.push(
+ {n:['an oil lamp','அகல் விளக்குக்கு','दीये','pelita'],parts:[BG,['rect','x="0" y="320" width="400" height="80"'],['circle','cx="60" cy="70" r="10"'],['circle','cx="340" cy="90" r="12"'],['circle','cx="90" cy="180" r="8"'],['path','d="M200 116c40 50 35 96 0 116c-35-20-40-66 0-116z"'],['path','d="M200 160c20 25 18 50 0 62c-18-12-20-37 0-62z"'],['path','d="M84 250q116 120 232 0z"'],['ellipse','cx="200" cy="250" rx="116" ry="22"'],['circle','cx="150" cy="290" r="9"'],['circle','cx="200" cy="300" r="9"'],['circle','cx="250" cy="290" r="9"']]},
+ {n:['a ketupat','கேதுபாத்துக்கு','केतुपात','ketupat'],parts:[BG,['path','d="M200 70q-20-40-56-50q40 6 56 50z"'],['path','d="M200 70q20-40 56-50q-40 6-56 50z"'],['path','d="M200 70l65 65-65 65-65-65z"'],['path','d="M265 135l65 65-65 65-65-65z"'],['path','d="M200 200l65 65-65 65-65-65z"'],['path','d="M135 135l65 65-65 65-65-65z"'],['path','d="M200 172l28 28-28 28-28-28z"'],['circle','cx="70" cy="70" r="12"'],['circle','cx="330" cy="330" r="12"']],deco:'<path class="deco" d="M232 103l-64 64M168 103l64 64M297 168l-64 64M233 168l64 64M232 233l-64 64M168 233l64 64M103 168l64 64M167 168l-64 64"/>'},
+ {n:['a lantern','லாந்தர் விளக்குக்கு','लालटेन','tanglung'],parts:[BG,['rect','x="160" y="70" width="80" height="22" rx="6"'],['ellipse','cx="200" cy="190" rx="112" ry="100"'],['ellipse','cx="200" cy="190" rx="62" ry="100"'],['ellipse','cx="200" cy="190" rx="20" ry="100"'],['rect','x="160" y="286" width="80" height="22" rx="6"'],['path','d="M190 308h20l12 72h-44z"'],['circle','cx="60" cy="300" r="14"'],['circle','cx="345" cy="60" r="16"']],deco:'<path class="deco" d="M200 20v50"/>'},
+ {n:['a Christmas tree','கிறிஸ்துமஸ் மரத்துக்கு','क्रिसमस पेड़','pokok Krismas'],parts:[BG,['path','d="M0 350q200-30 400 0v50H0z"'],['rect','x="180" y="318" width="40" height="50"'],['path','d="M200 180l140 150H60z"'],['path','d="M200 120l120 130H80z"'],['path','d="M200 70l100 110H100z"'],['path','d="M200 28l9 20 22 2-17 14 6 22-20-12-20 12 6-22-17-14 22-2z"'],['circle','cx="160" cy="160" r="11"'],['circle','cx="240" cy="210" r="11"'],['circle','cx="150" cy="260" r="11"'],['circle','cx="260" cy="295" r="11"'],['circle','cx="200" cy="250" r="11"'],['rect','x="290" y="330" width="60" height="45" rx="4"']],deco:'<path class="deco" d="M320 330v45M290 352h60"/>'},
+ {n:['a cat','பூனைக்கு','बिल्ली','kucing'],parts:[BG,['rect','x="0" y="350" width="400" height="50"'],['path','d="M285 322q80-20 58-104q-10-10-16 6q18 70-48 76z"'],['ellipse','cx="200" cy="300" rx="90" ry="68"'],['path','d="M140 128l8-66 42 44z"'],['path','d="M260 128l-8-66-42 44z"'],['circle','cx="200" cy="172" r="76"'],['path','d="M152 112l5-34 21 25z"'],['path','d="M248 112l-5-34-21 25z"'],['path','d="M188 188h24l-12 13z"'],['ellipse','cx="165" cy="362" rx="24" ry="13"'],['ellipse','cx="235" cy="362" rx="24" ry="13"']],deco:'<circle class="dot" cx="172" cy="160" r="8"/><circle class="dot" cx="228" cy="160" r="8"/><path class="deco" d="M200 201q-10 14-22 6M200 201q10 14 22 6M150 190h-40M150 200l-38 10M250 190h40M250 200l38 10"/>'},
+ {n:['an elephant','யானைக்கு','हाथी','gajah'],parts:[BG,['path','d="M0 350q200-24 400 0v50H0z"'],['circle','cx="340" cy="60" r="28"'],['rect','x="140" y="280" width="40" height="80" rx="10"'],['rect','x="190" y="290" width="40" height="72" rx="10"'],['rect','x="250" y="290" width="40" height="72" rx="10"'],['rect','x="296" y="280" width="40" height="80" rx="10"'],['ellipse','cx="235" cy="245" rx="115" ry="78"'],['circle','cx="122" cy="185" r="60"'],['path','d="M80 205q-34 60-14 118q12 10 20-2q-14-50 16-98z"'],['ellipse','cx="155" cy="190" rx="45" ry="58"']],deco:'<circle class="dot" cx="105" cy="170" r="6"/><path class="deco" d="M350 240q20 10 14 34"/>'}
+);
+
+ACTS.push(
+ {id:'big',n:['Big and Small','பெரியது சிறியது','बड़ा और छोटा','Besar dan Kecil'],c:'#ff5d8f',tint:'#fff0f4',icon:'<svg viewBox="0 0 100 100"><circle cx="24" cy="70" r="12" fill="#fff"/><circle cx="50" cy="62" r="20" fill="#ffd93d"/><circle cx="80" cy="52" r="30" fill="#fff" opacity=".9"/></svg>'},
+ {id:'games',n:['Mini Games','சின்ன விளையாட்டுகள்','छोटे खेल','Permainan Mini'],c:'#3d5afe',tint:'#eef1ff',icon:'<svg viewBox="0 0 100 100"><rect x="8" y="28" width="84" height="50" rx="25" fill="#fff"/><path d="M28 44v18M19 53h18" stroke="#3d5afe" stroke-width="6" stroke-linecap="round"/><circle cx="68" cy="48" r="6" fill="#ff5d5d"/><circle cx="78" cy="60" r="6" fill="#ffd93d"/></svg>'},
+ {id:'pattern',n:['Pattern Party','வரிசை விளையாட்டு','पैटर्न पार्टी','Pesta Corak'],c:'#00a6a6',tint:'#e8fbfb',icon:'<svg viewBox="0 0 100 100"><circle cx="16" cy="50" r="11" fill="#ff5d5d"/><rect x="31" y="39" width="22" height="22" rx="4" fill="#fff"/><circle cx="68" cy="50" r="11" fill="#ff5d5d"/><rect x="80" y="39" width="18" height="22" rx="4" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="5 4"/></svg>'},
+ {id:'onemore',n:['One More!','இன்னும் ஒன்று','एक और','Satu Lagi'],c:'#ff7a00',tint:'#fff4ea',icon:'<svg viewBox="0 0 100 100"><circle cx="22" cy="50" r="12" fill="#fff"/><circle cx="48" cy="50" r="12" fill="#fff"/><path d="M66 50h24M78 38v24" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>'},
+ {id:'letterpic',n:['Letter Pictures','எழுத்துப் படங்கள்','अक्षर चित्र','Gambar Huruf'],c:'#7b4dff',tint:'#f2edff',icon:'<svg viewBox="0 0 100 100"><rect x="10" y="20" width="44" height="56" rx="10" fill="#fff"/><text x="32" y="62" text-anchor="middle" font-size="38" font-weight="700" fill="#7b4dff" font-family="Fredoka,sans-serif">B</text><circle cx="74" cy="48" r="18" fill="#ffd93d"/><path d="M60 40q14-14 28 0" stroke="#fff" stroke-width="4" fill="none"/></svg>'}
+);
+const AGE_TILES={'34':['colour','shapes','count','abc','match','feel','big','games'],'45':['pattern','onemore','letterpic','count','abc','match','colour','feel','games']};
+
+/* streak helper: splash every 5 right answers */
+const streakWin=(st,t,splashT,again)=>{st.n=(st.n||0)+1;celebrate(t);if(st.n%5===0)later(()=>splash(splashT,[[w('keep'),again],[w('home'),goHome]]),1800);else later(again,2700)};
+
+/* ===== Big and Small (3-4) ===== */
+function big(){
+ const st={};let busy=false;
+ const round=()=>{busy=false;const it=ITEMS[bag('bsitem',ITEMS.length)];const wantBig=Math.random()<.5;const sizes=shuffle([0,1,2]);
+  const px=['clamp(36px,7vmin,64px)','clamp(64px,13vmin,120px)','clamp(100px,22vmin,210px)'];
+  stage.innerHTML=`<div class="cnt"><div class="bs">${sizes.map(s=>`<button class="bsi popin" data-s="${s}" style="font-size:${px[s]}">${it[0]}</button>`).join('')}</div></div>`;
+  stage.querySelector('.bs').onclick=e=>{const b=e.target.closest('.bsi');if(!b||busy)return;const s=+b.dataset.s;
+   if((wantBig&&s===2)||(!wantBig&&s===0)){busy=true;jump(b);streakWin(st,w(wantBig?'bigOk':'smallOk'),w('bsStar'),round)}
+   else{soft();wob(b);say(X(W.retry)[1]+' '+w(wantBig?'tapBig':'tapSmall'))}};
+  say(w(wantBig?'tapBig':'tapSmall'))};
+ round();
+}
+
+/* ===== Pattern Party (4-5) ===== */
+const PSETS=[['🔴','🔵','🟡'],['🍎','🍌','🍇'],['🐱','🐶','🐰'],['⭐','🌙','☀️'],['🚗','🚌','🚲'],['🟢','🟣','🟠'],['🌸','🍀','🌻'],['🐟','🐢','🐙']];
+const PTYPES=[[0,1],[0,0,1],[0,1,1],[0,1,2],[0,1,0,2]];
+function pattern(){
+ const st={};let busy=false,lv=0;
+ const round=()=>{busy=false;const set=PSETS[bag('pset',PSETS.length)];const ti=Math.min(PTYPES.length-1,Math.floor((st.n||0)/3));const type=PTYPES[Math.random()<.35?Math.floor(Math.random()*(ti+1)):ti];
+  const shown=type.length*2+Math.floor(Math.random()*type.length);const seq=Array.from({length:shown+1},(_,i)=>set[type[i%type.length]]);const ans=seq[shown];
+  const opts=shuffle([...new Set([ans,...shuffle(set)])]).slice(0,3);if(!opts.includes(ans))opts[0]=ans;
+  stage.innerHTML=`<div class="pat"><div class="prow">${seq.slice(0,shown).map((x,i)=>`<span class="pc popin" style="animation-delay:${i*.08}s">${x}</span>`).join('')}<span class="pc q" id="pq">?</span></div><div class="popts">${shuffle(opts).map(o=>`<button class="popt" data-o="${o}">${o}</button>`).join('')}</div></div>`;
+  stage.querySelector('.popts').onclick=e=>{const b=e.target.closest('.popt');if(!b||busy||b.classList.contains('no'))return;
+   if(b.dataset.o===ans){busy=true;const q=$('#pq');q.className='pc popin';q.textContent=ans;streakWin(st,R(X(W.praise)),w('patStar'),round)}
+   else{b.classList.add('no');soft();wob(b);say(X(W.retry)[2]+' '+w('whatNext'))}};
+  say(w('whatNext'))};
+ round();
+}
+
+/* ===== One More (4-5) ===== */
+function onemore(){
+ const st={};let busy=false;
+ const round=()=>{busy=false;clearT();const it=ITEMS[bag('omitem',ITEMS.length)];const n=1+bag('omn',9);const b=n+1;
+  const opts=shuffle([b,n,Math.min(10,b+1)===b?n-1:b+1].filter((v,i,a)=>v>0&&a.indexOf(v)===i));while(opts.length<3){const v=1+Math.floor(Math.random()*10);if(!opts.includes(v))opts.push(v)}
+  stage.innerHTML=`<div class="cnt"><div class="blanket" id="omb">${Array.from({length:n},()=>`<span class="item">${it[0]}</span>`).join('')}</div><div class="nums">${shuffle(opts).map(v=>`<button class="num" data-n="${v}">${v}<small>${'●'.repeat(v)}</small></button>`).join('')}</div></div>`;
+  say(w('oneMoreQ',{n:num(n)}));
+  later(()=>{$('#omb').insertAdjacentHTML('beforeend',`<span class="item popin on" style="filter:drop-shadow(0 0 10px #fff)">${it[0]}</span>`);pop()},1500);
+  stage.querySelector('.nums').onclick=e=>{const x=e.target.closest('.num');if(!x||busy)return;if(+x.dataset.n===b){busy=true;streakWin(st,w('oneMoreOk',{a:cap(num(n)),b:num(b)}),w('countStar'),round)}else{soft();wob(x);say(w('together'))}}};
+ round();
+}
+
+/* ===== Letter Pictures (4-5) ===== */
+function letterpic(){
+ const st={};let busy=false;
+ const round=()=>{busy=false;const list=abList().filter(a=>!(S.lang==='en'&&a[0]==='X'));const t=list[bag('lp_'+S.lang,list.length)];
+  const opts=shuffle([t,...shuffle(list.filter(x=>x!==t&&x[2]!==t[2])).slice(0,2)]);
+  stage.innerHTML=`<div class="find"><div class="opt popin" style="color:#7b4dff;cursor:default">${t[0]}</div><div class="opts">${opts.map(o=>`<button class="popt" data-l="${o[0]}" aria-label="${o[1]}">${o[2]}</button>`).join('')}</div></div>`;
+  stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.popt');if(!b||busy||b.classList.contains('no'))return;const o=list.find(x=>x[0]===b.dataset.l);
+   if(o===t){busy=true;streakWin(st,R(X(W.praise))+' '+lline(t),w('letterStar'),round)}
+   else{b.classList.add('no');soft();wob(b);say(w('picNo',{w:o[1]}))}};
+  say(w('picQ',{l:lname(t[0])}))};
+ round();
+}
+
+/* ===== Mini Games ===== */
+const pipImg=new Image();pipImg.src='data:image/svg+xml,'+encodeURIComponent(pip('happy').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+const makeCanvas=(cols,rows)=>{const box=stage.getBoundingClientRect();const portrait=innerHeight>innerWidth;const availW=box.width-(portrait?24:260),availH=box.height-(portrait?260:24);const cell=Math.floor(Math.max(18,Math.min(availW/cols,availH/rows)));const cv=document.createElement('canvas');const dpr=Math.min(2,devicePixelRatio||1);cv.width=cols*cell*dpr;cv.height=rows*cell*dpr;cv.style.width=cols*cell+'px';cv.style.height=rows*cell+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);return{cv,g,cell}};
+const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+const controls=(cv,onDir)=>{
+ const pad=document.createElement('div');pad.className='pad';pad.innerHTML='<span></span><button data-d="u" aria-label="Up">▲</button><span></span><button data-d="l" aria-label="Left">◀</button><span></span><button data-d="r" aria-label="Right">▶</button><span></span><button data-d="d" aria-label="Down">▼</button><span></span>';
+ pad.onpointerdown=e=>{const b=e.target.closest('[data-d]');if(b){e.preventDefault();onDir(b.dataset.d)}};
+ let sx=0,sy=0;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+ cv.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;onDir(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
+ const kd=e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(m){e.preventDefault();onDir(m)}};addEventListener('keydown',kd);cleanups.push(()=>removeEventListener('keydown',kd));
+ return pad};
+const loop=(step,ms)=>{let alive=true,lastT=0;const f=t=>{if(!alive)return;if(t-lastT>=ms){lastT=t;step()}requestAnimationFrame(f)};requestAnimationFrame(f);cleanups.push(()=>alive=false);return()=>alive=false};
+
+function games(){
+ runCleanups();
+ const G=[['worm','🐛',['Wiggle Worm','விக்கிள் புழு','विगल कीड़ा','Cacing Wiggle'],'#2fbf71'],['maze','🌱',["Pip's Seed Maze",'பிப்பின் விதைப் பாதை','पिप की बीज भूलभुलैया','Pagar Biji Pip'],'#ff9f43'],['bubbles','🫧',['Bubble Pop','குமிழி உடை','बुलबुले फोड़ो','Pecah Buih'],'#4da3ff']];
+ stage.innerHTML=`<div class="gmenu">${G.map(g=>`<button class="gcard" data-g="${g[0]}" style="background:${g[3]}"><span>${g[1]}</span>${X(g[2])}</button>`).join('')}</div>`;
+ stage.querySelector('.gmenu').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pop();({worm,maze,bubbles})[b.dataset.g]()};
+ say(w('games'));
+}
+function gameShell(cols,rows){stage.innerHTML='<div class="game" id="gw"></div>';const gw=$('#gw');const c=makeCanvas(cols,rows);gw.appendChild(c.cv);return{...c,gw}}
+
+function worm(){
+ runCleanups();const portrait=innerHeight>innerWidth;const C=portrait?9:13,Rw=portrait?12:9;
+ const {cv,g,cell,gw}=gameShell(C,Rw);let body=[[3,4],[2,4],[1,4]],dir='r',nd='r',eaten=0,fruit=null,FR=['🍎','🍓','🍌','🍊','🍉','🍇','🥭','🍐'];let fe=R(FR);
+ const place=()=>{do{fruit=[Math.floor(Math.random()*C),Math.floor(Math.random()*Rw)]}while(body.some(b=>b[0]===fruit[0]&&b[1]===fruit[1]));fe=R(FR)};place();
+ gw.appendChild(controls(cv,d=>{const opp={u:'d',d:'u',l:'r',r:'l'};if(d!==opp[dir])nd=d}));
+ const draw=()=>{g.fillStyle='#eafbe9';g.fillRect(0,0,C*cell,Rw*cell);g.fillStyle='#d6f5d3';for(let x=0;x<C;x++)for(let y=0;y<Rw;y++)if((x+y)%2)g.fillRect(x*cell,y*cell,cell,cell);
+  g.font=Math.floor(cell*.8)+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(fe,fruit[0]*cell+cell/2,fruit[1]*cell+cell/2+2);
+  body.slice().reverse().forEach((b,i,a)=>{const head=i===a.length-1;g.fillStyle=head?'#2fbf71':(i%2?'#5ee08f':'#7be39a');g.beginPath();g.arc(b[0]*cell+cell/2,b[1]*cell+cell/2,cell*(head?.48:.42),0,7);g.fill();
+   if(head){g.fillStyle='#fff';const [dx,dy]=DIRS[dir];[[-1],[1]].forEach(([s])=>{const ex=b[0]*cell+cell/2+dx*cell*.15+(-dy)*s*cell*.18,ey=b[1]*cell+cell/2+dy*cell*.15+dx*s*cell*.18;g.beginPath();g.arc(ex,ey,cell*.12,0,7);g.fill();g.fillStyle='#2a2140';g.beginPath();g.arc(ex+dx*2,ey+dy*2,cell*.06,0,7);g.fill();g.fillStyle='#fff'})}})};
+ const step=()=>{dir=nd;const [dx,dy]=DIRS[dir];const h=[(body[0][0]+dx+C)%C,(body[0][1]+dy+Rw)%Rw];body.unshift(h);
+  if(h[0]===fruit[0]&&h[1]===fruit[1]){eaten++;pop();say(cap(num(Math.min(eaten,10)))+'!',false);setBubble('🐛 '+eaten);place();if(eaten===10){stop();later(()=>splash(w('wormStar'),[[w('again'),worm],[w('home'),goHome]]),400)}}else body.pop();draw()};
+ draw();const stop=loop(step,420);say(w('wormGo'));
+}
+
+const MAZE=['###########','#.........#','#.##.#.##.#','#.#.....#.#','#...###...#','#.#.....#.#','#.##.#.##.#','#.........#','###########'];
+function maze(){
+ runCleanups();const C=MAZE[0].length,Rw=MAZE.length;const {cv,g,cell,gw}=gameShell(C,Rw);
+ const wall=(x,y)=>MAZE[y]?.[x]==='#';const seeds=new Set();MAZE.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='.'&&!(x===1&&y===1))seeds.add(x+','+y)}));const total=seeds.size;
+ let p={x:1,y:1,d:'r',nd:'r'};const clouds=[{x:9,y:7,d:'l'},{x:5,y:3,d:'r'}];let booT=0;
+ gw.appendChild(controls(cv,d=>p.nd=d));
+ const can=(x,y,d)=>{const [dx,dy]=DIRS[d];return!wall(x+dx,y+dy)};
+ const draw=()=>{g.fillStyle='#fff8e8';g.fillRect(0,0,C*cell,Rw*cell);
+  MAZE.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#'){g.fillStyle='#7bd389';g.beginPath();g.roundRect?g.roundRect(x*cell+2,y*cell+2,cell-4,cell-4,cell*.25):g.rect(x*cell+2,y*cell+2,cell-4,cell-4);g.fill()}}));
+  g.fillStyle='#e0a030';seeds.forEach(k=>{const [x,y]=k.split(',').map(Number);g.beginPath();g.ellipse(x*cell+cell/2,y*cell+cell/2,cell*.1,cell*.14,0,0,7);g.fill()});
+  clouds.forEach(c=>{const cx=c.x*cell+cell/2,cy=c.y*cell+cell/2;g.fillStyle='#bfe6ff';g.strokeStyle='#7cc4f5';g.lineWidth=2;g.beginPath();g.arc(cx-cell*.18,cy,cell*.26,0,7);g.arc(cx+cell*.18,cy,cell*.26,0,7);g.arc(cx,cy-cell*.16,cell*.28,0,7);g.fill();g.fillStyle='#2a2140';g.beginPath();g.arc(cx-cell*.1,cy-cell*.04,cell*.05,0,7);g.arc(cx+cell*.1,cy-cell*.04,cell*.05,0,7);g.fill()});
+  if(pipImg.complete)g.drawImage(pipImg,p.x*cell+cell*.04,p.y*cell-cell*.02,cell*.92,cell)};
+ const step=()=>{if(can(p.x,p.y,p.nd))p.d=p.nd;if(can(p.x,p.y,p.d)){const [dx,dy]=DIRS[p.d];p.x+=dx;p.y+=dy}
+  const k=p.x+','+p.y;if(seeds.delete(k)){tone([[880,.06,0]]);setBubble('🌱 '+(total-seeds.size)+' / '+total)}
+  clouds.forEach(c=>{const opts=Object.keys(DIRS).filter(d=>can(c.x,c.y,d));const back={u:'d',d:'u',l:'r',r:'l'}[c.d];const fw=opts.filter(d=>d!==back);c.d=R(fw.length?fw:opts);const [dx,dy]=DIRS[c.d];if(Math.random()<.8){c.x+=dx;c.y+=dy}
+   if(c.x===p.x&&c.y===p.y&&Date.now()-booT>2500){booT=Date.now();tone([[520,.1,0],[780,.12,.1]]);say(w('mazeBoo'),false)}});
+  draw();if(!seeds.size){stop();later(()=>splash(w('mazeStar'),[[w('again'),maze],[w('home'),goHome]]),400)}};
+ pipImg.onload=draw;draw();const stop=loop(step,300);say(w('mazeGo'));
+}
+
+function bubbles(){
+ runCleanups();const box=stage.getBoundingClientRect();stage.innerHTML='<div class="game"><canvas id="bc"></canvas></div>';const cv=$('#bc');const W2=Math.floor(box.width-24),H2=Math.floor(box.height-24);const dpr=Math.min(2,devicePixelRatio||1);cv.width=W2*dpr;cv.height=H2*dpr;cv.style.width=W2+'px';cv.style.height=H2+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);
+ const cols=['#ff8fc7','#8fe3ff','#ffd93d','#a77bff','#7be39a','#ff9f43'];let bs=[],popped=0,parts=[];
+ const content=()=>{const r=Math.random();if(r<.4){const n=1+Math.floor(Math.random()*cm());return{t:String(n),s:cap(num(n))}}if(r<.7){const a=R(abList());return{t:a[0],s:lname(a[0])}}const a=R(ANI);return{t:a[0],s:cap(X(a[1]))}};
+ const add=()=>{const r=Math.min(W2,H2)*(.08+Math.random()*.05);bs.push({x:r+Math.random()*(W2-2*r),y:H2+r,r,v:.6+Math.random()*.7,c:R(cols),w:Math.random()*6,...content()})};
+ cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;for(let i=bs.length-1;i>=0;i--){const q=bs[i];if(Math.hypot(q.x-x,q.y-y)<q.r*1.15){bs.splice(i,1);popped++;tone([[600+Math.random()*400,.08,0]]);say(q.s,false);setBubble('🫧 '+popped);for(let k=0;k<8;k++)parts.push({x:q.x,y:q.y,a:k*Math.PI/4,l:12,c:q.c});if(popped%20===0){later(()=>splash(w('bubStar'),[[w('keep'),()=>{}],[w('home'),goHome]]),300)}break}}});
+ let t=0;loop(()=>{t++;if(bs.length<7&&t%40===0)add();g.clearRect(0,0,W2,H2);const gr=g.createLinearGradient(0,0,0,H2);gr.addColorStop(0,'#d8f3ff');gr.addColorStop(1,'#eef1ff');g.fillStyle=gr;g.fillRect(0,0,W2,H2);
+  bs.forEach(q=>{q.y-=q.v;q.w+=.03;const x=q.x+Math.sin(q.w)*6;g.globalAlpha=.85;g.fillStyle=q.c;g.beginPath();g.arc(x,q.y,q.r,0,7);g.fill();g.globalAlpha=1;g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(x-q.r*.4,q.y-q.r*.4,q.r*.18,0,7);g.fill();g.fillStyle='#2a2140';g.font='700 '+Math.floor(q.r*.9)+'px Fredoka,system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(q.t,x,q.y+2);q.x=x-Math.sin(q.w)*6});
+  bs=bs.filter(q=>q.y>-q.r);parts.forEach(p=>{p.l--;g.fillStyle=p.c;g.beginPath();g.arc(p.x+Math.cos(p.a)*(14-p.l)*4,p.y+Math.sin(p.a)*(14-p.l)*4,4,0,7);g.fill()});parts=parts.filter(p=>p.l>0)},16);
+ for(let i=0;i<4;i++)add();bs.forEach((q,i)=>q.y=H2*(.4+i*.15));say(w('bubGo'));
+}
+
+/* Pip dance on home */
+const pipDance=()=>{const el=$('#hpip');const a=R(['jump','dance','spin']);el.classList.remove('jump','dance','spin');void el.offsetWidth;el.classList.add(a);tone(R([[[700,.08,0],[900,.08,.1],[1100,.12,.2]],[[500,.1,0],[650,.1,.12],[500,.1,.24],[800,.2,.36]]]))};
+
+const FN={colour,shapes,count:counting,abc,match,feel,big,games,pattern,onemore,letterpic};
 
 /* ---------- Talk to Pip ---------- */
 let talking=false;
@@ -715,42 +969,77 @@ const talk=async()=>{
 /* ---------- home + navigation ---------- */
 const renderHome=()=>{
  document.documentElement.lang=S.lang;
- $('#tiles').innerHTML=ACTS.map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
+ const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
  $('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
  $('#vol').innerHTML=I.vol(S.sound?S.vol:0);
+ $('#ages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');
  updateStars();
 };
 $('#hpip').innerHTML=pip('happy');$('#ppip').innerHTML=pip('happy');$('#homeBtn').innerHTML=I.home;$('#mic').innerHTML=I.mic;
-renderHome();setBubble(w('hello'));
-const openAct=id=>{const a=ACTS.find(x=>x.id===id);clearT();$('#home').classList.remove('on');$('#play').classList.add('on');document.body.style.setProperty('--tint',a.tint);$('#pextra').innerHTML='';$('#pextra').onclick=null;stage.innerHTML='';FN[id]()};
-const goHome=()=>{clearT();try{speechSynthesis.cancel()}catch(e){}document.querySelector('.splash')?.remove();$('#play').classList.remove('on');$('#home').classList.add('on');stage.innerHTML='';updateStars();setBubble(w('next'))};
+renderHome();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));
+const openAct=id=>{const a=ACTS.find(x=>x.id===id);clearT();runCleanups();$('#home').classList.remove('on');$('#play').classList.add('on');document.body.style.setProperty('--tint',a.tint);$('#pextra').innerHTML='';$('#pextra').onclick=null;stage.innerHTML='';FN[id]()};
+const goHome=()=>{clearT();runCleanups();try{speechSynthesis.cancel()}catch(e){}document.querySelector('.splash')?.remove();$('#play').classList.remove('on');$('#home').classList.add('on');stage.innerHTML='';updateStars();setBubble(nm()?w('hiName',{n:nm()}):w('next'))};
 $('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(t){pop();openAct(t.dataset.a)}};
 $('#homeBtn').onclick=goHome;
 $('#ppip').onclick=()=>{jump($('#ppip'));if(last)say(last)};
-$('#hpip').onclick=()=>{jump($('#hpip'));say(R(X(W.chat)))};
+$('#hpip').onclick=()=>{pipDance();say(R(X(W.chat)))};
 $('#mic').onclick=talk;
-$('#langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();renderHome();say(w('hello'))};
+$('#langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();renderHome();say(nm()?w('hiName',{n:nm()}):w('hello'))};
+$('#ages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();renderHome();pop();say(w('age'+S.age))};
 const VOLS=[1,0.7,0.35,0];
 $('#vol').onclick=()=>{const cur=S.sound?S.vol:0;const k=VOLS.indexOf(cur);const nv=VOLS[(k+1)%VOLS.length];S.vol=nv;S.sound=nv>0;save();renderHome();if(nv)pop()};
 
 /* ---------- grown-ups ---------- */
 const OPTS=[
  {k:'lang',l:'Language',o:LANGS.map(([k,n])=>[k,n])},
+ {k:'age',l:'Age group',o:[['34','Ages 3–4'],['45','Ages 4–5']]},
  {k:'vol',l:'Volume',o:[[0,'Off'],[0.35,'Low'],[0.7,'Medium'],[1,'High']]},
+ {k:'vg',l:'Voice',o:[['f','Woman'],['m','Man']]},
  {k:'rate',l:'Voice speed',o:[[0.75,'Slower'],[0.9,'Normal']]},
  {k:'mic',l:'Talk to Pip (microphone)',o:[[true,'On'],[false,'Off']]},
  {k:'countMax',l:'Counting goes up to',o:[[5,'5'],[10,'10']]},
  {k:'letters',l:'Letter game uses',o:[['af','First 6 letters'],['az','All letters']]},
  {k:'level',l:'Memory Match cards',o:[[0,'6'],[1,'8'],[2,'12']]}];
 const voiceNote=()=>{const code=LANGS[LI()][2];const v=voiceFor(code);$('#vnote').textContent=v?`Voice for ${LANGS[LI()][1]}: ${v.name}.`:`This device has no ${LANGS[LI()][1]} voice, so Pip shows the words without speaking them. On iPad you can add one in Settings › Accessibility › Spoken Content › Voices.`};
-const renderSets=()=>{$('#sets').innerHTML=OPTS.map((s,i)=>`<div class="set"><span>${s.l}</span><div class="seg">${s.o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" class="${S[s.k]===v?'sel':''}">${t}</button>`).join('')}</div></div>`).join('');voiceNote()};
-$('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(['rate','vol','lang'].includes(s.k))say(w('hello'))};
+const renderVoiceRows=()=>{const code=LANGS[LI()][2],p=code.slice(0,2);const vs=voices.filter(v=>vlang(v).toLowerCase().startsWith(p)&&!NOVELTY.test(v.name));
+ const accs=[...new Set(voices.filter(v=>vlang(v).startsWith('en')).map(vlang))];$('#vacc').innerHTML='<option value="">Automatic</option>'+accs.map(a=>`<option value="${a}" ${S.vacc===a?'selected':''}>${ACC[a]||a}</option>`).join('');$('#accRow').style.display=S.lang==='en'?'':'none';
+ $('#vname').innerHTML='<option value="">Choose for me</option>'+vs.sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.name)}" ${S.vname===v.name?'selected':''}>${esc(v.name)} (${ACC[vlang(v)]||vlang(v)}${FEM.test(v.name)?', woman':MAL.test(v.name)?', man':''})</option>`).join('')};
+$('#vacc').onchange=e=>{S.vacc=e.target.value;S.vname='';save();renderSets();say(w('hello'))};
+$('#vname').onchange=e=>{S.vname=e.target.value;save();renderSets();say(w('hello'))};
+$('#vtest').onclick=()=>say(nm()?w('hiName',{n:nm()}):w('hello'));
+const renderSets=()=>{renderVoiceRows();$('#sets').innerHTML=OPTS.map((s,i)=>`<div class="set"><span>${s.l}</span><div class="seg">${s.o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" class="${S[s.k]===v?'sel':''}">${t}</button>`).join('')}</div></div>`).join('');voiceNote()};
+$('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg'].includes(s.k))say(w('hello'))};
 let gt=null;const gate=$('#gate');
 const gateOff=()=>{clearTimeout(gt);gate.classList.remove('hold')};
-gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();$('#parent').classList.add('on')},2000)});
+gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>gate.addEventListener(ev,gateOff));
 $('#closeP').onclick=()=>$('#parent').classList.remove('on');
 let armed=false;$('#resetD').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to clear';setTimeout(()=>{armed=false;e.target.textContent='Clear all drawings'},3000);return}S.fills={};S.doneP={};save();armed=false;e.target.textContent='Drawings cleared'};
+/* ---------- welcome ---------- */
+const showWelcome=()=>{
+ const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}">${n}</button>`).join('');$('#wages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('askName');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wskip').textContent=w('skip')};
+ $('#wpip').innerHTML=pip('happy');wl();$('#wname').value=S.name||'';
+ $('#home').classList.remove('on');$('#welcome').classList.add('on');
+ $('#wlangs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();wl();renderHome();say(w('askName'))};
+ $('#wages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();wl();renderHome();pop()};
+ $('#wpip').onclick=()=>{jump($('#wpip'));say(w('askName'))};
+ const done=named=>{S.welcomed=true;if(named)S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
+ $('#wgo').onclick=()=>done(true);$('#wskip').onclick=()=>done(false);
+ $('#wname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(true)}};
+};
+if(!S.welcomed)showWelcome();
+$('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
+
+/* ---------- install as app ---------- */
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('#install').onclick=async()=>{const n=$('#installNote');
+ if(matchMedia('(display-mode: standalone)').matches){n.textContent='Already installed: you are using the app now.';return}
+ if(deferredInstall){deferredInstall.prompt();try{const r=await deferredInstall.userChoice;n.textContent=r.outcome==='accepted'?'Installed! Look for the Pip icon on your desktop or home screen.':'Not installed. You can try again any time.'}catch(e){}deferredInstall=null;return}
+ n.textContent=isIOS?'On iPad or iPhone: open this page in Safari, tap the Share button, then "Add to Home Screen".':'Open https://selvakumaran1986.github.io/pips-playground/ in Chrome or Edge, then click the install icon at the right of the address bar (or menu › "Install Pip\'s Playground"). On Android, use Chrome menu › "Add to Home screen".'};
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
 }
 </script>
 </body>
