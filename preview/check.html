@@ -12,6 +12,6 @@ const sc=parseFloat(q.get('scale')||'1');
 (q.get('f')||'375x667,393x852').split(',').forEach(f=>{const [w,h]=f.split('x').map(Number);if(!w||!h)return;
  const fig=document.createElement('figure');fig.innerHTML=`<figcaption>${w} × ${h}</figcaption>`;
  const box=document.createElement('div');box.style.cssText=`width:${w*sc}px;height:${h*sc}px;overflow:hidden`;
- const fr=document.createElement('iframe');fr.src='index.html';fr.width=w;fr.height=h;fr.style.cssText=`transform:scale(${sc});transform-origin:0 0`;
+ const fr=document.createElement('iframe');fr.src='index.html?cb='+Date.now();fr.width=w;fr.height=h;fr.style.cssText=`transform:scale(${sc});transform-origin:0 0`;
  box.appendChild(fr);fig.appendChild(box);document.getElementById('row').appendChild(fig)});
 </script></body></html>
