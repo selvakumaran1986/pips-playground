@@ -240,7 +240,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 .wob{animation:wob .35s}
 .popin{animation:pop .4s}
 @media (orientation:portrait){.tiles,.tiles.many{grid-auto-rows:minmax(118px,1fr)}}
-@media (max-width:600px){.hhead{padding-right:76px}.pipbtn{width:70px}h1{font-size:28px}.stars{top:10px;right:10px;font-size:17px;padding:5px 11px}.bubble{font-size:17px;padding:8px 14px}.mic{width:52px;height:52px}.mic svg{width:26px;height:26px}.tile .ic,.tiles.many .tile .ic{width:min(56%,64px)}.tiles.many .tile b,.tile b{font-size:17px}.tile{padding:10px 6px}}
+@media (max-width:600px){.hhead{padding-top:14px}.pipbtn{width:70px}.hhead>div{flex:1;min-width:0}h1{font-size:28px;white-space:nowrap}.hrow{flex-wrap:nowrap}.hrow .bubble{flex:1;min-width:0}.stars{top:auto;right:auto;left:calc(clamp(16px,3vw,40px) + 68px);bottom:calc(20px + env(safe-area-inset-bottom));font-size:17px;padding:8px 12px}.bubble{font-size:17px;padding:8px 14px}.mic{width:52px;height:52px}.mic svg{width:26px;height:26px}.tile .ic,.tiles.many .tile .ic{width:min(56%,64px)}.tiles.many .tile b,.tile b{font-size:17px}.tile{padding:10px 6px}}
 /* welcome: first-time setup */
 .wcard{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,520px);margin:auto}
 .whead{display:flex;align-items:center;gap:12px}
