@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview check (team use)</title>
+<style>body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#ddd}.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}figure{margin:0}figcaption{font-size:13px;margin-bottom:4px}iframe{border:1px solid #888;background:#fff;display:block}</style></head>
+<body><div class="row" id="row"></div>
+<script>
+/* Team check page for the preview: shows the app at phone and tablet sizes. Only sets up a device that has not finished the first screen. */
+const q=new URLSearchParams(location.search);
+const age=q.get('setup');
+if(age){let s={};try{s=JSON.parse(localStorage.getItem('pip.v1')||'{}')}catch(e){}if(!s.welcomed){s.welcomed=true;s.age=age==='34'?'34':'45';localStorage.setItem('pip.v1',JSON.stringify(s))}}
+const sc=parseFloat(q.get('scale')||'1');
+(q.get('f')||'375x667,393x852').split(',').forEach(f=>{const [w,h]=f.split('x').map(Number);if(!w||!h)return;
+ const fig=document.createElement('figure');fig.innerHTML=`<figcaption>${w} × ${h}</figcaption>`;
+ const box=document.createElement('div');box.style.cssText=`width:${w*sc}px;height:${h*sc}px;overflow:hidden`;
+ const fr=document.createElement('iframe');fr.src='index.html';fr.width=w;fr.height=h;fr.style.cssText=`transform:scale(${sc});transform-origin:0 0`;
+ box.appendChild(fr);fig.appendChild(box);document.getElementById('row').appendChild(fig)});
+</script></body></html>
