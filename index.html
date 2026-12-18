@@ -195,12 +195,25 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 @media (max-width:900px){.tiles{padding-bottom:140px}.foot .gate{margin-left:0}}
 .tiles.many .tile b{font-size:clamp(18px,2.6vmin,26px)}
 .ages button{font-size:16px}
-#welcome{background:linear-gradient(#8ed8f8,#d8f3ff);align-items:center;justify-content:center;gap:14px;padding:20px;overflow:auto}
-#welcome .wp{width:clamp(120px,22vmin,200px)}
+#welcome{background:linear-gradient(#8ed8f8,#d8f3ff);align-items:center;justify-content:flex-start;gap:14px;padding:20px 16px calc(20px + env(safe-area-inset-bottom));overflow:auto}
+#welcome .wp{width:clamp(84px,18vmin,140px);flex:none;background:none;padding:0}
+#welcome .wp svg{width:100%;height:auto;display:block}
 #welcome h2{margin:0;font-size:clamp(28px,5vmin,46px);text-align:center;color:#2a2140}
 #welcome label{font-size:16px;font-weight:600;display:block;margin:0 0 6px;text-align:center}
 #welcome input,.panel input{font:inherit;font-size:22px;padding:12px 18px;border-radius:20px;border:3px solid #2a2140;width:min(80vw,360px);text-align:center;background:#fff;-webkit-user-select:text;user-select:text}
 .wrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.wcard{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,520px);margin:auto}
+.whead{display:flex;align-items:center;gap:12px}
+.whead .wp{width:clamp(84px,18vmin,140px);flex:none;background:none;padding:0}
+.whead .bubble{font-size:clamp(18px,2.8vmin,24px)}
+.wsec{width:100%;background:rgba(255,255,255,.7);border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wsec h3{margin:0;font-size:19px;color:#2a2140;text-align:center}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.wgrid button{background:#fff;border-radius:20px;min-height:64px;font-size:22px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.1);border:3px solid transparent}
+.wgrid button.sel{background:#2a2140;color:#fff}
+.wgrid button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.wnote{margin:0;font-size:15px;color:#4a4260;text-align:center;font-family:system-ui,sans-serif}
+#welcome #wname{width:100%;max-width:360px}
 .skip{background:none;text-decoration:underline;font-size:17px;min-height:44px}
 .dance{animation:dance 1s}
 .spin{animation:spin2 .9s}
@@ -317,20 +330,20 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   </header>
   <div class="tiles" id="tiles"></div>
   <div class="foot">
-    <div class="langs" id="langs"></div>
     <button class="vol" id="vol" aria-label="Volume"></button>
     <button id="gate" class="gate" aria-label="Grown-ups area: press and hold">Grown-ups · press and hold</button>
   </div>
 </section>
 
 <section id="welcome" class="screen">
-  <div class="langs" id="wlangs"></div>
-  <div class="wp" id="wpip"></div>
-  <h2 id="wq"></h2>
-  <div><label for="wname" id="wlbl"></label><input id="wname" maxlength="24" autocomplete="off" enterkeyhint="done"></div>
-  <div class="langs" id="wages"></div>
-  <div class="wrow"><button class="cta" id="wgo"></button></div>
-  <button class="skip" id="wskip"></button>
+ <div class="wcard">
+  <div class="whead"><button class="wp" id="wpip" aria-label="Hear Pip"></button><p class="bubble" id="wq"></p></div>
+  <div class="wsec"><h3 id="wlangL">Language · மொழி · भाषा · Bahasa</h3><div class="wgrid" id="wlangs"></div></div>
+  <div class="wsec"><h3 id="wageL"></h3><div class="wgrid" id="wages"></div></div>
+  <div class="wsec"><label for="wname" id="wlbl"></label><input id="wname" maxlength="24" autocomplete="off" enterkeyhint="done"></div>
+  <button class="cta" id="wgo"></button>
+  <p class="wnote" id="wnote"></p>
+ </div>
 </section>
 
 <section id="play" class="screen">
@@ -356,6 +369,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
     <div class="set"><span>Hear it</span><button class="btn" id="vtest">Test voice</button></div>
     <p class="vnote" id="vnote"></p>
     <p class="vnote">Tip for a natural, less robotic voice on iPad: Settings › Accessibility › Spoken Content › Voices › English, then download an "Enhanced" or "Premium" voice (for example Karen, Serena or Daniel). Tamil, Hindi and Malay voices are in the same place. Then pick it here.</p>
+    <div class="set"><span>First screen (language, age and name)</span><button class="btn" id="rewelcome">Show it again</button></div>
     <div class="set"><span>Install as an app (desktop shortcut or home-screen icon)</span><button class="btn" id="install">Install</button></div>
     <p class="vnote" id="installNote"></p>
     <div class="set"><span>Level progress (activities and mini games)</span><button class="btn warn" id="resetG">Start levels again</button></div>
@@ -381,7 +395,8 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
   "v0.3 2026-12-14 (Selva's feedback): welcome screen asking the child's name (used in greetings and celebrations); Ages 3-4 / 4-5 switch; counting up to 10 by default; ages 4-5: Pattern Party, One More!, Letter Pictures, harder Memory Match and all letters; ages 3-4: Big and Small; Mini Games for both ages: Wiggle Worm (snake-style), Pip's Seed Maze (maze-chase style, friendly clouds, no losing), Bubble Pop; Pip dances when tapped; Colour Garden now 18 pictures (oil lamp, ketupat, lantern, Christmas tree, cat, elephant); voice choice in Grown-ups (woman/man, English accent, exact device voice, test button; prefers Enhanced/Premium voices, woman by default, less robotic pitch); install as an app (desktop shortcut / home-screen icon) with manifest, icons and offline cache on the public site",
   "v0.4 2026-12-15 (Selva's feedback): Mini Games rebuilt with 50 levels each in 4 bands (Easy 1-12, Medium 13-25, Hard 26-38, Extra hard 39-50) and a level picker with stars and step-by-step unlocking. Seed Maze: smooth movement, Pip waits for the first arrow, 50 generated mazes growing in size, Easy clouds come near but always miss, from Medium a cloud bump costs a heart (3 hearts, then the level restarts). Wiggle Worm: speed, fruit goal and rocks increase; Hard has solid walls, Extra hard also self-bumps. Bubble Pop: Medium 'pop only the animals/numbers/letters', Hard 'pop only 3', Extra hard target changes. Age choice moved off the home screen into Grown-ups (and the welcome screen). Grown-ups: unlock all levels, reset level progress. Phone layouts added (iPhone/Android portrait and landscape: scrolling home screen, smaller header and buttons, two-row top bar).",
-  "v0.5 2026-12-16: Levels for the learning activities, the same 4 bands as the mini games (Easy 1-12, Medium 13-25, Hard 26-38, Extra hard 39-50), 5 right answers per level, step-by-step unlocking, coloured Level button with progress dots. Counting: numbers grow from 1-3 up to 10, more modes from level 7/13, closer plates later. Shapes: 2 shapes up to 5. Letters (Find): first 6 letters with 2 choices up to all letters with 4. Memory Match: 2 pairs up to 8 (one board per level). Patterns: AB up to ABAC. Ages 4-5 start Counting, Letters and Memory Match at Medium. NEW ages 4-5: Add It Up ('2 and 3 make?') with pictures, tap-to-count and gentle count-together help, sums up to 4, 5, 7 then 10. Two new colouring pictures (snail, hot-air balloon; 20 in total). Grown-ups: level notes; old 'Letter game uses' and 'Memory Match cards' settings replaced by levels."
+  "v0.5 2026-12-16: Levels for the learning activities, the same 4 bands as the mini games (Easy 1-12, Medium 13-25, Hard 26-38, Extra hard 39-50), 5 right answers per level, step-by-step unlocking, coloured Level button with progress dots. Counting: numbers grow from 1-3 up to 10, more modes from level 7/13, closer plates later. Shapes: 2 shapes up to 5. Letters (Find): first 6 letters with 2 choices up to all letters with 4. Memory Match: 2 pairs up to 8 (one board per level). Patterns: AB up to ABAC. Ages 4-5 start Counting, Letters and Memory Match at Medium. NEW ages 4-5: Add It Up ('2 and 3 make?') with pictures, tap-to-count and gentle count-together help, sums up to 4, 5, 7 then 10. Two new colouring pictures (snail, hot-air balloon; 20 in total). Grown-ups: level notes; old 'Letter game uses' and 'Memory Match cards' settings replaced by levels.",
+  "v0.5.1 2026-12-18 (Selva's feedback, phone layout): first screen asks language and age (and the optional name) with big buttons and no skip; the language bar is off the home screen, so language and age change only in the Grown-ups area; Grown-ups can show the first screen again"
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -837,6 +852,9 @@ function feel(){
 Object.assign(W,{
  hiName:['Hi {n}! What shall we play?','வணக்கம் {n}! என்ன விளையாடலாம்?','नमस्ते {n}! क्या खेलें?','Hai {n}! Jom main apa?'],
  wellName:['Well done, {n}!','சபாஷ் {n}!','शाबाश {n}!','Syabas {n}!'],
+ getReady:["Hi! I'm Pip. Let's get ready to play!",'வணக்கம்! நான் பிப். விளையாடத் தயாராகலாம்!','नमस्ते! मैं पिप हूँ। चलो खेलने की तैयारी करें!','Hai! Saya Pip. Jom bersedia untuk bermain!'],
+ ageQ:['How old is the child?','குழந்தையின் வயது என்ன?','बच्चे की उम्र क्या है?','Berapa umur anak?'],
+ laterNote:['A grown-up can change these any time in the Grown-ups area.','இவற்றைப் பெரியவர்கள் பகுதியில் எப்போது வேண்டுமானாலும் மாற்றலாம்.','इन्हें कभी भी बड़ों वाले हिस्से में बदला जा सकता है।','Orang dewasa boleh tukar ini bila-bila masa di ruang Orang Dewasa.'],
  askName:["Hello! I'm Pip. What's your name?",'வணக்கம்! நான் பிப். உன் பெயர் என்ன?','नमस्ते! मैं पिप हूँ। तुम्हारा नाम क्या है?','Hai! Saya Pip. Siapa nama kamu?'],
  nameLbl:["Child's name (a grown-up can type it)",'குழந்தையின் பெயர் (பெரியவர் தட்டச்சு செய்யலாம்)','बच्चे का नाम (कोई बड़ा लिख सकता है)','Nama anak (orang dewasa boleh taip)'],
  letsPlay:["Let's play!",'விளையாடலாம்!','चलो खेलें!','Jom main!'],
@@ -1196,7 +1214,7 @@ const talk=async()=>{
 const renderHome=()=>{
  document.documentElement.lang=S.lang;
  const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
- $('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
+ if($('#langs'))$('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
  $('#vol').innerHTML=I.vol(S.sound?S.vol:0);
  if($('#ages'))$('#ages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');
  updateStars();
@@ -1210,7 +1228,7 @@ $('#homeBtn').onclick=goHome;
 $('#ppip').onclick=()=>{jump($('#ppip'));if(last)say(last)};
 $('#hpip').onclick=()=>{pipDance();say(R(X(W.chat)))};
 $('#mic').onclick=talk;
-$('#langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();renderHome();say(nm()?w('hiName',{n:nm()}):w('hello'))};
+if($('#langs'))$('#langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();renderHome();say(nm()?w('hiName',{n:nm()}):w('hello'))};
 if($('#ages'))$('#ages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();renderHome();pop();say(w('age'+S.age))};
 const VOLS=[1,0.7,0.35,0];
 $('#vol').onclick=()=>{const cur=S.sound?S.vol:0;const k=VOLS.indexOf(cur);const nv=VOLS[(k+1)%VOLS.length];S.vol=nv;S.sound=nv>0;save();renderHome();if(nv)pop()};
@@ -1243,17 +1261,18 @@ let armedG=false;$('#resetG').onclick=e=>{if(!armedG){armedG=true;e.target.textC
 let armed=false;$('#resetD').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to clear';setTimeout(()=>{armed=false;e.target.textContent='Clear all drawings'},3000);return}S.fills={};S.doneP={};save();armed=false;e.target.textContent='Drawings cleared'};
 /* ---------- welcome ---------- */
 const showWelcome=()=>{
- const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}">${n}</button>`).join('');$('#wages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('askName');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wskip').textContent=w('skip')};
+ const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${S.lang===k?'sel':''}" aria-pressed="${S.lang===k}">${n}</button>`).join('');$('#wages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}" aria-pressed="${S.age===k}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('getReady');$('#wageL').textContent=w('ageQ');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wnote').textContent=w('laterNote')};
  $('#wpip').innerHTML=pip('happy');wl();$('#wname').value=S.name||'';
- $('#home').classList.remove('on');$('#welcome').classList.add('on');
- $('#wlangs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();wl();renderHome();say(w('askName'))};
- $('#wages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();wl();renderHome();pop()};
- $('#wpip').onclick=()=>{jump($('#wpip'));say(w('askName'))};
- const done=named=>{S.welcomed=true;if(named)S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
- $('#wgo').onclick=()=>done(true);$('#wskip').onclick=()=>done(false);
- $('#wname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(true)}};
+ $('#home').classList.remove('on');$('#play').classList.remove('on');$('#welcome').classList.add('on');$('#welcome').scrollTop=0;
+ $('#wlangs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();wl();renderHome();pop();say(w('getReady'))};
+ $('#wages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();wl();renderHome();pop();say(w('age'+S.age))};
+ $('#wpip').onclick=()=>{jump($('#wpip'));say(w('getReady'))};
+ const done=()=>{S.welcomed=true;S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
+ $('#wgo').onclick=done;
+ $('#wname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wname').blur()}};
 };
 if(!S.welcomed)showWelcome();
+$('#rewelcome').onclick=()=>{$('#parent').classList.remove('on');clearT();runCleanups();showWelcome();say(w('getReady'))};
 $('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
 
 /* ---------- install as app ---------- */
