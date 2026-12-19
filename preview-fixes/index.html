@@ -145,6 +145,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 .mc .f.dots{position:absolute;inset:10%;padding:0;display:grid;place-items:center}
 .mc .dg{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:calc(20% / var(--c));width:calc(var(--c)*31%);max-width:100%;max-height:100%}
 .mc .dg i{display:block;aspect-ratio:1;border-radius:50%;background:#ff6fae}
+@media (orientation:portrait){.mc .dg{grid-template-columns:repeat(var(--cp),1fr);width:calc(var(--cp)*34%);gap:calc(24% / var(--cp))}}
 .mc.up{background:#fff}
 .mc.up .b{display:none}.mc.up .f{opacity:1}
 .mc.got{background:#e3ffe9;box-shadow:0 0 0 5px #2fbf71}
@@ -793,7 +794,7 @@ const CARS=[['🚗',['car','கார்','कार','kereta']],['🚌',['bus',
 const THEMES=[['animals','🐮'],['fruit','🍎'],['vehicles','🚗'],['numbers','🔢'],['letters','🔤']];
 const LEVELS=[{p:3,c:3,r:2},{p:4,c:4,r:2},{p:6,c:4,r:3}];
 const deckFor=(th,p)=>{
- if(th==='numbers'){const ns=shuffle([...Array(Math.max(p,cm())).keys()].map(x=>x+1)).slice(0,p);return ns.flatMap(n=>[{k:n,h:String(n),s:cap(num(n))},{k:n,h:`<span class="dg" style="--c:${n<=3?n:n===4?2:n<=6?3:5}" aria-label="${n}">${'<i></i>'.repeat(n)}</span>`,dots:1,s:cap(num(n))}])}
+ if(th==='numbers'){const ns=shuffle([...Array(Math.max(p,cm())).keys()].map(x=>x+1)).slice(0,p);return ns.flatMap(n=>[{k:n,h:String(n),s:cap(num(n))},{k:n,h:`<span class="dg" style="--c:${n<=3?n:n===4?2:n<=6?3:5};--cp:${n<=3?1:2}" aria-label="${n}">${'<i></i>'.repeat(n)}</span>`,dots:1,s:cap(num(n))}])}
  if(th==='letters'){const ls=shuffle(abList()).slice(0,p);return ls.flatMap(l=>[{k:l[0],h:l[0],s:lline(l)},{k:l[0],h:l[2],s:lline(l)}])}
  const src=th==='animals'?ANI:th==='fruit'?FRUIT:CARS;
  return shuffle(src).slice(0,p).flatMap(a=>{const s=cap(X(a[1]))+'!'+(a[2]?' '+X(a[2]):'');return[{k:a[0],h:a[0],s},{k:a[0],h:a[0],s}]});
