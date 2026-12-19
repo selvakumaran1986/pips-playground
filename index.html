@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pip's Playground</title>
-<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 5, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi and Malay. Children colour twenty pictures, match shapes, count picnic food, add two groups together, find letters, play memory match, finish patterns and name feelings, with 50 levels from easy to extra hard in each learning activity, plus mini games: a worm that eats fruit, a seed maze with friendly clouds and bubble popping. Big touch buttons, spoken instructions and celebration screens suit tablets.">
+<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 5, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi and Malay. Children colour twenty pictures, match shapes, count picnic food, add two groups together, find letters, hear starting sounds and pick the matching picture, play memory match, finish patterns and name feelings, with 50 levels from easy to extra hard in each learning activity, plus mini games: a worm that eats fruit, a seed maze with friendly clouds, bubble popping and catching falling fruit in a basket. Big touch buttons, spoken instructions and celebration screens suit tablets.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pip's Playground">
@@ -314,6 +314,12 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 .op{font-size:clamp(44px,8vmin,80px);font-weight:700;color:#d6336c;line-height:1}
 .addrow .pc.q{width:clamp(80px,13vmin,120px);height:clamp(80px,13vmin,120px);font-size:clamp(44px,8vmin,80px);color:#d6336c;border-color:#d6336c}
 @media (orientation:portrait){.grp{max-width:40vw}}
+.ssh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#0c8599}
+.ssh .ssl{font-size:clamp(56px,11vmin,104px);line-height:1.25}
+.ssh .ssi{font-size:clamp(24px,4.2vmin,38px);line-height:1}
+/* v0.6 */
+.gmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,1100px)}
+@media (orientation:portrait){.gmenu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -378,12 +384,14 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
     <h3>Playing together</h3>
     <ul>
       <li>Sit with your child for the first few sessions and talk about what you see.</li>
-      <li>Counting, Shapes, Letters (Find), Memory Match, Patterns and Add It Up have 50 levels in four bands: Easy, Medium, Hard and Extra hard. Five right answers finish a level (one board in Memory Match) and open the next. Your child starts at the next open level; tap the coloured Level button at the top to pick another. Ages 4–5 start Counting, Letters and Memory Match at Medium. Wrong answers never end a level.</li>
+      <li>Counting, Shapes, Letters (Find), Memory Match, Patterns, Add It Up and Starting Sounds have 50 levels in four bands: Easy, Medium, Hard and Extra hard. Five right answers finish a level (one board in Memory Match) and open the next. Your child starts at the next open level; tap the coloured Level button at the top to pick another. Ages 4–5 start Counting, Letters and Memory Match at Medium. Wrong answers never end a level.</li>
+      <li>Starting Sounds (ages 4–5): Pip says a sound and shows its letter; your child picks the picture that begins with it. In English and Malay Pip says the letter's sound ("mmm", "buh") and, in the easier levels, an example word. In Tamil and Hindi it uses the first letter of the word. Say the sounds together and play "I spy something that starts with…" around the house.</li>
+      <li>Fruit Catch (Mini Games): slide a finger to move Pip's basket. Missed fruit simply rolls away and more keeps coming, so there is no losing. From Hard, only one kind of fruit counts and the others bounce off gently.</li>
       <li>Short sessions work well. Every screen has a big home button and nothing happens when your child leaves.</li>
       <li>Take it off-screen: count real fruit, find letters on signs, colour on paper, name feelings during the day.</li>
     </ul>
     <h3>About the content</h3>
-    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop) and the Add It Up game are original games made for this project. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
+    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch) and the Add It Up and Starting Sounds games are original games made for this project; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
     <p class="maker"><img src="brand/brightseed-studio.svg" alt="Brightseed Studio" width="180" height="47"><span>Pip's Playground is made by Brightseed Studio.</span></p>
     <p style="text-align:right;margin-top:16px"><button class="btn" id="closeP" style="background:#2a2140;color:#fff">Done</button></p>
   </div>
@@ -391,7 +399,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 
 <script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.5",
+ "version": "0.6",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -399,26 +407,30 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "v0.4 2026-12-15 (Selva's feedback): Mini Games rebuilt with 50 levels each in 4 bands (Easy 1-12, Medium 13-25, Hard 26-38, Extra hard 39-50) and a level picker with stars and step-by-step unlocking. Seed Maze: smooth movement, Pip waits for the first arrow, 50 generated mazes growing in size, Easy clouds come near but always miss, from Medium a cloud bump costs a heart (3 hearts, then the level restarts). Wiggle Worm: speed, fruit goal and rocks increase; Hard has solid walls, Extra hard also self-bumps. Bubble Pop: Medium 'pop only the animals/numbers/letters', Hard 'pop only 3', Extra hard target changes. Age choice moved off the home screen into Grown-ups (and the welcome screen). Grown-ups: unlock all levels, reset level progress. Phone layouts added (iPhone/Android portrait and landscape: scrolling home screen, smaller header and buttons, two-row top bar).",
   "v0.5 2026-12-16: Levels for the learning activities, the same 4 bands as the mini games (Easy 1-12, Medium 13-25, Hard 26-38, Extra hard 39-50), 5 right answers per level, step-by-step unlocking, coloured Level button with progress dots. Counting: numbers grow from 1-3 up to 10, more modes from level 7/13, closer plates later. Shapes: 2 shapes up to 5. Letters (Find): first 6 letters with 2 choices up to all letters with 4. Memory Match: 2 pairs up to 8 (one board per level). Patterns: AB up to ABAC. Ages 4-5 start Counting, Letters and Memory Match at Medium. NEW ages 4-5: Add It Up ('2 and 3 make?') with pictures, tap-to-count and gentle count-together help, sums up to 4, 5, 7 then 10. Two new colouring pictures (snail, hot-air balloon; 20 in total). Grown-ups: level notes; old 'Letter game uses' and 'Memory Match cards' settings replaced by levels.",
   "v0.5.1 2026-12-18 (Selva's feedback, phone layout): first screen asks language and age (and the optional name) with big buttons and no skip; the language bar is off the home screen, so language and age change only in the Grown-ups area; Grown-ups can show the first screen again",
-  "v0.5.2 2026-12-18 (Selva's feedback, brand): Brightseed Studio logo and maker credit at the bottom of the Grown-ups area and on the privacy page; logo file in brand/ (no outside requests)"
+  "v0.5.2 2026-12-18 (Selva's feedback, brand): Brightseed Studio logo and maker credit at the bottom of the Grown-ups area and on the privacy page; logo file in brand/ (no outside requests)",
+  "v0.6 2026-12-18: NEW Mini Game for both ages: Fruit Catch (slide a finger to move Pip's basket; 50 levels in 4 bands; Easy one fruit at a time, Medium two, Hard 'catch only the mango' with other fruit bouncing off gently, Extra hard faster with the fruit changing every 5; missed fruit just rolls away, no losing; counts each catch aloud). NEW ages 4-5: Starting Sounds (Pip says a sound and shows its letter, the child picks the picture that starts with it; 50 levels: 2 then 3 then 4 pictures, example word in Easy/Medium, Easy uses easy continuous sounds m s f l n; English 14 sounds and Malay 10 sounds with letter sounds, Tamil 7 and Hindi 8 first letters; 'hear it again' button). Mini Games menu now 4 cards. Grown-ups notes and About the content updated. Fix: '1 star' wording in Tamil and Hindi."
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
+  "[all] PRIORITY (Selva, 19 Dec): Story Time activity, both current ages. Short original picture stories told by Pip (3-5 scenes, big pictures, spoken in all 4 languages, child taps to turn the page). After each story: 'put the pictures in order' (3 cards for 3-4, 4-5 cards for 4-5) and one gentle question ('What did Pip find?'). Start with at least 6 stories; add more each release. Levels: Easy listen + 3 cards, up to Extra hard 5 cards and 'what happens next?'. Original stories only, kind and inclusive, Malaysian/Singaporean everyday settings welcome (pasar, kampung, park, rain).",
+  "[all] PRIORITY (Selva, 19 Dec): expand to age 7. Add 'Ages 5-6' and 'Ages 6-7' to the first screen and Grown-ups (age switch and AGE_TILES), reusing existing activities at harder bands until each age has its own. Ages 5-6 first new activities: Word Builder (make 3-letter words from letter tiles), Count and Add to 20, Story Time with reading the words. Ages 6-7: Read a Short Story (sentences with tap-to-hear words and a question), Tens and Ones, Clock Time (o'clock, half past), Simple Money (Malaysian ringgit/sen coins drawn as original art). Keep the 50-level, 4-band design.",
   "[all] Google Play release. Personal developer account created 14 Dec 2026 (owner selvakumaran.sr@gmail.com). Selva is finishing Google's checks himself (ID, trader status, Android device, phone). Team can prepare now: (1) privacy.html page in the GitHub repo (no data collected; microphone used only on device; name stored on device), (2) Android package (Trusted Web Activity via PWABuilder/Bubblewrap) for https://selvakumaran1986.github.io/pips-playground/, noting that Digital Asset Links need /.well-known/assetlinks.json at the domain root (repo selvakumaran1986.github.io), (3) store listing text and screenshots. Remind Selva about the closed test: 12 testers with Android phones opted in for 14 days in a row before production.",
-  "[all] More mini games in the same gentle style: Memory Tiles (Simon-style colour sequence), Fruit Catch (move a basket), Jigsaw (4-6 piece picture puzzles from the colouring pictures), Spot the Difference",
+  "[all] More mini games in the same gentle style: Memory Tiles (Simon-style colour sequence), Jigsaw (4-6 piece picture puzzles from the colouring pictures), Spot the Difference",
   "[3-4] Pip companion: tap Pip on home for dances, giggles and 3 short original stories in all 4 languages; trial Phaser only if smooth on iPad",
-  "[4-5] Starting Sounds: hear a sound, pick the picture that starts with it (English and Malay; Tamil and Hindi use the first letter instead)",
   "[3-4] Native-speaker check of Tamil, Hindi and Malay words: apply Selva's Tamil corrections; list any phrases needing review in the report",
   "[4-5] Letter Tracing: trace big letters with a finger along a dotted path, with gentle guidance (all 4 scripts)",
-  "[4-5] My Day: put 3-4 daily-routine pictures in order and tell the story",
   "[4-5] Gentle Maze: drag Pip along a path to a friend, mazes getting a little harder",
   "[all] Grown-ups area: simple progress view (activities played, stars), stored on device only",
   "[4-5] Take Away: 'Pip has 4 apples and eats 1' with pictures, in levels",
   "[3-4] Levels for Big and Small and Feelings Friends (more sizes, more feelings in later bands)",
   "[3-4] Colour Garden: 'magic colour' mode (tap a colour name, find the part) and 4 more pictures (duck, train, hen, sun hat)",
   "[all] Recorded voice clips for Tamil/Hindi/Malay if many devices lack those voices (needs volunteer recordings with permission)",
-  "[all] Parent login with free Supabase tier + privacy notice (only when Selva confirms)"
+  "[all] Parent login with free Supabase tier + privacy notice (only when Selva confirms)",
+  "[4-5] Starting Sounds, part 2: ending sounds ('which picture ends with t?') and a 'sound hunt' with 6 pictures, tap all that start with the sound",
+  "[3-4] Fruit Catch extras: colour mode ('catch only the red ones') and a counting goal shown as dots for younger children",
+  "[all] Native-speaker check of the new Starting Sounds words (Tamil, Hindi, Malay word lists and Malay letter sounds beh/keh/peh/teh/geh)"
  ],
- "plan": "Release every 2 days. Each run: one improvement for ages 3-4 AND one step for ages 4-5. Items are tagged [3-4], [4-5] or [all]."
+ "plan": "Release every 2 days. Each run: one improvement for the younger ages (3-4) AND one step for the older ages (4-5, then 5-6 and 6-7 once added). Story Time and the age 5-7 expansion are the top priorities from Selva. Items are tagged [3-4], [4-5], [5-6], [6-7] or [all]."
 }</script>
 <script>
 {
@@ -580,7 +592,7 @@ const RAYS=`<svg class="rays" viewBox="0 0 200 200">${Array.from({length:12},(_,
 
 /* ---------- celebration splash ---------- */
 const updateStars=()=>{$('#stars').textContent='⭐ '+(S.stars||0)};
-const starTxt=()=>S.lang==='en'&&S.stars===1?'You have 1 star!':w('stars',{n:S.stars});
+const starTxt=()=>S.stars===1&&S.lang!=='ms'?X(['You have 1 star!','உன்னிடம் 1 நட்சத்திரம்!','तुम्हारे पास 1 सितारा है!']):w('stars',{n:S.stars});
 const splash=(title,btns)=>{
  S.stars=(S.stars||0)+1;save();updateStars();
  document.querySelector('.splash')?.remove();
@@ -1017,9 +1029,9 @@ const winLevel=(g,l,start)=>{const pr=prog(g);pr.s[l]=1;pr.u=Math.max(pr.u,Math.
 
 function games(){
  runCleanups();
- const G=[['worm','🐛',['Wiggle Worm','விக்கிள் புழு','विगल कीड़ा','Cacing Wiggle'],'#2fbf71'],['maze','🌱',["Pip's Seed Maze",'பிப்பின் விதைப் பாதை','पिप की बीज भूलभुलैया','Pagar Biji Pip'],'#ff9f43'],['bubbles','🫧',['Bubble Pop','குமிழி உடை','बुलबुले फोड़ो','Pecah Buih'],'#4da3ff']];
+ const G=[['worm','🐛',['Wiggle Worm','விக்கிள் புழு','विगल कीड़ा','Cacing Wiggle'],'#2fbf71'],['maze','🌱',["Pip's Seed Maze",'பிப்பின் விதைப் பாதை','पिप की बीज भूलभुलैया','Pagar Biji Pip'],'#ff9f43'],['bubbles','🫧',['Bubble Pop','குமிழி உடை','बुलबुले फोड़ो','Pecah Buih'],'#4da3ff'],['catch','🧺',['Fruit Catch','பழம் பிடி','फल पकड़ो','Tangkap Buah'],'#ff6fae']];
  stage.innerHTML=`<div class="gmenu">${G.map(g=>`<button class="gcard" data-g="${g[0]}" style="background:${g[3]}"><span>${g[1]}</span>${X(g[2])}<small>⭐ ${Object.keys(prog(g[0]).s).length} / 50</small></button>`).join('')}</div>`;
- stage.querySelector('.gmenu').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pop();const g=b.dataset.g;levelSelect(g,({worm,maze,bubbles})[g])};
+ stage.querySelector('.gmenu').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pop();const g=b.dataset.g;levelSelect(g,({worm,maze,bubbles,catch:fruitCatch})[g])};
  say(w('games'));
 }
 function gameShell(cols,rows){stage.innerHTML='<div class="game" id="gw"></div>';const gw=$('#gw');const c=makeCanvas(cols,rows);gw.appendChild(c.cv);return{...c,gw}}
@@ -1187,7 +1199,91 @@ PICS.push(
  {n:['a hot-air balloon','வெப்பக் காற்று பலூனுக்கு','गर्म हवा के गुब्बारे','belon udara panas'],parts:[BG,['path','d="M0 350q100-40 200 0t200 0v50H0z"'],['path','d="M20 120a22 22 0 0 1 34-18a26 26 0 0 1 46 6a16 16 0 0 1 2 30h-72a14 14 0 0 1-10-18z"'],['path','d="M300 80a20 20 0 0 1 30-16a24 24 0 0 1 42 6a14 14 0 0 1 2 26h-66a12 12 0 0 1-8-16z"'],['path','d="M200 36c82 0 124 62 112 132c-9 50-62 92-82 112h-60c-20-20-73-62-82-112c-12-70 30-132 112-132z"'],['ellipse','cx="200" cy="158" rx="48" ry="120"'],['rect','x="170" y="300" width="60" height="44" rx="6"']],deco:'<path class="deco" d="M172 280l4 20M228 280l-4 20M200 280v20M170 318h60"/>'}
 );
 
-const FN={colour,shapes,count:counting,abc,match,feel,big,games,pattern,onemore,letterpic,add:addup};
+/* ===== v0.6: Starting Sounds (4-5) + Fruit Catch mini game ===== */
+Object.assign(W,{
+ ssQ:['Listen: {s}... {s}... like {e}. Which picture starts with {s}?','கவனி: {s}... {s}... {e} போல! {s} எழுத்தில் தொடங்கும் படம் எது?','सुनो: {s}... {s}... जैसे {e}। {s} से कौन-सी तस्वीर शुरू होती है?','Dengar: {s}... {s}... seperti {e}. Gambar mana bermula dengan bunyi {s}?'],
+ ssQ2:['Listen: {s}... {s}... Which picture starts with {s}?','கவனி: {s}... {s}... {s} எழுத்தில் தொடங்கும் படம் எது?','सुनो: {s}... {s}... {s} से कौन-सी तस्वीर शुरू होती है?','Dengar: {s}... {s}... Gambar mana bermula dengan bunyi {s}?'],
+ ssNo:['That is {w}. Listen again: {s}... {s}...','அது {w}. மீண்டும் கேள்: {s}... {s}...','यह {w} है। फिर से सुनो: {s}... {s}...','Itu {w}. Dengar lagi: {s}... {s}...'],
+ ssOk:['Yes! {w} starts with {s}!','ஆமாம்! {w} {s} எழுத்தில் தொடங்குகிறது!','हाँ! {s} से {w}!','Ya! {w} bermula dengan {s}!'],
+ catchGo:['Slide your finger to move the basket. Catch the fruit!','விரலால் கூடையை நகர்த்து. பழங்களைப் பிடி!','उंगली से टोकरी खिसकाओ। फल पकड़ो!','Gerakkan bakul dengan jari. Tangkap buah!'],
+ catchOnly:['Catch only the {x}!','{x} மட்டும் பிடி!','सिर्फ़ {x} पकड़ो!','Tangkap {x} sahaja!'],
+ rolled:['Whoops, it rolled away! More fruit is coming.','அச்சச்சோ, உருண்டு போனது! இன்னும் பழங்கள் வருகின்றன.','अरे, लुढ़क गया! और फल आ रहे हैं।','Alamak, ia bergolek! Ada lagi buah datang.'],
+ catchStar:['What a lot of fruit!','எவ்வளவு பழங்கள்!','कितने सारे फल!','Banyaknya buah!']
+});
+/* [shown letter, spoken sound, [[word, picture],...]] - the first 5 groups are used in Easy */
+const SS={
+ en:[['m','mmm',[['moon','🌙'],['mouse','🐭'],['monkey','🐒'],['milk','🥛']]],['s','sss',[['sun','☀️'],['sock','🧦'],['snake','🐍'],['seal','🦭']]],['f','fff',[['fish','🐟'],['fox','🦊'],['feather','🪶'],['fork','🍴']]],['l','lll',[['lion','🦁'],['leaf','🍃'],['lemon','🍋'],['ladder','🪜']]],['n','nnn',[['nose','👃'],['nut','🥜'],['nest','🪺']]],
+  ['b','buh',[['bus','🚌'],['bear','🐻'],['banana','🍌'],['bee','🐝']]],['p','puh',[['panda','🐼'],['pear','🍐'],['penguin','🐧'],['pizza','🍕']]],['t','tuh',[['tiger','🐯'],['tent','⛺'],['tomato','🍅'],['teddy','🧸']]],['d','duh',[['dog','🐶'],['duck','🦆'],['drum','🥁']]],['c','kuh',[['cat','🐱'],['cake','🎂'],['carrot','🥕'],['cow','🐮']]],['h','huh',[['hat','🎩'],['horse','🐴'],['house','🏠']]],['r','rrr',[['rabbit','🐰'],['rainbow','🌈'],['rocket','🚀'],['ring','💍']]],['w','wuh',[['watermelon','🍉'],['worm','🪱'],['window','🪟']]],['g','guh',[['goat','🐐'],['grapes','🍇'],['gift','🎁']]]],
+ ms:[['m','mmm',[['monyet','🐒'],['mangga','🥭'],['mata','👁️'],['madu','🍯']]],['s','sss',[['sudu','🥄'],['siput','🐌'],['susu','🥛'],['sotong','🦑']]],['l','lll',[['lembu','🐮'],['lampu','💡'],['layang-layang','🪁']]],['n','nnn',[['nanas','🍍'],['nasi','🍚']]],['r','rrr',[['roti','🍞'],['rumah','🏠'],['roket','🚀']]],
+  ['b','beh',[['bola','⚽'],['bas','🚌'],['bunga','🌸'],['buku','📖']]],['k','keh',[['kucing','🐱'],['kek','🎂'],['kunci','🔑'],['katak','🐸']]],['p','peh',[['pisang','🍌'],['payung','☂️'],['pokok','🌳']]],['t','teh',[['telur','🥚'],['topi','🧢'],['tikus','🐭']]],['g','geh',[['gajah','🐘'],['gitar','🎸'],['gigi','🦷']]]],
+ ta:[['அ','அ',[['அணில்','🐿️'],['அன்னாசி','🍍']]],['ஆ','ஆ',[['ஆடு','🐐'],['ஆமை','🐢'],['ஆப்பிள்','🍎']]],['க','க',[['கரடி','🐻'],['கப்பல்','🚢'],['கடிகாரம்','⏰']]],['ம','ம',[['மரம்','🌳'],['மயில்','🦚'],['மலை','⛰️']]],['ப','ப',[['பந்து','⚽'],['பசு','🐄'],['பட்டம்','🪁'],['பலூன்','🎈']]],
+  ['ந','ந',[['நண்டு','🦀'],['நரி','🦊']]],['த','த',[['தக்காளி','🍅'],['தவளை','🐸']]]],
+ hi:[['क','क',[['कबूतर','🕊️'],['कछुआ','🐢'],['कप','☕']]],['म','म',[['मछली','🐟'],['मगर','🐊'],['मकान','🏠']]],['ब','ब',[['बतख','🦆'],['बकरी','🐐'],['बस','🚌']]],['प','प',[['पतंग','🪁'],['पत्ता','🍃']]],['ग','ग',[['गाय','🐄'],['गमला','🪴'],['गुब्बारा','🎈']]],
+  ['घ','घ',[['घड़ी','⏰'],['घोड़ा','🐴']]],['आ','आ',[['आम','🥭'],['आलू','🥔']]],['ट','ट',[['टमाटर','🍅'],['टोपी','🧢']]]]
+};
+function sounds(){const g='L_sound';lvPlay(g,lvStart(g),soundRound)}
+const soundRound=ctx=>{
+ const {l,b}=ctx;let busy=false;const all=SS[S.lang]||SS.en;const pool=b===0?all.slice(0,5):all;
+ const nOpt=l<=6?2:b===3?4:3;
+ const G=pool[bag('ssg_'+S.lang+(b===0?'e':'a'),pool.length)];
+ const wi=bag('ssw_'+S.lang+G[0],G[2].length);const t=G[2][wi];const ex=G[2][(wi+1)%G[2].length];
+ const others=shuffle(pool.filter(x=>x!==G)).slice(0,nOpt-1).map(g2=>R(g2[2]));
+ const opts=shuffle([t,...others]);const s=G[1];
+ const q=()=>b<=1?w('ssQ',{s,e:ex[0]}):w('ssQ2',{s});
+ stage.innerHTML=`<div class="find"><button class="opt ssh popin" id="ssh" aria-label="Hear the sound again"><span class="ssl">${G[0]}</span><span class="ssi">🔊</span></button><div class="opts">${opts.map(o=>`<button class="popt" data-w="${esc(o[0])}" aria-label="${esc(o[0])}">${o[1]}</button>`).join('')}</div></div>`;
+ $('#ssh').onclick=()=>{jump($('#ssh'));say(q())};
+ stage.querySelector('.opts').onclick=e=>{const x=e.target.closest('.popt');if(!x||busy||x.classList.contains('no'))return;const o=opts.find(z=>z[0]===x.dataset.w);
+  if(o===t){busy=true;jump(x);ctx.ok(w('ssOk',{w:cap(t[0]),s}))}
+  else{x.classList.add('no');soft();wob(x);say(w('ssNo',{w:o[0],s}))}};
+ say(q());
+};
+ACTS.push({id:'sounds',n:['Starting Sounds','முதல் எழுத்து','पहला अक्षर','Bunyi Awal'],c:'#0c8599',tint:'#e6f8fb',icon:'<svg viewBox="0 0 100 100"><path d="M10 40h14l18-14v48L24 60H10z" fill="#fff"/><path d="M52 38q8 12 0 24M60 30q14 20 0 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="66" y="34" width="30" height="36" rx="8" fill="#ffd93d"/><text x="81" y="62" text-anchor="middle" font-size="28" font-weight="700" fill="#0c8599" font-family="Fredoka,sans-serif">b</text></svg>'});
+AGE_TILES['45'].splice(1,0,'sounds');
+
+/* ---- Fruit Catch ---- */
+function fruitCatch(l=1){
+ runCleanups();clearT();const b=bandI(l),k=l-BANDS[b][1];
+ const box=stage.getBoundingClientRect();stage.innerHTML='<div class="game"><canvas id="fc"></canvas></div>';const cv=$('#fc');
+ const W2=Math.floor(box.width-24),H2=Math.floor(box.height-24);const dpr=Math.min(2,devicePixelRatio||1);cv.width=W2*dpr;cv.height=H2*dpr;cv.style.width=W2+'px';cv.style.height=H2+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);
+ const goal=5+Math.round(l*.25),fall=H2*[.16,.22,.27,.33][b]*(1+k*.02),bw=Math.max(110,W2*[.26,.22,.19,.16][b]),bh=Math.max(48,H2*.1),fr=Math.max(22,Math.min(W2,H2)*.06);
+ const maxF=[1,2,2,3][b],gap=[1.5,1.1,.95,.8][b],ground=H2*.07,bTop=H2-ground-bh;
+ let bx=W2/2,tx=W2/2,caught=0,fs=[],parts=[],over=false,missT=2,spawnT=.6,target=null;
+ const hud=()=>setBubble(lvlTag(l)+' · 🧺 '+caught+'/'+goal+(target?' · '+w('catchOnly',{x:target[0]}):''));
+ const newTarget=()=>{let nt;do{nt=R(FRUIT)}while(target&&nt===target);target=nt;say(w('catchOnly',{x:X(target[1])}),false);hud()};
+ const setX=e=>{const r=cv.getBoundingClientRect();tx=Math.max(bw/2,Math.min(W2-bw/2,e.clientX-r.left))};
+ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}setX(e)});
+ cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0)setX(e)});
+ const kd=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();tx=Math.max(bw/2,Math.min(W2-bw/2,tx+m*W2*.12))}};addEventListener('keydown',kd);cleanups.push(()=>removeEventListener('keydown',kd));
+ const spawn=()=>{const e=target&&Math.random()<.5?target:R(FRUIT);fs.push({x:fr+Math.random()*(W2-2*fr),y:-fr,v:fall*(.85+Math.random()*.3),vx:0,e,rot:Math.random()*6,bounced:false})};
+ const sky=g.createLinearGradient(0,0,0,H2);sky.addColorStop(0,'#bfe9ff');sky.addColorStop(1,'#fff6e0');
+ const draw=()=>{g.fillStyle=sky;g.fillRect(0,0,W2,H2);
+  g.fillStyle='#ffd93d';g.beginPath();g.arc(W2-60,60,30,0,7);g.fill();
+  g.fillStyle='#fff';[[W2*.2,70],[W2*.55,110]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,22,0,7);g.arc(x+26,y-10,28,0,7);g.arc(x+54,y,22,0,7);g.fill()});
+  g.fillStyle='#7bd389';g.fillRect(0,H2-ground,W2,ground);g.fillStyle='#9be3a6';g.fillRect(0,H2-ground,W2,6);
+  const ps=bh*1.5;if(pipImg.complete)g.drawImage(pipImg,bx-ps*.46,bTop-ps*.62,ps*.92,ps);
+  g.fillStyle='#c98a4b';g.strokeStyle='#8a5a2b';g.lineWidth=4;g.beginPath();g.moveTo(bx-bw/2,bTop);g.lineTo(bx+bw/2,bTop);g.lineTo(bx+bw/2-bw*.1,bTop+bh);g.lineTo(bx-bw/2+bw*.1,bTop+bh);g.closePath();g.fill();g.stroke();
+  g.strokeStyle='rgba(138,90,43,.6)';g.lineWidth=3;g.beginPath();for(let i=1;i<3;i++){const yy=bTop+bh*i/3;g.moveTo(bx-bw/2+bw*.035*i,yy);g.lineTo(bx+bw/2-bw*.035*i,yy)}g.stroke();
+  g.fillStyle='#e0a96d';g.beginPath();g.roundRect?g.roundRect(bx-bw/2-6,bTop-8,bw+12,14,7):g.rect(bx-bw/2-6,bTop-8,bw+12,14);g.fill();
+  g.font=Math.floor(fr*1.7)+'px system-ui';g.textAlign='center';g.textBaseline='middle';
+  fs.forEach(f=>{g.save();g.translate(f.x,f.y);g.rotate(Math.sin(f.rot)*.3);g.fillText(f.e[0],0,0);g.restore()});
+  parts.forEach(p=>{g.fillStyle=p.c;g.globalAlpha=Math.max(0,p.l/14);g.beginPath();g.arc(p.x+Math.cos(p.a)*(14-p.l)*4,p.y+Math.sin(p.a)*(14-p.l)*4,4,0,7);g.fill();g.globalAlpha=1})};
+ const stop=rafLoop(dt=>{if(over)return;bx+=(tx-bx)*Math.min(1,dt*12);if(missT>0)missT-=dt;
+  spawnT-=dt;if(spawnT<=0&&fs.length<maxF){spawn();spawnT=gap*(.8+Math.random()*.4)}
+  for(let i=fs.length-1;i>=0;i--){const f=fs[i];f.rot+=dt*2;
+   if(f.bounced){f.v+=fall*3*dt;f.x+=f.vx*dt}f.y+=f.v*dt;
+   if(!f.bounced&&f.y+fr*.5>=bTop&&f.y<bTop+bh*.4&&Math.abs(f.x-bx)<bw/2){
+    if(target&&f.e!==target){f.bounced=true;f.v=-fall*.9;f.vx=(f.x<bx?-1:1)*W2*.35;soft();continue}
+    fs.splice(i,1);caught++;pop();for(let q=0;q<8;q++)parts.push({x:f.x,y:bTop,a:Math.PI+q*Math.PI/7,l:14,c:R(['#ffd93d','#ff8fc7','#7be39a','#8fe3ff'])});
+    say(caught<=10?cap(num(caught))+'!':R(X(W.praise)),false);hud();
+    if(caught>=goal){over=true;stop();winLevel('catch',l,fruitCatch);return}
+    if(b===3&&caught%5===0)newTarget();continue}
+   if(f.y>H2+fr||f.x<-fr*2||f.x>W2+fr*2){fs.splice(i,1);if(!f.bounced&&(!target||f.e===target)&&missT<=0){missT=9;say(w('rolled'),false)}}}
+  parts.forEach(p=>p.l-=dt*40);parts=parts.filter(p=>p.l>0);draw()});
+ pipImg.onload=draw;draw();hud();
+ if(b>=2){target=R(FRUIT);hud();say(lvlTag(l)+'. '+w('catchGo')+' '+w('catchOnly',{x:X(target[1])}),false)}else say(lvlTag(l)+'. '+w('catchGo'),false);
+}
+
+const FN={colour,shapes,count:counting,abc,match,feel,big,games,pattern,onemore,letterpic,add:addup,sounds};
 
 /* ---------- Talk to Pip ---------- */
 let talking=false;
