@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pip's Playground</title>
-<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 5, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi and Malay. Children colour twenty pictures, match shapes, count picnic food, add two groups together, find letters, hear starting sounds and pick the matching picture, play memory match, finish patterns and name feelings, with 50 levels from easy to extra hard in each learning activity, plus mini games: a worm that eats fruit, a seed maze with friendly clouds, bubble popping and catching falling fruit in a basket. Big touch buttons, spoken instructions and celebration screens suit tablets.">
+<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 7, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi and Malay. Children colour twenty pictures, match shapes, count picnic food, add two groups together, find letters, hear starting sounds and pick the matching picture, listen to short picture stories read by Pip and put the scenes in order, build simple words from letter tiles, play memory match, finish patterns and name feelings, with 50 levels from easy to extra hard in each learning activity, plus mini games: a worm that eats fruit, a seed maze with friendly clouds, bubble popping and catching falling fruit in a basket. Big touch buttons, spoken instructions and celebration screens suit tablets.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pip's Playground">
@@ -323,6 +323,50 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 /* v0.6 */
 .gmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,1100px)}
 @media (orientation:portrait){.gmenu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v0.7 */
+.grp.g10 .item{font-size:clamp(30px,6vmin,60px)}
+.grp.g20 .item{font-size:clamp(22px,4.4vmin,44px)}
+.stbook{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px);width:100%;height:100%;justify-content:center}
+.strow{display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);width:100%;justify-content:center;min-height:0}
+.stpage{position:relative;background:#fff;border-radius:28px;padding:8px;box-shadow:0 8px 0 rgba(0,0,0,.12);width:min(76vw,calc((100dvh - 300px)*1.54),900px);line-height:0}
+.stpage svg{width:100%;height:auto;border-radius:20px;display:block}
+.stpn{position:absolute;right:16px;bottom:14px;background:rgba(255,255,255,.85);border-radius:14px;padding:4px 10px;font-size:18px;font-weight:700;line-height:1.2}
+.stcover{display:flex;flex-direction:column;align-items:center;gap:10px;line-height:1.2;padding:12px 12px 18px;width:min(70vw,calc((100dvh - 330px)*1.54),760px)}
+.stcover b{font-size:clamp(28px,5vmin,48px);color:#e8590c}
+.stcover .stc{width:100%;line-height:0}
+.stplay{position:absolute;right:-14px;bottom:-14px;width:84px;height:84px;border-radius:50%;background:#e8590c;color:#fff;display:grid;place-items:center;font-size:40px;line-height:1;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.stnav{flex:none;width:clamp(64px,9vmin,88px);height:clamp(64px,9vmin,88px);border-radius:50%;background:#fff;font-size:clamp(28px,4.4vmin,40px);box-shadow:0 6px 0 rgba(0,0,0,.12);color:#e8590c}
+.stnav.go{background:#e8590c;color:#fff}
+.stnav.ghost{visibility:hidden}
+.sttext{margin:0;background:#fff;border-radius:22px;padding:10px 20px;font-size:clamp(20px,3vmin,30px);font-weight:600;text-align:center;max-width:min(94vw,960px);box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.sttext.big{font-size:clamp(24px,3.8vmin,38px);line-height:1.5}
+.stw{background:none;padding:0 2px;border-radius:8px;font-weight:600}
+.stw:active,.stw.jump{background:#ffe8cc}
+.storder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,30px);width:100%;height:100%}
+.stslots,.stcards{display:flex;gap:clamp(8px,1.6vw,18px);flex-wrap:wrap;justify-content:center;width:100%}
+.stslot,.stcard{width:clamp(120px,min(17vw,24vh),230px);aspect-ratio:400/260;border-radius:18px;position:relative;line-height:0}
+.stslot{border:4px dashed #e8590c;background:rgba(255,255,255,.5)}
+.stslot.full{border:4px solid #2fbf71;background:#fff}
+.stslot svg,.stcard svg{width:100%;height:100%;border-radius:14px}
+.stslot i{position:absolute;left:6px;top:6px;width:32px;height:32px;border-radius:50%;background:#e8590c;color:#fff;font-style:normal;font-weight:700;font-size:20px;line-height:32px;text-align:center}
+.stslot.full i{background:#2fbf71}
+.stcard{background:#fff;padding:4px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.stcard.no{opacity:.4}.stcard.ok{outline:5px solid #2fbf71}
+.stcard.hint,.wbt.hint{animation:glow 1.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.12),0 0 0 0 rgba(255,217,61,.9)}50%{box-shadow:0 6px 0 rgba(0,0,0,.12),0 0 0 12px rgba(255,217,61,.5)}}
+.stcards.three .stcard{width:clamp(150px,min(26vw,34vh),300px)}
+.stq{background:#fff;border-radius:22px;padding:10px 22px;font-size:clamp(22px,3.4vmin,34px);font-weight:700;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.wbpic{position:relative;display:grid;place-items:center}
+.wbpic .ssi{position:absolute;right:10px;bottom:8px;font-size:clamp(22px,3.6vmin,32px)}
+.wbslots,.wbtiles{display:flex;gap:clamp(8px,1.6vw,16px);flex-wrap:wrap;justify-content:center}
+.wbs{min-width:clamp(70px,11vmin,104px);padding:0 8px;height:clamp(80px,12.5vmin,116px);border-radius:20px;border:4px dashed #1c7ed6;background:rgba(255,255,255,.6);display:grid;place-items:center;font-size:clamp(40px,7.5vmin,70px);font-weight:700;color:#1c7ed6}
+.wbs em{font-style:normal;opacity:.25}
+.wbs.on{border-style:solid;background:#fff}
+.wbt{min-width:clamp(70px,11vmin,104px);padding:0 10px;height:clamp(76px,12vmin,110px);border-radius:20px;background:#ffd93d;font-size:clamp(38px,7vmin,64px);font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+.wbt.used{visibility:hidden}
+@media (orientation:portrait){.stpage{width:min(92vw,820px)}.stcover{width:min(86vw,700px)}.strow{flex-wrap:wrap}.strow .stpage{order:-1;width:94vw}.stslot,.stcard{width:clamp(110px,28vw,220px)}.stcards.three .stcard{width:clamp(130px,42vw,300px)}}
+@media (max-width:600px),(max-height:520px){.stnav{width:64px;height:64px}.sttext{font-size:18px;padding:8px 14px}.sttext.big{font-size:21px}.stslot,.stcard{width:clamp(96px,28vw,180px)}}
+@media (max-height:520px) and (orientation:landscape){.stpage{width:min(60vw,calc((100dvh - 150px)*1.54))}.stcover{width:min(56vw,calc((100dvh - 170px)*1.54))}.stslot,.stcard{width:clamp(90px,15vw,160px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -369,7 +413,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 <div id="parent" class="modal" role="dialog" aria-modal="true" aria-labelledby="ptitle">
   <div class="panel">
     <h2 id="ptitle">Grown-ups area</h2>
-    <p>Pip's Playground is an early version for ages 3 to 5. It has no ads, no purchases, no accounts and no tracking. Drawings, stars and settings stay on this device. Talk to Pip records 3 seconds of sound, plays it back in Pip's voice and then throws it away; nothing is saved or sent.</p>
+    <p>Pip's Playground is an early version for ages 3 to 7. It has no ads, no purchases, no accounts and no tracking. Drawings, stars and settings stay on this device. Talk to Pip records 3 seconds of sound, plays it back in Pip's voice and then throws it away; nothing is saved or sent.</p>
     <p><a href="privacy.html">Privacy policy</a></p>
     <h3>Settings</h3>
     <div class="set"><span>Child's name (stays on this device)</span><span><input id="pname" maxlength="24" style="width:200px;font-size:18px;padding:8px 12px"> <button class="btn" id="pnameSave">Save</button></span></div>
@@ -387,14 +431,16 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
     <h3>Playing together</h3>
     <ul>
       <li>Sit with your child for the first few sessions and talk about what you see.</li>
-      <li>Counting, Shapes, Letters (Find), Memory Match, Patterns, Add It Up and Starting Sounds have 50 levels in four bands: Easy, Medium, Hard and Extra hard. Five right answers finish a level (one board in Memory Match) and open the next. Your child starts at the next open level; tap the coloured Level button at the top to pick another. Ages 4–5 start Counting, Letters and Memory Match at Medium. Wrong answers never end a level.</li>
+      <li>Counting, Shapes, Letters (Find), Memory Match, Patterns, Add It Up, Starting Sounds, Story Time and Word Builder have 50 levels in four bands: Easy, Medium, Hard and Extra hard. Five right answers finish a level (one board in Memory Match) and open the next. Your child starts at the next open level; tap the coloured Level button at the top to pick another. Ages 4–5 start Counting, Letters and Memory Match at Medium; ages 5–6 and 6–7 start most activities at Hard or Extra hard. Wrong answers never end a level.</li>
+      <li>Story Time (all ages): Pip reads a short original picture story; your child taps the arrow to turn each page and can tap the picture to hear it again. Afterwards they put 3 pictures in order (up to 5 for older children), and from Medium answer one gentle question about the story. In Extra hard, Pip stops before the last page and asks "What happens next?". For ages 5–6 and 6–7 every word on the page can be tapped to hear it. Ask your child to tell the story back to you in their own words.</li>
+      <li>Ages 5–6 and 6–7 (new): these age groups use the existing activities at harder levels while their own activities are added. Word Builder (ages 5–6 and 6–7) shows a picture and your child taps letter tiles to build the word (English 3- then 4-letter words, Malay words, Tamil and Hindi letter-syllables). Add It Up goes up to 20 for these ages.</li>
       <li>Starting Sounds (ages 4–5): Pip says a sound and shows its letter; your child picks the picture that begins with it. In English and Malay Pip says the letter's sound ("mmm", "buh") and, in the easier levels, an example word. In Tamil and Hindi it uses the first letter of the word. Say the sounds together and play "I spy something that starts with…" around the house.</li>
       <li>Fruit Catch (Mini Games): slide a finger to move Pip's basket. Missed fruit simply rolls away and more keeps coming, so there is no losing. From Hard, only one kind of fruit counts and the others bounce off gently.</li>
       <li>Short sessions work well. Every screen has a big home button and nothing happens when your child leaves.</li>
       <li>Take it off-screen: count real fruit, find letters on signs, colour on paper, name feelings during the day.</li>
     </ul>
     <h3>About the content</h3>
-    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch) and the Add It Up and Starting Sounds games are original games made for this project; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
+    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch) the Add It Up, Starting Sounds and Word Builder games, and the eight Story Time stories and their pictures (scenery drawn in code, with Pip and device emoji), are original and made for this project; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
     <p class="maker"><img src="brand/brightseed-studio.svg" alt="Brightseed Studio" width="180" height="47"><span>Pip's Playground is made by Brightseed Studio.</span></p>
     <p class="vnote" style="margin:6px 0 0">© 2026 Brightseed Studio. All rights reserved.</p>
     <p style="text-align:right;margin-top:16px"><button class="btn" id="closeP" style="background:#2a2140;color:#fff">Done</button></p>
@@ -403,7 +449,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 
 <script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.6",
+ "version": "0.7",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -414,12 +460,13 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "v0.5.2 2026-12-18 (Selva's feedback, brand): Brightseed Studio logo and maker credit at the bottom of the Grown-ups area and on the privacy page; logo file in brand/ (no outside requests)",
   "v0.6 2026-12-18: NEW Mini Game for both ages: Fruit Catch (slide a finger to move Pip's basket; 50 levels in 4 bands; Easy one fruit at a time, Medium two, Hard 'catch only the mango' with other fruit bouncing off gently, Extra hard faster with the fruit changing every 5; missed fruit just rolls away, no losing; counts each catch aloud). NEW ages 4-5: Starting Sounds (Pip says a sound and shows its letter, the child picks the picture that starts with it; 50 levels: 2 then 3 then 4 pictures, example word in Easy/Medium, Easy uses easy continuous sounds m s f l n; English 14 sounds and Malay 10 sounds with letter sounds, Tamil 7 and Hindi 8 first letters; 'hear it again' button). Mini Games menu now 4 cards. Grown-ups notes and About the content updated. Fix: '1 star' wording in Tamil and Hindi.",
   "v0.6.1 2026-12-19 (Selva's feedback, brand): \u00a9 2026 Brightseed Studio. All rights reserved. line under the maker credit in the Grown-ups area and on the privacy page",
-  "v0.6.2 2026-12-19 (Selva's feedback, iPad): Memory Match number cards show dots in a ten-frame grid that fits inside the card (two columns on upright screens); new Grown-ups setting Voice style: Soft and gentle (on by default), a little slower and, for the woman's voice, a little higher"
+  "v0.6.2 2026-12-19 (Selva's feedback, iPad): Memory Match number cards show dots in a ten-frame grid that fits inside the card (two columns on upright screens); new Grown-ups setting Voice style: Soft and gentle (on by default), a little slower and, for the woman's voice, a little higher",
+  "v0.7 2026-12-19 (Selva's priorities): NEW Story Time for all ages: 8 original picture stories read by Pip (Rainy Day, Market Morning, The Little Kitten, Pip Plants a Seed, Kite Day, Bear's Birthday, Goodnight Pip, Bus to the Zoo), 5 pages each with scenery drawn in code, tap-to-turn pages and tap-to-hear; then put the pictures in order (3 cards; ages 4-5+ get 4 in Hard and 5 in Extra hard), a gentle question from Medium, 'What happens next?' in Extra hard; 50 levels, one story per level. NEW age groups Ages 5-6 and Ages 6-7 on the first screen and in Grown-ups, reusing activities at harder starting bands; Story Time shows tappable words for these ages. NEW Word Builder (ages 5-6 and 6-7): build the word for a picture from tiles (English CVC then 4-letter words, Malay, Tamil and Hindi syllable tiles), 50 levels with hints in Easy and extra tiles later. Add It Up goes up to 20 for ages 5-7 (numbers 11-20 in all 4 languages). Grown-ups notes, About the content and privacy page (ages 3 to 7) updated."
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
-  "[all] PRIORITY (Selva, 19 Dec): Story Time activity, both current ages. Short original picture stories told by Pip (3-5 scenes, big pictures, spoken in all 4 languages, child taps to turn the page). After each story: 'put the pictures in order' (3 cards for 3-4, 4-5 cards for 4-5) and one gentle question ('What did Pip find?'). Start with at least 6 stories; add more each release. Levels: Easy listen + 3 cards, up to Extra hard 5 cards and 'what happens next?'. Original stories only, kind and inclusive, Malaysian/Singaporean everyday settings welcome (pasar, kampung, park, rain).",
-  "[all] PRIORITY (Selva, 19 Dec): expand to age 7. Add 'Ages 5-6' and 'Ages 6-7' to the first screen and Grown-ups (age switch and AGE_TILES), reusing existing activities at harder bands until each age has its own. Ages 5-6 first new activities: Word Builder (make 3-letter words from letter tiles), Count and Add to 20, Story Time with reading the words. Ages 6-7: Read a Short Story (sentences with tap-to-hear words and a question), Tens and Ones, Clock Time (o'clock, half past), Simple Money (Malaysian ringgit/sen coins drawn as original art). Keep the 50-level, 4-band design.",
+  "[5-6] PRIORITY (Selva, 19 Dec), continuing the age-7 expansion (age groups, Word Builder, Story Time words and Add to 20 are done in v0.7): Ages 5-6 next: Count to 20 (tens frames), Story Time 'read it yourself' mode (words light up one by one). Ages 6-7: Read a Short Story (sentences with tap-to-hear words and a question), Tens and Ones, Clock Time (o'clock, half past), Simple Money (Malaysian ringgit/sen coins drawn as original art). Keep the 50-level, 4-band design.",
+  "[all] Story Time: add 4 more original stories each release (ideas: Hari Raya visit to the kampung, Deepavali lights, a ride on the LRT, washing the car, a lost shoe, making roti canai with Grandpa) and a native-speaker check of the Tamil, Hindi and Malay story text",
   "[all] Google Play release. Personal developer account created 14 Dec 2026 (owner selvakumaran.sr@gmail.com). Selva is finishing Google's checks himself (ID, trader status, Android device, phone). Team can prepare now: (1) privacy.html page in the GitHub repo (no data collected; microphone used only on device; name stored on device), (2) Android package (Trusted Web Activity via PWABuilder/Bubblewrap) for https://selvakumaran1986.github.io/pips-playground/, noting that Digital Asset Links need /.well-known/assetlinks.json at the domain root (repo selvakumaran1986.github.io), (3) store listing text and screenshots. Remind Selva about the closed test: 12 testers with Android phones opted in for 14 days in a row before production.",
   "[all] More mini games in the same gentle style: Memory Tiles (Simon-style colour sequence), Jigsaw (4-6 piece picture puzzles from the colouring pictures), Spot the Difference",
   "[3-4] Pip companion: tap Pip on home for dances, giggles and 3 short original stories in all 4 languages; trial Phaser only if smooth on iPad",
@@ -434,9 +481,10 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "[all] Parent login with free Supabase tier + privacy notice (only when Selva confirms)",
   "[4-5] Starting Sounds, part 2: ending sounds ('which picture ends with t?') and a 'sound hunt' with 6 pictures, tap all that start with the sound",
   "[3-4] Fruit Catch extras: colour mode ('catch only the red ones') and a counting goal shown as dots for younger children",
-  "[all] Native-speaker check of the new Starting Sounds words (Tamil, Hindi, Malay word lists and Malay letter sounds beh/keh/peh/teh/geh)"
+  "[all] Native-speaker check of the new Starting Sounds words (Tamil, Hindi, Malay word lists and Malay letter sounds beh/keh/peh/teh/geh)",
+  "[all] Native-speaker check of Word Builder word lists and tiles (Tamil, Hindi, Malay) and numbers 11-20"
  ],
- "plan": "Release every 2 days. Each run: one improvement for the younger ages (3-4) AND one step for the older ages (4-5, then 5-6 and 6-7 once added). Story Time and the age 5-7 expansion are the top priorities from Selva. Items are tagged [3-4], [4-5], [5-6], [6-7] or [all]."
+ "plan": "Release every 2 days. Each run: one improvement for the younger ages (3-4) AND one step for the older ages (4-5, 5-6, 6-7). Selva's age 5-7 expansion and Story Time are the top priorities. Items are tagged [3-4], [4-5], [5-6], [6-7] or [all]."
 }</script>
 <script>
 {
@@ -904,9 +952,9 @@ Object.assign(W,{
  bubStar:['So many bubbles popped!','எத்தனை குமிழிகள் உடைந்தன!','इतने सारे बुलबुले फूटे!','Banyaknya buih pecah!']
 });
 const nm=()=>(S.name||'').trim();
-const cm=()=>S.age==='45'?10:S.countMax;
-const lt=()=>S.age==='45'?'az':S.letters;
-const lvl=()=>S.age==='45'?Math.max(1,S.level||0):(S.level||0);
+const cm=()=>S.age!=='34'?10:S.countMax;
+const lt=()=>S.age!=='34'?'az':S.letters;
+const lvl=()=>S.age!=='34'?Math.max(1,S.level||0):(S.level||0);
 const cleanups=[];
 const runCleanups=()=>{while(cleanups.length){try{cleanups.pop()()}catch(e){}}};
 
@@ -926,6 +974,7 @@ ACTS.push(
  {id:'onemore',n:['One More!','இன்னும் ஒன்று','एक और','Satu Lagi'],c:'#ff7a00',tint:'#fff4ea',icon:'<svg viewBox="0 0 100 100"><circle cx="22" cy="50" r="12" fill="#fff"/><circle cx="48" cy="50" r="12" fill="#fff"/><path d="M66 50h24M78 38v24" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>'},
  {id:'letterpic',n:['Letter Pictures','எழுத்துப் படங்கள்','अक्षर चित्र','Gambar Huruf'],c:'#7b4dff',tint:'#f2edff',icon:'<svg viewBox="0 0 100 100"><rect x="10" y="20" width="44" height="56" rx="10" fill="#fff"/><text x="32" y="62" text-anchor="middle" font-size="38" font-weight="700" fill="#7b4dff" font-family="Fredoka,sans-serif">B</text><circle cx="74" cy="48" r="18" fill="#ffd93d"/><path d="M60 40q14-14 28 0" stroke="#fff" stroke-width="4" fill="none"/></svg>'}
 );
+const AGES=['34','45','56','67'];
 const AGE_TILES={'34':['colour','shapes','count','abc','match','feel','big','games'],'45':['add','pattern','onemore','letterpic','count','abc','match','colour','feel','games']};
 
 /* streak helper: splash every 5 right answers */
@@ -1163,7 +1212,7 @@ Object.assign(W,{
  addOk:['Yes! {a} and {b} make {s}!','ஆமாம்! {a} உடன் {b} சேர்த்தால் {s}!','हाँ! {a} और {b} मिलकर {s}!','Ya! {a} tambah {b} jadi {s}!'],
  addAll:["Let's count them all together!",'எல்லாவற்றையும் சேர்ந்து எண்ணுவோம்!','चलो सबको साथ में गिनें!','Jom kira semuanya bersama!']
 });
-const LMIN=g=>S.age==='45'&&['L_count','L_abc','L_match'].includes(g)?13:1;
+const LMIN=g=>{const m={'45':{L_count:13,L_abc:13,L_match:13},'56':{L_count:26,L_abc:26,L_match:26,L_pattern:26,L_add:13,L_sound:26,L_story:13},'67':{L_count:39,L_abc:39,L_match:39,L_pattern:39,L_add:26,L_sound:39,L_story:26,L_words:26}}[S.age];return(m&&m[g])||1};
 const lvStart=g=>{const pr=prog(g);return Math.min(50,Math.max(pr.u,LMIN(g)))};
 const lvBtn=(g,start,l,got,need)=>{let b=$('#lvb');if(!b){$('#pextra').insertAdjacentHTML('beforeend','<button class="pill lvb" id="lvb"></button>');b=$('#lvb')}
  b.style.setProperty('--c',BANDS[bandI(l)][3]);b.setAttribute('aria-label',w('levels'));
@@ -1181,12 +1230,12 @@ function lvPlay(g,l,roundFn,need=5){
 let lastAdd='';
 function addup(){const g='L_add';lvPlay(g,lvStart(g),addRound)}
 const addRound=ctx=>{
- const {l,b}=ctx;let busy=false;const maxS=l<=6?4:b===0?5:b===1?7:10;
+ const {l,b}=ctx;let busy=false;const big20=S.age==='56'||S.age==='67';const maxS=big20?[10,12,15,20][b]:l<=6?4:b===0?5:b===1?7:10;
  let a,c,t=0;do{a=1+Math.floor(Math.random()*(maxS-1));c=1+Math.floor(Math.random()*(maxS-a));t++}while(a+'+'+c===lastAdd&&t<20);lastAdd=a+'+'+c;const s=a+c;
  const it=ITEMS[bag('additem',ITEMS.length)];
- const near=shuffle([s-1,s+1,s+2,s-2].filter(v=>v>=1&&v<=10));const opts=shuffle([s,...near.slice(0,b===3?3:2)]);
- const grp=(n,id)=>`<div class="grp" id="${id}">${Array.from({length:n},()=>`<button class="item popin" aria-label="${it[1]}">${it[0]}</button>`).join('')}${b<=2?`<span class="gn">${n}</span>`:''}</div>`;
- stage.innerHTML=`<div class="cnt"><div class="addrow">${grp(a,'ga')}<span class="op">+</span>${grp(c,'gb')}<span class="op">=</span><span class="pc q" id="aq">?</span></div><div class="nums">${opts.map(v=>`<button class="num" data-n="${v}">${v}${b<=1?`<small>${'●'.repeat(v)}</small>`:''}</button>`).join('')}</div></div>`;
+ const near=shuffle([s-1,s+1,s+2,s-2].filter(v=>v>=1&&v<=Math.max(10,maxS)));const opts=shuffle([s,...near.slice(0,b===3?3:2)]);
+ const grp=(n,id)=>`<div class="grp${n>10?' g20':n>6?' g10':''}" id="${id}">${Array.from({length:n},()=>`<button class="item popin" aria-label="${it[1]}">${it[0]}</button>`).join('')}${b<=2?`<span class="gn">${n}</span>`:''}</div>`;
+ stage.innerHTML=`<div class="cnt"><div class="addrow">${grp(a,'ga')}<span class="op">+</span>${grp(c,'gb')}<span class="op">=</span><span class="pc q" id="aq">?</span></div><div class="nums">${opts.map(v=>`<button class="num" data-n="${v}">${v}${b<=1&&!big20?`<small>${'●'.repeat(v)}</small>`:''}</button>`).join('')}</div></div>`;
  let cnt=0;const its=()=>[...stage.querySelectorAll('.grp .item')];
  its().forEach(el=>el.onclick=()=>{if(el.querySelector('i')||busy)return;cnt++;el.insertAdjacentHTML('beforeend',`<i>${cnt}</i>`);el.classList.add('on');pop();say(cap(num(cnt))+'!')});
  const q=()=>w('addQ',{a:cap(num(a)),b:num(c)});
@@ -1289,7 +1338,198 @@ function fruitCatch(l=1){
  if(b>=2){target=R(FRUIT);hud();say(lvlTag(l)+'. '+w('catchGo')+' '+w('catchOnly',{x:X(target[1])}),false)}else say(lvlTag(l)+'. '+w('catchGo'),false);
 }
 
-const FN={colour,shapes,count:counting,abc,match,feel,big,games,pattern,onemore,letterpic,add:addup,sounds};
+
+/* ===== v0.7: Story Time (all ages), Word Builder (5-6), Ages 5-6 and 6-7 ===== */
+NUMS[0].push('eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty');
+NUMS[1].push('பதினொன்று','பன்னிரண்டு','பதின்மூன்று','பதினான்கு','பதினைந்து','பதினாறு','பதினேழு','பதினெட்டு','பத்தொன்பது','இருபது');
+NUMS[2].push('ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस');
+NUMS[3].push('sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','lapan belas','sembilan belas','dua puluh');
+Object.assign(W,{
+ age56:['Ages 5–6','வயது 5–6','उम्र 5–6','Umur 5–6'],
+ age67:['Ages 6–7','வயது 6–7','उम्र 6–7','Umur 6–7'],
+ stGo:['Story time! Tap the arrow to turn the page.','கதை நேரம்! பக்கத்தைத் திருப்ப அம்புக்குறியைத் தொடு.','कहानी का समय! पन्ना पलटने के लिए तीर छुओ।','Masa bercerita! Sentuh anak panah untuk selak halaman.'],
+ stTitle:["Let's read: {t}",'படிப்போம்: {t}','चलो पढ़ें: {t}','Jom baca: {t}'],
+ stOrder:['Put the pictures in order. What happened first?','படங்களை வரிசைப்படுத்து. முதலில் என்ன நடந்தது?','तस्वीरों को क्रम से लगाओ। पहले क्या हुआ?','Susun gambar ikut urutan. Apa yang berlaku dulu?'],
+ stThen:['And then what happened?','அதன் பிறகு என்ன நடந்தது?','फिर क्या हुआ?','Lepas itu apa yang berlaku?'],
+ stNo:['Hmm, that one comes later. Look again!','ம்ம், அது பின்னால் வரும். மீண்டும் பார்!','हम्म, वह बाद में आता है। फिर से देखो!','Hmm, yang itu datang kemudian. Cuba lihat lagi!'],
+ stOrdered:['You put the story in order!','நீ கதையை வரிசைப்படுத்திவிட்டாய்!','तुमने कहानी को क्रम से लगा दिया!','Kamu sudah susun cerita itu!'],
+ stNext:['What happens next?','அடுத்து என்ன நடக்கும்?','आगे क्या होगा?','Apa akan berlaku seterusnya?'],
+ stNextOk:["Yes! Let's see.",'ஆமாம்! பார்ப்போம்.','हाँ! चलो देखें।','Ya! Jom tengok.'],
+ stNextNo:['That one is from another story! Try again.','அது வேறு கதையில் வருகிறது! மீண்டும் முயற்சி செய்.','यह किसी और कहानी से है! फिर से कोशिश करो।','Itu dari cerita lain! Cuba lagi.'],
+ stQOk:['Yes! You listened so well!','ஆமாம்! நீ நன்றாகக் கேட்டாய்!','हाँ! तुमने बहुत ध्यान से सुना!','Ya! Kamu dengar dengan baik!'],
+ stQNo:['Not that one. Think about the story!','அது இல்லை. கதையை யோசித்துப் பார்!','वह नहीं। कहानी के बारे में सोचो!','Bukan yang itu. Ingat cerita tadi!'],
+ stEnd:['The end!','முற்றும்!','समाप्त!','Tamat!'],
+ stTap:['Tap a word to hear it.','ஒரு சொல்லைத் தொட்டுக் கேள்.','कोई शब्द छूकर सुनो।','Sentuh perkataan untuk dengar.'],
+ wbQ:["Let's make the word {w}!",'{w} என்ற சொல்லை உருவாக்குவோம்!','चलो {w} शब्द बनाएँ!','Jom bina perkataan {w}!'],
+ wbOk:['You made {w}!','நீ {w} என்று உருவாக்கினாய்!','तुमने {w} बना दिया!','Kamu bina {w}!'],
+ wbNo:['Not that one. Listen: {w}','அது இல்லை. கேள்: {w}','यह नहीं। सुनो: {w}','Bukan yang itu. Dengar: {w}'],
+ wbStar:['You are a word builder!','நீ ஒரு சொல் கட்டுநர்!','तुम शब्द बनाने में माहिर हो!','Kamu pembina perkataan!']
+});
+
+/* scenery for story pages, drawn in code (viewBox 400 x 260) */
+const SKY='<rect width="400" height="260" fill="#bfe9ff"/>';
+const STBG={
+ park:SKY+'<circle cx="350" cy="44" r="26" fill="#ffd93d"/><path d="M0 170q100-40 200 0t200 0v90H0z" fill="#9be3a6"/><path d="M0 205q120-30 240 0t160 0v55H0z" fill="#7bd389"/><circle cx="60" cy="120" r="34" fill="#51cf66"/><rect x="54" y="140" width="12" height="50" fill="#8a5a2b"/>',
+ cloudy:'<rect width="400" height="260" fill="#cfdbe6"/><g fill="#8e9cb0"><circle cx="90" cy="50" r="26"/><circle cx="122" cy="40" r="32"/><circle cx="156" cy="52" r="24"/><circle cx="260" cy="44" r="24"/><circle cx="292" cy="34" r="30"/><circle cx="324" cy="48" r="22"/></g><path d="M0 170q100-40 200 0t200 0v90H0z" fill="#9be3a6"/><path d="M0 205q120-30 240 0t160 0v55H0z" fill="#7bd389"/><circle cx="60" cy="120" r="34" fill="#51cf66"/><rect x="54" y="140" width="12" height="50" fill="#8a5a2b"/>',
+ rain:'<rect width="400" height="260" fill="#a9bccf"/><g fill="#eef2f7"><circle cx="80" cy="46" r="26"/><circle cx="112" cy="36" r="32"/><circle cx="146" cy="48" r="24"/><circle cx="270" cy="40" r="24"/><circle cx="302" cy="30" r="30"/><circle cx="334" cy="44" r="22"/></g><g stroke="#6f8fb3" stroke-width="3" stroke-linecap="round">'+Array.from({length:16},(_,i)=>`<path d="M${20+i*25} ${80+(i%3)*14}l-6 16"/>`).join('')+'</g><path d="M0 200q200-24 400 0v60H0z" fill="#7bd389"/><ellipse cx="200" cy="232" rx="70" ry="10" fill="#8fb8e8"/>',
+ pasar:'<rect width="400" height="260" fill="#fff1d6"/>'+Array.from({length:8},(_,i)=>`<path d="M${i*50} 0h50v44q-25 16-50 0z" fill="${i%2?'#fff':'#ff6b6b'}"/>`).join('')+'<rect x="20" y="160" width="360" height="20" rx="6" fill="#c98a4b"/><rect x="40" y="180" width="14" height="70" fill="#8a5a2b"/><rect x="346" y="180" width="14" height="70" fill="#8a5a2b"/><rect y="244" width="400" height="16" fill="#e0c9a6"/>',
+ home:'<rect width="400" height="260" fill="#ffe8cc"/><rect x="250" y="34" width="110" height="90" rx="8" fill="#bfe9ff" stroke="#fff" stroke-width="8"/><path d="M305 34v90M250 79h110" stroke="#fff" stroke-width="6"/><rect y="196" width="400" height="64" fill="#e0a96d"/><rect y="196" width="400" height="6" fill="#c98a4b"/>',
+ garden:SKY+'<circle cx="350" cy="44" r="26" fill="#ffd93d"/><g fill="#fff" stroke="#e0d4c0" stroke-width="2">'+Array.from({length:10},(_,i)=>`<path d="M${i*42+6} 200v-60l12-12 12 12v60z"/>`).join('')+'</g><rect x="0" y="160" width="400" height="10" fill="#fff"/><path d="M0 196q200-16 400 0v64H0z" fill="#7bd389"/>',
+ beach:SKY+'<circle cx="60" cy="48" r="26" fill="#ffd93d"/><rect y="140" width="400" height="50" fill="#4da3ff"/><path d="M0 150q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-width="4" fill="none"/><path d="M0 186q200-20 400 0v74H0z" fill="#ffe08a"/>',
+ party:'<rect width="400" height="260" fill="#ffe3ef"/><path d="M0 20q200 50 400 0" stroke="#d6336c" stroke-width="3" fill="none"/>'+Array.from({length:9},(_,i)=>{const x=20+i*45,y=20+Math.sin(i/8*Math.PI)*38;return`<path d="M${x-14} ${y}h28l-14 26z" fill="${['#ffd93d','#4da3ff','#51cf66','#ff8fc7'][i%4]}"/>`}).join('')+'<rect y="200" width="400" height="60" fill="#c9a0dc"/>',
+ night:'<rect width="400" height="260" fill="#3b4a8f"/><rect x="250" y="30" width="110" height="94" rx="8" fill="#14213d" stroke="#e9d8a6" stroke-width="8"/><circle cx="330" cy="62" r="14" fill="#ffe08a"/><circle cx="276" cy="52" r="3" fill="#fff"/><circle cx="296" cy="100" r="2.5" fill="#fff"/><circle cx="340" cy="104" r="2.5" fill="#fff"/><rect y="200" width="400" height="60" fill="#6b5ca5"/><rect x="20" y="168" width="170" height="50" rx="14" fill="#ff8fab"/><rect x="20" y="150" width="50" height="34" rx="10" fill="#fff"/>',
+ road:SKY+'<circle cx="350" cy="44" r="26" fill="#ffd93d"/><path d="M0 150q200-20 400 0v30H0z" fill="#9be3a6"/><rect y="176" width="400" height="60" fill="#8d8d99"/><path d="M0 206h400" stroke="#fff" stroke-width="5" stroke-dasharray="30 22"/><rect y="236" width="400" height="24" fill="#d9d9e0"/><rect x="34" y="96" width="8" height="140" fill="#4a4a5a"/><circle cx="38" cy="96" r="18" fill="#3d5afe"/><path d="M30 90h16v12h-16z" fill="#fff"/>',
+ zoo:SKY+'<circle cx="60" cy="44" r="26" fill="#ffd93d"/><path d="M0 170q200-30 400 0v90H0z" fill="#9be3a6"/><circle cx="330" cy="100" r="44" fill="#51cf66"/><rect x="322" y="130" width="16" height="70" fill="#8a5a2b"/><g fill="#c98a4b">'+Array.from({length:14},(_,i)=>`<rect x="${i*30+4}" y="196" width="10" height="56" rx="3"/>`).join('')+'</g><rect y="206" width="400" height="8" fill="#a06a35"/><rect y="234" width="400" height="8" fill="#a06a35"/>'
+};
+const potArt=(x,y,st)=>{let s='';
+ if(st>=1)s+=`<path d="M${x} ${y-50}v${-[0,30,64,96][st]}" stroke="#2f9e44" stroke-width="6" stroke-linecap="round"/>`;
+ if(st===1)s+=`<path d="M${x} ${y-74}q-18-12-24 4q14 8 24-4zM${x} ${y-74}q18-12 24 4q-14 8-24-4z" fill="#51cf66"/>`;
+ if(st>=2)s+=`<path d="M${x} ${y-80}q-30-14-34 8q20 8 34-8zM${x} ${y-70}q30-14 34 8q-20 8-34-8z" fill="#51cf66"/>`;
+ if(st===3)s+=`<g transform="translate(${x} ${y-146})">${Array.from({length:12},(_,i)=>`<ellipse rx="9" ry="22" transform="rotate(${i*30}) translate(0 -26)" fill="#ffd43b"/>`).join('')}<circle r="20" fill="#8a5a2b"/></g>`;
+ return s+`<path d="M${x-40} ${y-48}h80l-10 48h-60z" fill="#e8590c"/><rect x="${x-46}" y="${y-56}" width="92" height="14" rx="5" fill="#d9480f"/>`};
+const scene=sc=>{let s=`<svg viewBox="0 0 400 260" class="stsvg" aria-hidden="true">${STBG[sc.bg]||SKY}`;
+ (sc.pot?[sc.pot]:[]).forEach(p=>s+=potArt(...p));
+ (sc.i||[]).forEach(([e,x,y,z])=>s+=`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" dominant-baseline="central">${e}</text>`);
+ if(sc.p){const [x,yb,h,m]=sc.p;const wd=h*120/130;s+=pip(m||'happy').replace('<svg ',`<svg x="${x-wd/2}" y="${yb-h}" width="${wd}" height="${h}" `)}
+ return s+'</svg>'};
+
+/* original stories: 5 scenes each, simple everyday settings */
+const STORIES=[
+ {t:['Rainy Day','மழை நாள்','बारिश का दिन','Hari Hujan'],
+  q:[['What did Pip open when it rained?','மழை பெய்தபோது பிப் எதைத் திறந்தது?','बारिश में पिप ने क्या खोला?','Apa yang Pip buka semasa hujan?'],'☂️',['🎈','🍌']],
+  s:[{bg:'cloudy',p:[180,225,110],i:[['⚽',270,214,44]],x:['Pip is playing in the park. Big dark clouds are coming.','பிப் பூங்காவில் விளையாடுகிறது. பெரிய கருமேகங்கள் வருகின்றன.','पिप पार्क में खेल रहा है। बड़े-बड़े काले बादल आ रहे हैं।','Pip bermain di taman. Awan gelap yang besar datang.']},
+   {bg:'rain',p:[200,232,104,'surprised'],i:[['☂️',230,120,96]],x:['Drip, drop! It is raining. Pip opens an umbrella.','சொட்டு, சொட்டு! மழை பெய்கிறது. பிப் குடையைத் திறக்கிறது.','टप, टप! बारिश हो रही है। पिप छाता खोलता है।','Titik, titik! Hujan turun. Pip buka payung.']},
+   {bg:'rain',p:[200,214,104],i:[['💦',140,222,48],['💦',262,222,48],['☂️',236,104,80]],x:['Splash, splash! Pip jumps in the puddles.','சளக், சளக்! பிப் தண்ணீர்க் குட்டையில் குதிக்கிறது.','छप, छप! पिप पानी के गड्ढों में कूदता है।','Cebur, cebur! Pip melompat dalam lopak air.']},
+   {bg:'park',p:[130,225,100],i:[['🌈',270,90,120],['☀️',350,44,56]],x:['The rain stops. The sun comes out, and look, a rainbow!','மழை நின்றது. சூரியன் வந்தது. அதோ, ஒரு வானவில்!','बारिश रुक गई। धूप निकल आई, और देखो, इंद्रधनुष!','Hujan berhenti. Matahari keluar. Lihat, ada pelangi!']},
+   {bg:'home',p:[150,228,104,'calm'],i:[['🥛',240,180,50],['🧦',90,214,40]],x:['Pip goes home, puts on dry socks and drinks warm milk.','பிப் வீட்டுக்குப் போய், உலர்ந்த காலுறை போட்டு, சூடான பால் குடிக்கிறது.','पिप घर जाकर सूखे मोज़े पहनता है और गरम दूध पीता है।','Pip pulang, pakai stoking kering dan minum susu suam.']}]},
+ {t:['Market Morning','சந்தைக் காலை','बाज़ार की सुबह','Pagi di Pasar'],
+  q:[['What fruit did Pip see at the market?','சந்தையில் பிப் என்ன பழம் பார்த்தது?','बाज़ार में पिप को कौन-सा फल दिखा?','Buah apa yang Pip nampak di pasar?'],'🥭',['🍎','🍇']],
+  s:[{bg:'home',p:[230,232,100],i:[['👵',130,170,96],['🧺',300,212,50]],x:['Grandma and Pip take a basket to the morning market.','பாட்டியும் பிப்பும் கூடையுடன் காலைச் சந்தைக்குப் போகிறார்கள்.','दादी और पिप टोकरी लेकर सुबह के बाज़ार जाते हैं।','Nenek dan Pip bawa bakul ke pasar pagi.']},
+   {bg:'pasar',p:[90,254,96,'surprised'],i:[['🥭',200,140,48],['🥭',246,140,48],['🥭',292,140,48],['🥭',223,104,48],['🥭',269,104,48]],x:['The market is busy and full of colours. Pip sees mangoes!','சந்தையில் நிறைய வண்ணங்கள். பிப் மாம்பழங்களைப் பார்க்கிறது!','बाज़ार रंगों से भरा है। पिप को आम दिखते हैं!','Pasar penuh warna. Pip nampak buah mangga!']},
+   {bg:'pasar',p:[320,254,90],i:[['👵',120,110,84],['🥬',210,140,46],['🥕',258,140,46],['🥕',290,134,40]],x:['Grandma buys green vegetables and carrots.','பாட்டி கீரையும் கேரட்டும் வாங்குகிறார்.','दादी हरी सब्ज़ियाँ और गाजर खरीदती हैं।','Nenek beli sayur hijau dan lobak merah.']},
+   {bg:'road',p:[200,240,96],i:[['🧺',262,200,56],['👵',110,170,84]],x:['Pip helps carry the basket home. It is heavy!','பிப் கூடையை வீட்டுக்குத் தூக்கிவர உதவுகிறது. அது கனமாக இருக்கிறது!','पिप टोकरी घर ले जाने में मदद करता है। वह भारी है!','Pip tolong bawa bakul pulang. Beratnya!']},
+   {bg:'home',p:[290,232,96],i:[['👵',110,160,90],['🍲',200,190,50],['🥭',362,200,40]],x:['At home they cook lunch and share sweet mango.','வீட்டில் அவர்கள் சமைத்து, இனிப்பான மாம்பழத்தைப் பகிர்ந்து சாப்பிடுகிறார்கள்.','घर पर दोनों खाना बनाते हैं और मीठा आम मिलकर खाते हैं।','Di rumah, mereka masak dan kongsi mangga yang manis.']}]},
+ {t:['The Little Kitten','குட்டிப் பூனை','बिल्ली का छोटा बच्चा','Anak Kucing Kecil'],
+  q:[['Who did Pip find in the garden?','தோட்டத்தில் பிப் யாரைக் கண்டுபிடித்தது?','बगीचे में पिप को कौन मिला?','Siapa yang Pip jumpa di taman?'],'🐱',['🐶','🐰']],
+  s:[{bg:'garden',p:[150,232,104,'surprised'],i:[['🌷',280,200,48],['🌷',320,206,40],['🎵',240,110,40]],x:['Meow, meow! Pip hears a tiny sound in the garden.','மியாவ், மியாவ்! தோட்டத்தில் பிப் ஒரு சின்ன சத்தம் கேட்கிறது.','म्याऊँ, म्याऊँ! पिप को बगीचे में एक छोटी-सी आवाज़ सुनाई देती है।','Meow, meow! Pip dengar bunyi kecil di taman.']},
+   {bg:'garden',p:[120,232,100],i:[['🐱',272,196,44],['🪴',300,180,90]],x:['Behind a flower pot is a little kitten.','ஒரு பூந்தொட்டிக்குப் பின்னால் ஒரு குட்டிப் பூனை இருக்கிறது.','फूलों के गमले के पीछे एक छोटा बिल्ली का बच्चा है।','Di belakang pasu bunga ada seekor anak kucing.']},
+   {bg:'garden',p:[160,232,104,'calm'],i:[['🐱',260,210,54]],x:["The kitten wants its mummy. Pip says, 'Let's look together.'","குட்டிப் பூனைக்கு அம்மா வேண்டும். 'சேர்ந்து தேடுவோம்' என்று பிப் சொல்கிறது.","बच्चे को अपनी माँ चाहिए। पिप कहता है, 'चलो साथ में ढूँढें।'","Anak kucing mahu cari ibunya. Pip kata, 'Jom cari bersama.'"]},
+   {bg:'garden',p:[100,232,96,'surprised'],i:[['🐈',290,186,96],['🐱',190,212,44]],x:['There she is! Mummy cat is by the fence.','அதோ! அம்மா பூனை வேலி அருகே இருக்கிறது.','वो रही! माँ बिल्ली बाड़ के पास है।','Itu dia! Ibu kucing ada di tepi pagar.']},
+   {bg:'garden',p:[110,232,104],i:[['🐈',270,186,90],['🐱',318,212,44],['💛',294,120,40]],x:['The kitten cuddles its mummy. Pip waves goodbye, happy.','குட்டிப் பூனை அம்மாவைக் கட்டிக்கொள்கிறது. பிப் சந்தோஷமாகக் கை அசைக்கிறது.','बच्चा अपनी माँ से लिपट जाता है। पिप खुश होकर हाथ हिलाता है।','Anak kucing peluk ibunya. Pip lambai tangan dengan gembira.']}]},
+ {t:['Pip Plants a Seed','பிப் விதை நடுகிறது','पिप ने बीज बोया','Pip Tanam Biji'],
+  q:[["What grew from Pip's seed?",'பிப்பின் விதையிலிருந்து என்ன வளர்ந்தது?','पिप के बीज से क्या उगा?','Apa yang tumbuh daripada biji Pip?'],'🌻',['🍄','🌵']],
+  s:[{bg:'garden',p:[130,232,104],pot:[270,232,0],i:[['🫘',270,150,34]],x:['Pip puts a tiny seed in a pot of soil.','பிப் ஒரு சின்ன விதையை மண் தொட்டியில் வைக்கிறது.','पिप मिट्टी के गमले में एक छोटा-सा बीज डालता है।','Pip masukkan biji kecil ke dalam pasu tanah.']},
+   {bg:'garden',p:[130,232,104],pot:[270,232,0],i:[['💧',262,130,30],['💧',282,150,26],['💧',250,160,24]],x:['Every day Pip gives it water. Drip, drip.','தினமும் பிப் அதற்குத் தண்ணீர் ஊற்றுகிறது. சொட்டு, சொட்டு.','पिप रोज़ उसमें पानी डालता है। टप, टप।','Setiap hari Pip siram air. Titik, titik.']},
+   {bg:'garden',p:[130,232,104,'surprised'],pot:[270,232,1],x:['The warm sun shines. A little green shoot pops up!','சூடான வெயில் அடிக்கிறது. ஒரு சின்ன பச்சை முளை வருகிறது!','गरम धूप निकलती है। एक छोटा हरा अंकुर निकल आता है!','Matahari bersinar. Satu tunas hijau kecil keluar!']},
+   {bg:'garden',p:[130,232,104,'calm'],pot:[270,232,2],x:['Pip waits and waits. The plant grows taller and taller.','பிப் காத்திருக்கிறது. செடி உயரமாக வளர்கிறது.','पिप इंतज़ार करता है। पौधा लंबा और लंबा होता जाता है।','Pip tunggu dan tunggu. Pokok itu makin tinggi.']},
+   {bg:'garden',p:[130,232,110],pot:[270,240,3],x:['Wow! A big yellow sunflower! Pip is so proud.','ஆஹா! ஒரு பெரிய மஞ்சள் சூரியகாந்திப் பூ! பிப்புக்கு ரொம்பப் பெருமை.','वाह! एक बड़ा पीला सूरजमुखी! पिप को बहुत गर्व है।','Wah! Bunga matahari kuning yang besar! Pip sangat bangga.']}]},
+ {t:['Kite Day','பட்டம் விடும் நாள்','पतंग का दिन','Hari Layang-layang'],
+  q:[['What did Pip and Bunny fly?','பிப்பும் முயலும் எதைப் பறக்க விட்டார்கள்?','पिप और खरगोश ने क्या उड़ाया?','Apa yang Pip dan Arnab terbangkan?'],'🪁',['🎈','🚲']],
+  s:[{bg:'beach',p:[150,236,100],i:[['🐰',250,200,70],['🪁',320,210,50]],x:['Pip and Bunny take their kite to the beach.','பிப்பும் முயலும் பட்டத்துடன் கடற்கரைக்குப் போகிறார்கள்.','पिप और खरगोश अपनी पतंग लेकर समुद्र किनारे जाते हैं।','Pip dan Arnab bawa layang-layang ke pantai.']},
+   {bg:'beach',p:[130,236,100],i:[['🐰',230,204,64],['🌬️',300,70,60],['🪁',320,150,50]],x:['Whoosh! The wind blows. Run, run, run!','உஸ்ஸ்! காற்று வீசுகிறது. ஓடு, ஓடு, ஓடு!','सर्र! हवा चलती है। दौड़ो, दौड़ो, दौड़ो!','Wusss! Angin bertiup. Lari, lari, lari!']},
+   {bg:'beach',p:[150,236,100],i:[['🐰',240,204,64],['🪁',320,46,64]],x:['The kite flies up, up, high in the sky!','பட்டம் மேலே, மேலே, வானில் உயரப் பறக்கிறது!','पतंग ऊपर, ऊपर, आसमान में ऊँची उड़ती है!','Layang-layang terbang tinggi, tinggi di langit!']},
+   {bg:'beach',p:[120,236,96,'surprised'],i:[['🌴',300,120,170],['🪁',318,64,44],['🐰',200,206,58]],x:['Oh no! The kite is stuck in a palm tree.','ஐயோ! பட்டம் ஒரு தென்னை மரத்தில் மாட்டிக்கொண்டது.','अरे! पतंग नारियल के पेड़ में फँस गई।','Alamak! Layang-layang tersangkut di pokok kelapa.']},
+   {bg:'beach',p:[130,236,100],i:[['🐰',230,206,60],['🍉',320,214,50],['🪁',300,110,50]],x:['The wind blows again, and the kite floats down. Hooray! They share watermelon.','காற்று மீண்டும் வீசுகிறது, பட்டம் கீழே இறங்குகிறது. ஹுர்ரே! இருவரும் தர்பூசணி பகிர்ந்து சாப்பிடுகிறார்கள்.','हवा फिर चलती है और पतंग नीचे आ जाती है। हुर्रे! दोनों मिलकर तरबूज़ खाते हैं।','Angin bertiup lagi dan layang-layang turun. Hore! Mereka kongsi tembikai.']}]},
+ {t:["Bear's Birthday",'கரடியின் பிறந்தநாள்','भालू का जन्मदिन','Hari Jadi Beruang'],
+  q:[['What did Pip make for Bear?','கரடிக்காக பிப் என்ன செய்தது?','पिप ने भालू के लिए क्या बनाया?','Apa yang Pip buat untuk Beruang?'],'🎂',['🍕','🥪']],
+  s:[{bg:'home',p:[140,232,104],i:[['🥣',240,180,56],['🥛',300,180,44]],x:["It is Bear's birthday! Pip mixes flour and milk to bake a cake.",'இன்று கரடியின் பிறந்தநாள்! கேக் செய்ய பிப் மாவையும் பாலையும் கலக்கிறது.','आज भालू का जन्मदिन है! केक बनाने के लिए पिप आटा और दूध मिलाता है।','Hari ini hari jadi Beruang! Pip gaul tepung dan susu untuk buat kek.']},
+   {bg:'home',p:[140,232,104],i:[['🎁',260,180,70]],x:['Pip wraps a present with a shiny ribbon.','பிப் ஒரு பரிசைப் பளபளக்கும் ரிப்பனால் கட்டுகிறது.','पिप चमकीले रिबन से तोहफ़ा लपेटता है।','Pip balut hadiah dengan reben berkilat.']},
+   {bg:'party',p:[90,236,96],i:[['🐻',200,170,76],['🐰',280,176,64],['🐱',350,180,56],['🎈',240,90,50],['🎈',320,96,46]],x:['Friends arrive with balloons. Knock, knock! Hello!','நண்பர்கள் பலூன்களுடன் வருகிறார்கள். டக், டக்! வணக்கம்!','दोस्त गुब्बारे लेकर आते हैं। खट, खट! नमस्ते!','Kawan-kawan datang bawa belon. Tok, tok! Helo!']},
+   {bg:'party',p:[320,236,92],i:[['🐻',110,160,90],['🎂',210,186,70]],x:['Everyone sings, and Bear blows out the candles. Whoo!','எல்லோரும் பாடுகிறார்கள், கரடி மெழுகுவர்த்திகளை ஊதி அணைக்கிறது. ஃபூ!','सब गाना गाते हैं और भालू मोमबत्तियाँ फूँकता है। फ़ूऊ!','Semua menyanyi dan Beruang tiup lilin. Fuuh!']},
+   {bg:'party',p:[80,236,90],i:[['🐻',170,170,66],['🐰',250,176,58],['🐱',330,180,52],['🍰',170,224,36],['🍰',250,226,34],['🍰',330,228,32]],x:['Pip cuts the cake so everyone gets a piece. Sharing is fun!','எல்லோருக்கும் ஒரு துண்டு கிடைக்க பிப் கேக்கை வெட்டுகிறது. பகிர்வது மகிழ்ச்சி!','पिप केक काटता है ताकि सबको एक टुकड़ा मिले। बाँटना मज़ेदार है!','Pip potong kek supaya semua dapat sepotong. Seronoknya berkongsi!']}]},
+ {t:['Goodnight, Pip','இனிய இரவு, பிப்','शुभ रात्रि, पिप','Selamat Malam, Pip'],
+  q:[['What did Pip see from the window?','ஜன்னல் வழியே பிப் என்ன பார்த்தது?','पिप ने खिड़की से क्या देखा?','Apa yang Pip nampak dari tingkap?'],'🌙',['🌈','☀️']],
+  s:[{bg:'night',p:[200,232,104],i:[['🪥',262,160,54]],x:['The sky is dark. Pip brushes teeth. Clean and shiny!','வானம் இருட்டாகிவிட்டது. பிப் பல் துலக்குகிறது. பளிச், பளிச்!','आसमान में अँधेरा हो गया। पिप दाँत साफ़ करता है। चमाचम!','Langit sudah gelap. Pip gosok gigi. Bersih dan berkilat!']},
+   {bg:'night',p:[210,232,104],i:[['🧸',290,200,56]],x:['Pip puts on soft pyjamas and finds Teddy.','பிப் மென்மையான இரவு உடை அணிந்து, டெடியை எடுக்கிறது.','पिप नरम पजामा पहनता है और टेडी को ढूँढता है।','Pip pakai baju tidur yang lembut dan cari Teddy.']},
+   {bg:'night',p:[130,214,96,'calm'],i:[['👴',290,160,90],['📖',212,196,48]],x:['Grandpa reads Pip a story book.','தாத்தா பிப்புக்கு ஒரு கதைப் புத்தகம் படிக்கிறார்.','दादाजी पिप को कहानी की किताब पढ़कर सुनाते हैं।','Atuk bacakan buku cerita untuk Pip.']},
+   {bg:'night',p:[230,232,104,'surprised'],i:[['🌙',330,62,40],['⭐',280,56,22],['⭐',345,104,18]],x:['Pip looks out of the window at the moon and twinkly stars.','பிப் ஜன்னல் வழியே நிலாவையும் மின்னும் நட்சத்திரங்களையும் பார்க்கிறது.','पिप खिड़की से चाँद और टिमटिमाते तारे देखता है।','Pip pandang bulan dan bintang berkelip dari tingkap.']},
+   {bg:'night',p:[90,190,64,'sleepy'],i:[['🧸',140,170,40],['💤',140,110,40]],x:['Pip yawns, hugs Teddy and falls asleep. Goodnight, Pip!','பிப் கொட்டாவி விட்டு, டெடியைக் கட்டிக்கொண்டு தூங்குகிறது. இனிய இரவு, பிப்!','पिप जम्हाई लेता है, टेडी को गले लगाता है और सो जाता है। शुभ रात्रि, पिप!','Pip menguap, peluk Teddy dan tertidur. Selamat malam, Pip!']}]},
+ {t:['Bus to the Zoo','மிருகக்காட்சிசாலைக்குப் பேருந்து','चिड़ियाघर की बस','Bas ke Zoo'],
+  q:[['Which big animal said hello to Pip?','எந்தப் பெரிய மிருகம் பிப்புக்கு வணக்கம் சொன்னது?','किस बड़े जानवर ने पिप को नमस्ते किया?','Haiwan besar mana yang menyapa Pip?'],'🐘',['🦁','🐄']],
+  s:[{bg:'road',p:[100,240,96],i:[['🚌',300,190,96]],x:['Pip waits at the bus stop. Here comes the bus!','பிப் பேருந்து நிறுத்தத்தில் காத்திருக்கிறது. அதோ பேருந்து வருகிறது!','पिप बस स्टॉप पर इंतज़ार करता है। वो आ गई बस!','Pip tunggu di perhentian bas. Itu pun bas datang!']},
+   {bg:'road',i:[['🚌',200,176,180]],p:[250,190,40],x:['Pip climbs on and sits by the window. Brrm, brrm!','பிப் ஏறி ஜன்னல் ஓரம் உட்காருகிறது. ப்ர்ர்ம், ப்ர்ர்ம்!','पिप बस में चढ़कर खिड़की के पास बैठता है। घर्र, घर्र!','Pip naik dan duduk tepi tingkap. Brum, brum!']},
+   {bg:'zoo',p:[100,240,96],i:[['🐘',250,150,120]],x:['At the zoo, a big elephant says hello with its trunk.','மிருகக்காட்சிசாலையில் ஒரு பெரிய யானை தும்பிக்கையால் வணக்கம் சொல்கிறது.','चिड़ियाघर में एक बड़ा हाथी सूँड़ उठाकर नमस्ते करता है।','Di zoo, gajah besar menyapa dengan belalainya.']},
+   {bg:'zoo',p:[100,240,96],i:[['🐒',318,110,56],['🐒',220,130,50],['🍌',270,170,36]],x:['Cheeky monkeys swing from tree to tree.','குறும்புக் குரங்குகள் மரத்துக்கு மரம் தாவுகின்றன.','शरारती बंदर एक पेड़ से दूसरे पेड़ पर झूलते हैं।','Monyet yang lincah berayun dari pokok ke pokok.']},
+   {bg:'road',i:[['🚌',200,176,180],['💤',280,110,32]],p:[250,190,40,'sleepy'],x:['On the bus home, Pip is sleepy and happy. What a day!','வீட்டுக்குத் திரும்பும் பேருந்தில் பிப்புக்குத் தூக்கம் வருகிறது. என்ன அருமையான நாள்!','घर लौटती बस में पिप को नींद आ रही है। कितना अच्छा दिन था!','Dalam bas pulang, Pip mengantuk dan gembira. Seronoknya hari ini!']}]}
+];
+const OLD=()=>S.age!=='34';
+const BIG=()=>S.age==='56'||S.age==='67';
+const stCards=b=>S.age==='34'?3:[3,3,4,5][b];
+const ORDER_IDX={3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4]};
+function story(){const g='L_story';lvPlay(g,lvStart(g),storyRound,1)}
+const storyRound=ctx=>{
+ const {b}=ctx;const si=bag('story',STORIES.length);const st=STORIES[si];const N=st.s.length;
+ const askNext=b===3;let page=-1,asked=false;
+ const wtxt=t=>BIG()?`<p class="sttext big">${t.split(/\s+/).map(x=>`<button class="stw">${esc(x)}</button>`).join(' ')}</p>`:`<p class="sttext">${esc(t)}</p>`;
+ const cover=()=>{stage.innerHTML=`<div class="stbook"><button class="stpage stcover popin" id="stgo"><span class="stc">${scene(st.s[0])}</span><b>${esc(X(st.t))}</b><span class="stplay">▶</span></button></div>`;
+  $('#stgo').onclick=()=>{pop();show(0)};say(w('stTitle',{t:X(st.t)})+' '+w('stGo'))};
+ const show=i=>{page=i;const sc=st.s[i];const t=X(sc.x);
+  stage.innerHTML=`<div class="stbook"><div class="strow">${i>0?'<button class="stnav" id="stb" aria-label="Back">◀</button>':'<span class="stnav ghost"></span>'}<button class="stpage popin" id="stpic" aria-label="Hear it again">${scene(sc)}<span class="stpn">${i+1} / ${N}</span></button><button class="stnav go" id="stf" aria-label="Next page">▶</button></div>${wtxt(t)}</div>`;
+  say(t,false);setBubble(X(st.t));
+  $('#stpic').onclick=()=>{jump($('#stpic'));say(t,false)};
+  if($('#stb'))$('#stb').onclick=()=>{pop();show(i-1)};
+  stage.querySelectorAll('.stw').forEach(x=>x.onclick=e=>{e.stopPropagation();jump(x);say(x.textContent.replace(/[.,!?'"।]/g,''),false)});
+  $('#stf').onclick=()=>{pop();if(i===N-2&&askNext&&!asked){asked=true;whatNext()}else if(i<N-1)show(i+1);else{say(w('stEnd'));later(order,1400)}}};
+ const thumb=(sc,k)=>`<button class="stcard popin" data-k="${k}">${scene(sc)}</button>`;
+ const whatNext=()=>{const others=shuffle(STORIES.filter(x=>x!==st)).slice(0,2).map(o=>o.s[N-1]);const opts=shuffle([[st.s[N-1],1],[others[0],0],[others[1],0]]);
+  stage.innerHTML=`<div class="storder"><div class="stq">${w('stNext')}</div><div class="stcards three">${opts.map((o,k)=>thumb(o[0],k)).join('')}</div></div>`;
+  say(w('stNext'));let busy=false;
+  stage.querySelector('.stcards').onclick=e=>{const c=e.target.closest('.stcard');if(!c||busy||c.classList.contains('no'))return;
+   if(opts[+c.dataset.k][1]){busy=true;jump(c);c.classList.add('ok');yay();say(w('stNextOk'));later(()=>show(N-1),1500)}else{c.classList.add('no');soft();wob(c);say(w('stNextNo'))}}};
+ const order=()=>{const nC=stCards(b);const idx=ORDER_IDX[nC];const cards=shuffle(idx.map((v,k)=>[v,k]));let need=0,miss=0,busy=false;
+  const draw=()=>{stage.innerHTML=`<div class="storder"><div class="stslots">${idx.map((v,k)=>k<need?`<div class="stslot full">${scene(st.s[v])}<i>${k+1}</i></div>`:`<div class="stslot"><i>${k+1}</i></div>`).join('')}</div><div class="stcards">${cards.filter(c=>c[1]>=need).map(c=>thumb(st.s[c[0]],c[1])).join('')}</div></div>`;
+   stage.querySelector('.stcards').onclick=e=>{const c=e.target.closest('.stcard');if(!c||busy)return;const k=+c.dataset.k;
+    if(k===need){need++;miss=0;pop();if(need>=nC){busy=true;draw();later(()=>{if(b>=1)question();else ctx.ok(w('stOrdered'))},900)}else{draw();say(w('stThen'))}}
+    else{miss++;soft();wob(c);say(w('stNo'));if(miss>=2&&b===0){const r=stage.querySelector(`.stcard[data-k="${need}"]`);r&&r.classList.add('hint')}}}};
+  draw();say(w('stOrder'))};
+ const question=()=>{const [q,a,d]=st.q;const opts=shuffle([a,...d]);let busy=false;
+  stage.innerHTML=`<div class="find"><div class="stq">${esc(X(q))}</div><div class="opts">${opts.map(o=>`<button class="popt" data-o="${o}">${o}</button>`).join('')}</div></div>`;
+  stage.querySelector('.opts').onclick=e=>{const x=e.target.closest('.popt');if(!x||busy||x.classList.contains('no'))return;
+   if(x.dataset.o===a){busy=true;jump(x);ctx.ok(w('stQOk'))}else{x.classList.add('no');soft();wob(x);say(w('stQNo')+' '+X(q))}};
+  say(X(q))};
+ cover();
+};
+ACTS.push({id:'story',n:['Story Time','கதை நேரம்','कहानी का समय','Masa Bercerita'],c:'#e8590c',tint:'#fff4e6',icon:'<svg viewBox="0 0 100 100"><path d="M50 26C38 18 22 18 8 22v56c14-4 30-4 42 4z" fill="#fff"/><path d="M50 26c12-8 28-8 42-4v56c-14-4-30-4-42 4z" fill="#ffd93d"/><path d="M50 26v56" stroke="#e8590c" stroke-width="3"/><path d="M18 38h22M18 50h22M18 62h16" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="48" r="10" fill="#fff"/></svg>'});
+
+/* ===== Word Builder (5-6) ===== */
+/* [word, picture, tiles (optional: split into letters)] ; s = short words, l = longer words */
+const WB={
+ en:{s:[['cat','🐱'],['dog','🐶'],['sun','☀️'],['hat','🎩'],['bus','🚌'],['pig','🐷'],['cup','☕'],['bed','🛏️'],['fox','🦊'],['hen','🐔'],['box','📦'],['bug','🐛'],['van','🚐'],['web','🕸️'],['nut','🥜'],['bat','🦇'],['pen','🖊️'],['map','🗺️'],['ant','🐜'],['egg','🥚']],
+  l:[['frog','🐸'],['fish','🐟'],['duck','🦆'],['milk','🥛'],['cake','🎂'],['star','⭐'],['tree','🌳'],['ship','🚢'],['drum','🥁'],['bell','🔔'],['sock','🧦'],['nest','🪺'],['crab','🦀'],['moon','🌙']]},
+ ms:{s:[['bas','🚌'],['kek','🎂'],['teh','🍵'],['jam','⌚'],['pen','🖊️'],['tin','🥫'],['van','🚐'],['bola','⚽'],['buku','📖'],['kaki','🦶'],['mata','👁️'],['roti','🍞'],['susu','🥛'],['topi','🧢'],['gigi','🦷'],['nasi','🍚'],['ikan','🐟'],['ayam','🐔']],
+  l:[['kucing','🐱'],['pisang','🍌'],['rumah','🏠'],['katak','🐸'],['bunga','🌸'],['gajah','🐘'],['lampu','💡'],['epal','🍎'],['payung','☂️'],['bulan','🌙']]},
+ ta:{s:[['பசு','🐄',['ப','சு']],['ஆடு','🐐',['ஆ','டு']],['நரி','🦊',['ந','ரி']],['பூனை','🐱',['பூ','னை']],['யானை','🐘',['யா','னை']],['வீடு','🏠',['வீ','டு']],['மீன்','🐟',['மீ','ன்']],['பால்','🥛',['பா','ல்']],['தேன்','🍯',['தே','ன்']],['கண்','👁️',['க','ண்']]],
+  l:[['மரம்','🌳',['ம','ர','ம்']],['பந்து','⚽',['ப','ந்','து']],['மயில்','🦚',['ம','யி','ல்']],['கரடி','🐻',['க','ர','டி']],['தவளை','🐸',['த','வ','ளை']],['நண்டு','🦀',['ந','ண்','டு']],['குடை','☂️',['கு','டை']],['நிலா','🌙',['நி','லா']]]},
+ hi:{s:[['घर','🏠',['घ','र']],['बस','🚌',['ब','स']],['आम','🥭',['आ','म']],['नल','🚰',['न','ल']],['फल','🍎',['फ','ल']],['कप','☕',['क','प']],['गाय','🐄',['गा','य']],['चाय','🍵',['चा','य']],['हाथी','🐘',['हा','थी']],['मोर','🦚',['मो','र']]],
+  l:[['बतख','🦆',['ब','त','ख']],['मछली','🐟',['म','छ','ली']],['पतंग','🪁',['प','तं','ग']],['कछुआ','🐢',['क','छु','आ']],['बकरी','🐐',['ब','क','री']],['टमाटर','🍅',['ट','मा','ट','र']],['कमरा','🛏️',['क','म','रा']],['चिड़िया','🐦',['चि','ड़ि','या']]]}
+};
+const wTiles=e=>e[2]||[...e[0]];
+function words(){const g='L_words';lvPlay(g,lvStart(g),wordRound)}
+const wordRound=ctx=>{
+ const {l,b}=ctx;const D=WB[S.lang]||WB.en;const list=b<=2?D.s:D.l;
+ const e=list[bag('wb_'+S.lang+(b<=2?'s':'l'),list.length)];const word=e[0];const tl=wTiles(e);
+ const nD=b===0?0:b===1?1:2;const pool=[...new Set(D.s.concat(D.l).flatMap(wTiles))].filter(x=>!tl.includes(x));
+ const tiles=shuffle(tl.map((x,i)=>[x,i]).concat(shuffle(pool).slice(0,nD).map(x=>[x,-1])));
+ const hint=l<=6;let need=0,busy=false;
+ stage.innerHTML=`<div class="find wb"><button class="opt wbpic popin" id="wbp" aria-label="Hear the word">${e[1]}<span class="ssi">🔊</span></button><div class="wbslots">${tl.map((x,i)=>`<span class="wbs" data-i="${i}">${hint?`<em>${esc(x)}</em>`:''}</span>`).join('')}</div><div class="wbtiles">${tiles.map(([x,i],k)=>`<button class="wbt" data-k="${k}" data-i="${i}">${esc(x)}</button>`).join('')}</div></div>`;
+ const q=()=>w('wbQ',{w:word});
+ $('#wbp').onclick=()=>{jump($('#wbp'));say(q())};
+ stage.querySelector('.wbtiles').onclick=ev=>{const t=ev.target.closest('.wbt');if(!t||busy||t.classList.contains('used'))return;
+  const x=tiles[+t.dataset.k][0];
+  if(x===tl[need]){const s=stage.querySelector(`.wbs[data-i="${need}"]`);s.innerHTML=esc(x);s.classList.add('on','popin');t.classList.add('used');pop();need++;
+   if(need>=tl.length){busy=true;jump($('#wbp'));ctx.ok(w('wbOk',{w:word}))}}
+  else{soft();wob(t);say(w('wbNo',{w:word}));if(b===0){const r=[...stage.querySelectorAll('.wbt:not(.used)')].find(z=>tiles[+z.dataset.k][0]===tl[need]);r&&r.classList.add('hint')}}};
+ say(q());
+};
+ACTS.push({id:'words',n:['Word Builder','சொல் கட்டு','शब्द बनाओ','Bina Perkataan'],c:'#1c7ed6',tint:'#e7f5ff',icon:'<svg viewBox="0 0 100 100"><rect x="6" y="34" width="26" height="30" rx="6" fill="#fff"/><rect x="37" y="34" width="26" height="30" rx="6" fill="#ffd93d"/><rect x="68" y="34" width="26" height="30" rx="6" fill="#fff"/><text x="19" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#1c7ed6" font-family="Fredoka,sans-serif">c</text><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#1c7ed6" font-family="Fredoka,sans-serif">a</text><text x="81" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#1c7ed6" font-family="Fredoka,sans-serif">t</text><path d="M20 76h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'});
+
+/* ===== ages 5-6 and 6-7 (reuse activities at harder bands until each age has its own) ===== */
+AGE_TILES['34'].splice(1,0,'story');
+AGE_TILES['45'].splice(1,0,'story');
+AGE_TILES['56']=['words','story','add','sounds','pattern','count','abc','match','colour','games'];
+AGE_TILES['67']=['story','words','add','pattern','sounds','count','match','colour','games'];
+
+const FN={colour,shapes,count:counting,abc,match,feel,big,games,pattern,onemore,letterpic,add:addup,sounds,story,words};
 
 /* ---------- Talk to Pip ---------- */
 let talking=false;
@@ -1321,7 +1561,7 @@ const renderHome=()=>{
  const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
  if($('#langs'))$('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
  $('#vol').innerHTML=I.vol(S.sound?S.vol:0);
- if($('#ages'))$('#ages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');
+ if($('#ages'))$('#ages').innerHTML=AGES.map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');
  updateStars();
 };
 $('#hpip').innerHTML=pip('happy');$('#ppip').innerHTML=pip('happy');$('#homeBtn').innerHTML=I.home;$('#mic').innerHTML=I.mic;
@@ -1341,7 +1581,7 @@ $('#vol').onclick=()=>{const cur=S.sound?S.vol:0;const k=VOLS.indexOf(cur);const
 /* ---------- grown-ups ---------- */
 const OPTS=[
  {k:'lang',l:'Language',o:LANGS.map(([k,n])=>[k,n])},
- {k:'age',l:'Age group',o:[['34','Ages 3–4'],['45','Ages 4–5']]},
+ {k:'age',l:'Age group',o:[['34','Ages 3–4'],['45','Ages 4–5'],['56','Ages 5–6'],['67','Ages 6–7']]},
  {k:'vol',l:'Volume',o:[[0,'Off'],[0.35,'Low'],[0.7,'Medium'],[1,'High']]},
  {k:'vg',l:'Voice',o:[['f','Woman'],['m','Man']]},
  {k:'vsoft',l:'Voice style',o:[[true,'Soft and gentle'],[false,'Normal']]},
@@ -1367,7 +1607,7 @@ let armedG=false;$('#resetG').onclick=e=>{if(!armedG){armedG=true;e.target.textC
 let armed=false;$('#resetD').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to clear';setTimeout(()=>{armed=false;e.target.textContent='Clear all drawings'},3000);return}S.fills={};S.doneP={};save();armed=false;e.target.textContent='Drawings cleared'};
 /* ---------- welcome ---------- */
 const showWelcome=()=>{
- const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${S.lang===k?'sel':''}" aria-pressed="${S.lang===k}">${n}</button>`).join('');$('#wages').innerHTML=['34','45'].map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}" aria-pressed="${S.age===k}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('getReady');$('#wageL').textContent=w('ageQ');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wnote').textContent=w('laterNote')};
+ const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${S.lang===k?'sel':''}" aria-pressed="${S.lang===k}">${n}</button>`).join('');$('#wages').innerHTML=AGES.map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}" aria-pressed="${S.age===k}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('getReady');$('#wageL').textContent=w('ageQ');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wnote').textContent=w('laterNote')};
  $('#wpip').innerHTML=pip('happy');wl();$('#wname').value=S.name||'';
  $('#home').classList.remove('on');$('#play').classList.remove('on');$('#welcome').classList.add('on');$('#welcome').scrollTop=0;
  $('#wlangs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();wl();renderHome();pop();say(w('getReady'))};
