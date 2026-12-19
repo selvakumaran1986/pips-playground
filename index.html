@@ -141,7 +141,10 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 .mc .b{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#5ee08f,#2fbf71)}
 .mc .b svg{width:44%;opacity:.9}
 .mc .f{opacity:0;padding:4px;text-align:center}
-.mc .f.dots{font-size:.38em;letter-spacing:2px;color:#ff6fae;line-height:1.1;max-width:90%}
+.mc .f.dots{position:absolute;inset:10%;padding:0;display:grid;place-items:center}
+.mc .dg{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:calc(20% / var(--c));width:calc(var(--c)*31%);max-width:100%;max-height:100%}
+.mc .dg i{display:block;aspect-ratio:1;border-radius:50%;background:#ff6fae}
+@media (orientation:portrait){.mc .dg{grid-template-columns:repeat(var(--cp),1fr);width:calc(var(--cp)*34%);gap:calc(24% / var(--cp))}}
 .mc.up{background:#fff}
 .mc.up .b{display:none}.mc.up .f{opacity:1}
 .mc.got{background:#e3ffe9;box-shadow:0 0 0 5px #2fbf71}
@@ -410,7 +413,8 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "v0.5.1 2026-12-18 (Selva's feedback, phone layout): first screen asks language and age (and the optional name) with big buttons and no skip; the language bar is off the home screen, so language and age change only in the Grown-ups area; Grown-ups can show the first screen again",
   "v0.5.2 2026-12-18 (Selva's feedback, brand): Brightseed Studio logo and maker credit at the bottom of the Grown-ups area and on the privacy page; logo file in brand/ (no outside requests)",
   "v0.6 2026-12-18: NEW Mini Game for both ages: Fruit Catch (slide a finger to move Pip's basket; 50 levels in 4 bands; Easy one fruit at a time, Medium two, Hard 'catch only the mango' with other fruit bouncing off gently, Extra hard faster with the fruit changing every 5; missed fruit just rolls away, no losing; counts each catch aloud). NEW ages 4-5: Starting Sounds (Pip says a sound and shows its letter, the child picks the picture that starts with it; 50 levels: 2 then 3 then 4 pictures, example word in Easy/Medium, Easy uses easy continuous sounds m s f l n; English 14 sounds and Malay 10 sounds with letter sounds, Tamil 7 and Hindi 8 first letters; 'hear it again' button). Mini Games menu now 4 cards. Grown-ups notes and About the content updated. Fix: '1 star' wording in Tamil and Hindi.",
-  "v0.6.1 2026-12-19 (Selva's feedback, brand): \u00a9 2026 Brightseed Studio. All rights reserved. line under the maker credit in the Grown-ups area and on the privacy page"
+  "v0.6.1 2026-12-19 (Selva's feedback, brand): \u00a9 2026 Brightseed Studio. All rights reserved. line under the maker credit in the Grown-ups area and on the privacy page",
+  "v0.6.2 2026-12-19 (Selva's feedback, iPad): Memory Match number cards show dots in a ten-frame grid that fits inside the card (two columns on upright screens); new Grown-ups setting Voice style: Soft and gentle (on by default), a little slower and, for the woman's voice, a little higher"
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -445,7 +449,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- settings ---------- */
-const S={ver:3,unlockAll:false,gp:{},vg:'f',vacc:'',vname:'',name:'',age:'34',welcomed:false,sound:true,vol:0.7,rate:0.9,countMax:10,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
+const S={ver:3,unlockAll:false,gp:{},vg:'f',vsoft:true,vacc:'',vname:'',name:'',age:'34',welcomed:false,sound:true,vol:0.7,rate:0.9,countMax:10,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('pip.v1')||'{}'))}catch(e){}
 if(!S.bags)S.bags={};if(!S.doneP)S.doneP={};
 if((S.ver||0)<3){S.ver=3;S.countMax=10}
@@ -540,7 +544,7 @@ const voiceFor=code=>{const p=code.slice(0,2);const m=voices.filter(v=>vlang(v).
  return m.slice().sort((a,b)=>score(b)-score(a))[0]};
 const setBubble=t=>{$('#hbubble').textContent=t;$('#pbubble').textContent=t};
 let last='';
-const say=(t,show=true)=>{last=t;if(show)setBubble(t);if(!S.sound||!S.vol)return;try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en')return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=S.rate;u.pitch=1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;speechSynthesis.speak(u)}catch(e){}};
+const say=(t,show=true)=>{last=t;if(show)setBubble(t);if(!S.sound||!S.vol)return;try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en')return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const soft=S.vsoft!==false;u.rate=S.rate*(soft?(S.lang==='en'?0.94:0.88):1);u.pitch=soft&&S.vg!=='m'?1.15:1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;speechSynthesis.speak(u)}catch(e){}};
 let ac=null;
 const getAC=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
 const tone=notes=>{if(!S.sound||!S.vol)return;try{getAC();const t0=ac.currentTime,pk=.25*S.vol;notes.forEach(([f,d,at])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(pk,t0+at+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+at+d);o.connect(g);g.connect(ac.destination);o.start(t0+at);o.stop(t0+at+d+.05)})}catch(e){}};
@@ -790,7 +794,7 @@ const CARS=[['🚗',['car','கார்','कार','kereta']],['🚌',['bus',
 const THEMES=[['animals','🐮'],['fruit','🍎'],['vehicles','🚗'],['numbers','🔢'],['letters','🔤']];
 const LEVELS=[{p:3,c:3,r:2},{p:4,c:4,r:2},{p:6,c:4,r:3}];
 const deckFor=(th,p)=>{
- if(th==='numbers'){const ns=shuffle([...Array(Math.max(p,cm())).keys()].map(x=>x+1)).slice(0,p);return ns.flatMap(n=>[{k:n,h:String(n),s:cap(num(n))},{k:n,h:'●'.repeat(n),dots:1,s:cap(num(n))}])}
+ if(th==='numbers'){const ns=shuffle([...Array(Math.max(p,cm())).keys()].map(x=>x+1)).slice(0,p);return ns.flatMap(n=>[{k:n,h:String(n),s:cap(num(n))},{k:n,h:`<span class="dg" style="--c:${n<=3?n:n===4?2:n<=6?3:5};--cp:${n<=3?1:2}" aria-label="${n}">${'<i></i>'.repeat(n)}</span>`,dots:1,s:cap(num(n))}])}
  if(th==='letters'){const ls=shuffle(abList()).slice(0,p);return ls.flatMap(l=>[{k:l[0],h:l[0],s:lline(l)},{k:l[0],h:l[2],s:lline(l)}])}
  const src=th==='animals'?ANI:th==='fruit'?FRUIT:CARS;
  return shuffle(src).slice(0,p).flatMap(a=>{const s=cap(X(a[1]))+'!'+(a[2]?' '+X(a[2]):'');return[{k:a[0],h:a[0],s},{k:a[0],h:a[0],s}]});
@@ -1340,6 +1344,7 @@ const OPTS=[
  {k:'age',l:'Age group',o:[['34','Ages 3–4'],['45','Ages 4–5']]},
  {k:'vol',l:'Volume',o:[[0,'Off'],[0.35,'Low'],[0.7,'Medium'],[1,'High']]},
  {k:'vg',l:'Voice',o:[['f','Woman'],['m','Man']]},
+ {k:'vsoft',l:'Voice style',o:[[true,'Soft and gentle'],[false,'Normal']]},
  {k:'rate',l:'Voice speed',o:[[0.75,'Slower'],[0.9,'Normal']]},
  {k:'mic',l:'Talk to Pip (microphone)',o:[[true,'On'],[false,'Off']]},
  {k:'countMax',l:'Counting goes up to (ages 3–4)',o:[[5,'5'],[10,'10']]},
@@ -1352,7 +1357,7 @@ $('#vacc').onchange=e=>{S.vacc=e.target.value;S.vname='';save();renderSets();say
 $('#vname').onchange=e=>{S.vname=e.target.value;save();renderSets();say(w('hello'))};
 $('#vtest').onclick=()=>say(nm()?w('hiName',{n:nm()}):w('hello'));
 const renderSets=()=>{renderVoiceRows();$('#sets').innerHTML=OPTS.map((s,i)=>`<div class="set"><span>${s.l}</span><div class="seg">${s.o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" class="${S[s.k]===v?'sel':''}">${t}</button>`).join('')}</div></div>`).join('');voiceNote()};
-$('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg'].includes(s.k))say(w('hello'))};
+$('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg','vsoft'].includes(s.k))say(w('hello'))};
 let gt=null;const gate=$('#gate');
 const gateOff=()=>{clearTimeout(gt);gate.classList.remove('hold')};
 gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
