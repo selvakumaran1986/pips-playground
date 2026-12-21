@@ -440,7 +440,7 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
       <li>Take it off-screen: count real fruit, find letters on signs, colour on paper, name feelings during the day.</li>
     </ul>
     <h3>About the content</h3>
-    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch) the Add It Up, Starting Sounds and Word Builder games, and the eight Story Time stories and their pictures (scenery drawn in code, with Pip and device emoji), are original and made for this project; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Speech uses your device's built-in voices; if your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
+    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch) the Add It Up, Starting Sounds and Word Builder games, and the eight Story Time stories and their pictures (scenery drawn in code, with Pip and device emoji), are original and made for this project; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2 and Baloo Thambi 2 (SIL Open Font Licence). Pip's recorded voice uses short clips made with Google Gemini text-to-speech, stored with the app, for English, Tamil and Malay; any sentence without a clip, and all Hindi, uses your device's built-in voice. If your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
     <p class="maker"><img src="brand/brightseed-studio.svg" alt="Brightseed Studio" width="180" height="47"><span>Pip's Playground is made by Brightseed Studio.</span></p>
     <p class="vnote" style="margin:6px 0 0">© 2026 Brightseed Studio. All rights reserved.</p>
     <p style="text-align:right;margin-top:16px"><button class="btn" id="closeP" style="background:#2a2140;color:#fff">Done</button></p>
@@ -461,7 +461,8 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "v0.6 2026-12-18: NEW Mini Game for both ages: Fruit Catch (slide a finger to move Pip's basket; 50 levels in 4 bands; Easy one fruit at a time, Medium two, Hard 'catch only the mango' with other fruit bouncing off gently, Extra hard faster with the fruit changing every 5; missed fruit just rolls away, no losing; counts each catch aloud). NEW ages 4-5: Starting Sounds (Pip says a sound and shows its letter, the child picks the picture that starts with it; 50 levels: 2 then 3 then 4 pictures, example word in Easy/Medium, Easy uses easy continuous sounds m s f l n; English 14 sounds and Malay 10 sounds with letter sounds, Tamil 7 and Hindi 8 first letters; 'hear it again' button). Mini Games menu now 4 cards. Grown-ups notes and About the content updated. Fix: '1 star' wording in Tamil and Hindi.",
   "v0.6.1 2026-12-19 (Selva's feedback, brand): \u00a9 2026 Brightseed Studio. All rights reserved. line under the maker credit in the Grown-ups area and on the privacy page",
   "v0.6.2 2026-12-19 (Selva's feedback, iPad): Memory Match number cards show dots in a ten-frame grid that fits inside the card (two columns on upright screens); new Grown-ups setting Voice style: Soft and gentle (on by default), a little slower and, for the woman's voice, a little higher",
-  "v0.7 2026-12-19 (Selva's priorities): NEW Story Time for all ages: 8 original picture stories read by Pip (Rainy Day, Market Morning, The Little Kitten, Pip Plants a Seed, Kite Day, Bear's Birthday, Goodnight Pip, Bus to the Zoo), 5 pages each with scenery drawn in code, tap-to-turn pages and tap-to-hear; then put the pictures in order (3 cards; ages 4-5+ get 4 in Hard and 5 in Extra hard), a gentle question from Medium, 'What happens next?' in Extra hard; 50 levels, one story per level. NEW age groups Ages 5-6 and Ages 6-7 on the first screen and in Grown-ups, reusing activities at harder starting bands; Story Time shows tappable words for these ages. NEW Word Builder (ages 5-6 and 6-7): build the word for a picture from tiles (English CVC then 4-letter words, Malay, Tamil and Hindi syllable tiles), 50 levels with hints in Easy and extra tiles later. Add It Up goes up to 20 for ages 5-7 (numbers 11-20 in all 4 languages). Grown-ups notes, About the content and privacy page (ages 3 to 7) updated."
+  "v0.7 2026-12-19 (Selva's priorities): NEW Story Time for all ages: 8 original picture stories read by Pip (Rainy Day, Market Morning, The Little Kitten, Pip Plants a Seed, Kite Day, Bear's Birthday, Goodnight Pip, Bus to the Zoo), 5 pages each with scenery drawn in code, tap-to-turn pages and tap-to-hear; then put the pictures in order (3 cards; ages 4-5+ get 4 in Hard and 5 in Extra hard), a gentle question from Medium, 'What happens next?' in Extra hard; 50 levels, one story per level. NEW age groups Ages 5-6 and Ages 6-7 on the first screen and in Grown-ups, reusing activities at harder starting bands; Story Time shows tappable words for these ages. NEW Word Builder (ages 5-6 and 6-7): build the word for a picture from tiles (English CVC then 4-letter words, Malay, Tamil and Hindi syllable tiles), 50 levels with hints in Easy and extra tiles later. Add It Up goes up to 20 for ages 5-7 (numbers 11-20 in all 4 languages). Grown-ups notes, About the content and privacy page (ages 3 to 7) updated.",
+  "v0.7.1 2026-12-21 (Selva's approval): Pip now speaks with a recorded voice (English 424, Tamil 605 and Malay 25 clips); sentences without a clip use the device voice; new Grown-ups setting Pip's voice: Recorded voice (on by default) or Device voice"
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -497,7 +498,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- settings ---------- */
-const S={ver:3,unlockAll:false,gp:{},vg:'f',vsoft:true,vacc:'',vname:'',name:'',age:'34',welcomed:false,sound:true,vol:0.7,rate:0.9,countMax:10,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
+const S={ver:3,unlockAll:false,gp:{},vg:'f',vsoft:true,vrec:true,vacc:'',vname:'',name:'',age:'34',welcomed:false,sound:true,vol:0.7,rate:0.9,countMax:10,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('pip.v1')||'{}'))}catch(e){}
 if(!S.bags)S.bags={};if(!S.doneP)S.doneP={};
 if((S.ver||0)<3){S.ver=3;S.countMax=10}
@@ -592,7 +593,22 @@ const voiceFor=code=>{const p=code.slice(0,2);const m=voices.filter(v=>vlang(v).
  return m.slice().sort((a,b)=>score(b)-score(a))[0]};
 const setBubble=t=>{$('#hbubble').textContent=t;$('#pbubble').textContent=t};
 let last='';
-const say=(t,show=true)=>{last=t;if(show)setBubble(t);if(!S.sound||!S.vol)return;try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en')return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const soft=S.vsoft!==false;u.rate=S.rate*(soft?(S.lang==='en'?0.94:0.88):1);u.pitch=soft&&S.vg!=='m'?1.15:1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;speechSynthesis.speak(u)}catch(e){}};
+/* Recorded voice (Gemini Aoede): one small clip per sentence in voice/<lang>/; device voice when a sentence has no clip. */
+const CLIP={};
+const clipId=(l,t)=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(l+'|'+t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const clipSplit=t=>String(t).replace(/\s+/g,' ').trim().split(/(?<=(?<!\.)[.!?।])\s+/).map(x=>x.trim()).filter(Boolean);
+const loadClips=l=>{if(CLIP[l]!==undefined)return;CLIP[l]=null;fetch('voice/'+l+'/list.json').then(r=>r.ok?r.json():[]).then(a=>{CLIP[l]=new Set(a)}).catch(()=>{delete CLIP[l]})};
+let clipTok=0,clipEl=null;
+const stopClips=()=>{clipTok++;if(clipEl){try{clipEl.pause()}catch(e){}clipEl=null}};
+const playClips=(ids,l,fallback)=>{const tok=++clipTok;if(clipEl){try{clipEl.pause()}catch(e){}clipEl=null}
+ const urls=ids.map(id=>fetch('voice/'+l+'/'+id+'.m4a').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
+ let i=0;const next=()=>{if(tok!==clipTok)return;if(i>=ids.length){clipEl=null;return}
+  urls[i++].then(u=>{if(tok!==clipTok)return;const a=new Audio(u);clipEl=a;a.volume=S.vol;a.preservesPitch=true;a.playbackRate=S.rate<0.85?0.85:1;a.onended=()=>{URL.revokeObjectURL(u);setTimeout(next,120)};a.play().catch(()=>{if(i===1)fallback()})}).catch(()=>{if(i===1&&tok===clipTok)fallback()})};
+ next()};
+const say=(t,show=true)=>{last=t;if(show)setBubble(t);if(!S.sound||!S.vol)return;const tts=()=>{try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en')return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const soft=S.vsoft!==false;u.rate=S.rate*(soft?(S.lang==='en'?0.94:0.88):1);u.pitch=soft&&S.vg!=='m'?1.15:1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;speechSynthesis.speak(u)}catch(e){}};
+ if(S.vrec!==false){const l=S.lang;loadClips(l);const set=CLIP[l];if(set&&set.size){const ids=clipSplit(t).map(x=>clipId(l,x));if(ids.every(id=>set.has(id))){stopClips();try{speechSynthesis.cancel()}catch(e){}playClips(ids,l,tts);return}}}
+ stopClips();tts()};
+try{loadClips(S.lang)}catch(e){}
 let ac=null;
 const getAC=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
 const tone=notes=>{if(!S.sound||!S.vol)return;try{getAC();const t0=ac.currentTime,pk=.25*S.vol;notes.forEach(([f,d,at])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(pk,t0+at+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+at+d);o.connect(g);g.connect(ac.destination);o.start(t0+at);o.stop(t0+at+d+.05)})}catch(e){}};
@@ -1538,7 +1554,7 @@ const talk=async()=>{
  if(!S.mic||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say(w('askMic'));return}
  talking=true;const ctx=getAC();const mic=$('#mic'),hp=$('#hpip');
  try{
-  try{speechSynthesis.cancel()}catch(e){}
+  stopClips();try{speechSynthesis.cancel()}catch(e){}
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   const mr=new MediaRecorder(stream),ch=[];
   mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
@@ -1567,7 +1583,7 @@ const renderHome=()=>{
 $('#hpip').innerHTML=pip('happy');$('#ppip').innerHTML=pip('happy');$('#homeBtn').innerHTML=I.home;$('#mic').innerHTML=I.mic;
 renderHome();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));
 const openAct=id=>{const a=ACTS.find(x=>x.id===id);clearT();runCleanups();$('#home').classList.remove('on');$('#play').classList.add('on');document.body.style.setProperty('--tint',a.tint);$('#pextra').innerHTML='';$('#pextra').onclick=null;stage.innerHTML='';FN[id]()};
-const goHome=()=>{clearT();runCleanups();try{speechSynthesis.cancel()}catch(e){}document.querySelector('.splash')?.remove();$('#play').classList.remove('on');$('#home').classList.add('on');stage.innerHTML='';updateStars();setBubble(nm()?w('hiName',{n:nm()}):w('next'))};
+const goHome=()=>{clearT();runCleanups();stopClips();try{speechSynthesis.cancel()}catch(e){}document.querySelector('.splash')?.remove();$('#play').classList.remove('on');$('#home').classList.add('on');stage.innerHTML='';updateStars();setBubble(nm()?w('hiName',{n:nm()}):w('next'))};
 $('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(t){pop();openAct(t.dataset.a)}};
 $('#homeBtn').onclick=goHome;
 $('#ppip').onclick=()=>{jump($('#ppip'));if(last)say(last)};
@@ -1584,6 +1600,7 @@ const OPTS=[
  {k:'age',l:'Age group',o:[['34','Ages 3–4'],['45','Ages 4–5'],['56','Ages 5–6'],['67','Ages 6–7']]},
  {k:'vol',l:'Volume',o:[[0,'Off'],[0.35,'Low'],[0.7,'Medium'],[1,'High']]},
  {k:'vg',l:'Voice',o:[['f','Woman'],['m','Man']]},
+ {k:'vrec',l:"Pip's voice",o:[[true,'Recorded voice'],[false,'Device voice']]},
  {k:'vsoft',l:'Voice style',o:[[true,'Soft and gentle'],[false,'Normal']]},
  {k:'rate',l:'Voice speed',o:[[0.75,'Slower'],[0.9,'Normal']]},
  {k:'mic',l:'Talk to Pip (microphone)',o:[[true,'On'],[false,'Off']]},
@@ -1597,7 +1614,7 @@ $('#vacc').onchange=e=>{S.vacc=e.target.value;S.vname='';save();renderSets();say
 $('#vname').onchange=e=>{S.vname=e.target.value;save();renderSets();say(w('hello'))};
 $('#vtest').onclick=()=>say(nm()?w('hiName',{n:nm()}):w('hello'));
 const renderSets=()=>{renderVoiceRows();$('#sets').innerHTML=OPTS.map((s,i)=>`<div class="set"><span>${s.l}</span><div class="seg">${s.o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" class="${S[s.k]===v?'sel':''}">${t}</button>`).join('')}</div></div>`).join('');voiceNote()};
-$('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg','vsoft'].includes(s.k))say(w('hello'))};
+$('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg','vsoft','vrec'].includes(s.k))say(w('hello'))};
 let gt=null;const gate=$('#gate');
 const gateOff=()=>{clearTimeout(gt);gate.classList.remove('hold')};
 gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
