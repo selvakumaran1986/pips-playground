@@ -462,7 +462,8 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
   "v0.6.1 2026-12-19 (Selva's feedback, brand): \u00a9 2026 Brightseed Studio. All rights reserved. line under the maker credit in the Grown-ups area and on the privacy page",
   "v0.6.2 2026-12-19 (Selva's feedback, iPad): Memory Match number cards show dots in a ten-frame grid that fits inside the card (two columns on upright screens); new Grown-ups setting Voice style: Soft and gentle (on by default), a little slower and, for the woman's voice, a little higher",
   "v0.7 2026-12-19 (Selva's priorities): NEW Story Time for all ages: 8 original picture stories read by Pip (Rainy Day, Market Morning, The Little Kitten, Pip Plants a Seed, Kite Day, Bear's Birthday, Goodnight Pip, Bus to the Zoo), 5 pages each with scenery drawn in code, tap-to-turn pages and tap-to-hear; then put the pictures in order (3 cards; ages 4-5+ get 4 in Hard and 5 in Extra hard), a gentle question from Medium, 'What happens next?' in Extra hard; 50 levels, one story per level. NEW age groups Ages 5-6 and Ages 6-7 on the first screen and in Grown-ups, reusing activities at harder starting bands; Story Time shows tappable words for these ages. NEW Word Builder (ages 5-6 and 6-7): build the word for a picture from tiles (English CVC then 4-letter words, Malay, Tamil and Hindi syllable tiles), 50 levels with hints in Easy and extra tiles later. Add It Up goes up to 20 for ages 5-7 (numbers 11-20 in all 4 languages). Grown-ups notes, About the content and privacy page (ages 3 to 7) updated.",
-  "v0.7.1 2026-12-21 (Selva's approval): Pip now speaks with a recorded voice (English 424, Tamil 605 and Malay 25 clips); sentences without a clip use the device voice; new Grown-ups setting Pip's voice: Recorded voice (on by default) or Device voice"
+  "v0.7.1 2026-12-21 (Selva's approval): Pip now speaks with a recorded voice (English 424, Tamil 605 and Malay 25 clips); sentences without a clip use the device voice; new Grown-ups setting Pip's voice: Recorded voice (on by default) or Device voice",
+  "v0.7.2 2026-12-21 (Selva's approval): Fruit Catch plays a short sound and Pip says 'Oops, missed!' when a fruit falls (every third miss: it rolled away, more fruit is coming)"
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -616,6 +617,7 @@ const pop=()=>tone([[660,.12,0]]);
 const yay=()=>tone([[523,.16,0],[659,.16,.12],[784,.16,.24],[1047,.35,.36]]);
 const fanfare=()=>tone([[523,.14,0],[523,.14,.15],[523,.14,.3],[659,.3,.45],[784,.18,.8],[659,.14,1],[784,.5,1.15]]);
 const soft=()=>tone([[392,.18,0],[330,.22,.12]]);
+const missSnd=()=>tone([[520,.09,0],[415,.09,.08],[330,.12,.16],[247,.22,.26]]);
 
 const confetti=()=>{if(reduce)return;const box=document.createElement('div');box.className='confetti';const cols=['#ff5d5d','#ffd93d','#4cd471','#4da3ff','#a77bff','#ff8fc7','#ff9f43'];box.innerHTML=Array.from({length:50},()=>`<i style="left:${Math.random()*100}%;background:${R(cols)};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()).toFixed(2)}s"></i>`).join('');document.body.appendChild(box);setTimeout(()=>box.remove(),3600)};
 const jump=el=>{if(!el)return;el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump')};
@@ -1278,7 +1280,7 @@ Object.assign(W,{
  ssOk:['Yes! {w} starts with {s}!','ஆமாம்! {w} {s} எழுத்தில் தொடங்குகிறது!','हाँ! {s} से {w}!','Ya! {w} bermula dengan {s}!'],
  catchGo:['Slide your finger to move the basket. Catch the fruit!','விரலால் கூடையை நகர்த்து. பழங்களைப் பிடி!','उंगली से टोकरी खिसकाओ। फल पकड़ो!','Gerakkan bakul dengan jari. Tangkap buah!'],
  catchOnly:['Catch only the {x}!','{x} மட்டும் பிடி!','सिर्फ़ {x} पकड़ो!','Tangkap {x} sahaja!'],
- rolled:['Whoops, it rolled away! More fruit is coming.','அச்சச்சோ, உருண்டு போனது! இன்னும் பழங்கள் வருகின்றன.','अरे, लुढ़क गया! और फल आ रहे हैं।','Alamak, ia bergolek! Ada lagi buah datang.'],
+ missFruit:['Oops, missed!','அச்சோ, தவறிவிட்டது!','अरे, छूट गया!','Alamak, terlepas!'],  rolled:['Whoops, it rolled away! More fruit is coming.','அச்சச்சோ, உருண்டு போனது! இன்னும் பழங்கள் வருகின்றன.','अरे, लुढ़क गया! और फल आ रहे हैं।','Alamak, ia bergolek! Ada lagi buah datang.'],
  catchStar:['What a lot of fruit!','எவ்வளவு பழங்கள்!','कितने सारे फल!','Banyaknya buah!']
 });
 /* [shown letter, spoken sound, [[word, picture],...]] - the first 5 groups are used in Easy */
@@ -1318,7 +1320,7 @@ function fruitCatch(l=1){
  const W2=Math.floor(box.width-24),H2=Math.floor(box.height-24);const dpr=Math.min(2,devicePixelRatio||1);cv.width=W2*dpr;cv.height=H2*dpr;cv.style.width=W2+'px';cv.style.height=H2+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);
  const goal=5+Math.round(l*.25),fall=H2*[.16,.22,.27,.33][b]*(1+k*.02),bw=Math.max(110,W2*[.26,.22,.19,.16][b]),bh=Math.max(48,H2*.1),fr=Math.max(22,Math.min(W2,H2)*.06);
  const maxF=[1,2,2,3][b],gap=[1.5,1.1,.95,.8][b],ground=H2*.07,bTop=H2-ground-bh;
- let bx=W2/2,tx=W2/2,caught=0,fs=[],parts=[],over=false,missT=2,spawnT=.6,target=null;
+ let misses=0,bx=W2/2,tx=W2/2,caught=0,fs=[],parts=[],over=false,missT=2,spawnT=.6,target=null;
  const hud=()=>setBubble(lvlTag(l)+' · 🧺 '+caught+'/'+goal+(target?' · '+w('catchOnly',{x:target[0]}):''));
  const newTarget=()=>{let nt;do{nt=R(FRUIT)}while(target&&nt===target);target=nt;say(w('catchOnly',{x:X(target[1])}),false);hud()};
  const setX=e=>{const r=cv.getBoundingClientRect();tx=Math.max(bw/2,Math.min(W2-bw/2,e.clientX-r.left))};
@@ -1348,7 +1350,7 @@ function fruitCatch(l=1){
     say(caught<=10?cap(num(caught))+'!':R(X(W.praise)),false);hud();
     if(caught>=goal){over=true;stop();winLevel('catch',l,fruitCatch);return}
     if(b===3&&caught%5===0)newTarget();continue}
-   if(f.y>H2+fr||f.x<-fr*2||f.x>W2+fr*2){fs.splice(i,1);if(!f.bounced&&(!target||f.e===target)&&missT<=0){missT=9;say(w('rolled'),false)}}}
+   if(f.y>H2+fr||f.x<-fr*2||f.x>W2+fr*2){fs.splice(i,1);if(!f.bounced&&(!target||f.e===target)){missSnd();misses++;if(missT<=0){missT=2.5;say(misses%3===0?w('rolled'):w('missFruit'),false)}}}}
   parts.forEach(p=>p.l-=dt*40);parts=parts.filter(p=>p.l>0);draw()});
  pipImg.onload=draw;draw();hud();
  if(b>=2){target=R(FRUIT);hud();say(lvlTag(l)+'. '+w('catchGo')+' '+w('catchOnly',{x:X(target[1])}),false)}else say(lvlTag(l)+'. '+w('catchGo'),false);
