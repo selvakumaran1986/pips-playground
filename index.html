@@ -34,6 +34,16 @@
 .kst{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.kst span{flex:1 1 100px;background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}.kst b{display:block;font-size:22px}
 .krow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:16px;flex-wrap:wrap}.krow span:first-child{flex:1 1 170px}.krow i{flex:1 1 90px;height:10px;border-radius:5px;background:#dee2e6;overflow:hidden}.krow u{display:block;height:100%;background:#1c7ed6}
 #kidtabs{flex-wrap:wrap}.krep .btn{margin-top:10px}
+/* v0.16 guide */
+.helpb{font:700 28px Fredoka,system-ui;color:#2a2140}
+.tour{position:fixed;inset:0;z-index:70}.tour.plain{background:rgba(42,33,64,.72)}
+.turing{position:fixed;border-radius:26px;box-shadow:0 0 0 5px #ffd93d,0 0 0 9999px rgba(42,33,64,.72);pointer-events:none}.turing[hidden]{display:none}
+.tucard{position:fixed;left:50%;width:min(92vw,460px);box-sizing:border-box;background:#fff;border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#2a2140;text-align:center}
+.tucard p{margin:0;font-size:22px;font-weight:600;line-height:1.35}
+.tubar{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}.tubar small{font-size:16px}.tubar .cta{font-size:20px;padding:10px 22px;min-height:52px}
+.tuic{width:84px;height:84px;display:grid;place-items:center}.tuic svg{width:100%;height:100%}.tuic.round{padding:16px;box-sizing:border-box}
+.how{border:1px solid #dee2e6;border-radius:14px;padding:4px 14px;margin:8px 0;font-family:system-ui,sans-serif}.how summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center}.how summary::before{content:'▸';margin-right:8px}.how[open] summary::before{content:'▾'}
+.howr{padding:9px 0;border-top:1px solid #f1f3f5;font-size:16px;line-height:1.45}.howr>b{display:block}.howr.act{display:flex;gap:12px;align-items:flex-start}.howr i{flex:none;width:40px;height:40px;border-radius:10px;padding:5px;box-sizing:border-box}.howr i svg{width:100%;height:100%}.howr small{color:#495057;font-size:14px}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -685,6 +695,7 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
   <div class="tiles" id="tiles"></div>
   <div class="foot">
     <button class="vol" id="vol" aria-label="Volume"></button>
+    <button id="help" class="vol helpb">?</button>
     <button id="kid" class="gate kidb"></button>
     <button id="gate" class="gate" aria-label="Grown-ups area: press and hold">Grown-ups · press and hold</button>
   </div>
@@ -722,6 +733,10 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
     <h2 id="ptitle">Grown-ups area</h2>
     <p>Pip's Playground is an early version for ages 3 to 10. It has no ads, no purchases, no accounts and no tracking. Drawings, stars and settings stay on this device. Talk to Pip records 3 seconds of sound, plays it back in Pip's voice and then throws it away; nothing is saved or sent.</p>
     <p><a href="privacy.html">Privacy policy</a></p>
+    <h3>How to use</h3>
+    <details class="how"><summary>Buttons: what to tap for what</summary><div id="howb"></div></details>
+    <details class="how"><summary>Activities: what each one teaches</summary><p class="vnote">Your child sees only the activities for the chosen age group.</p><div id="howa"></div></details>
+    <button class="btn" id="howt">Show the quick tour</button>
     <h3>Children and progress</h3>
     <p class="vnote">Each child has separate levels, stars, drawings and settings. Everything is saved in this browser on this device only.</p>
     <div class="seg" id="kidtabs"></div><div id="kidrep"></div>
@@ -779,7 +794,7 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
 <script src="lib/gsap.min.js"></script>
 <script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.15",
+ "version": "0.16",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -802,7 +817,8 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
   "v0.12 2026-12-26: NEW for all ages, Pip's Studio (research R2): a free drawing page (two brush sizes, ten colours, rubber, undo, new page, 13 stickers from device emoji including an oil lamp, a lantern, a crescent moon and a Christmas tree) with Save to an on-device gallery (newest 24, separate key 'pip.gallery', shown in Grown-ups with download and delete); a music mat with 8 sounds made in code (6 pentatonic animal notes, drum, shaker) and 'Copy Pip' (Pip plays 2 to 5 notes, the child plays them back; a different note just replays the tune). NEW Ages 7-8 (research R9, step 1): on the first screen and in Grown-ups; calmer home look for this age (light-grey ground, white cards with coloured icon chips, Lexend font bundled in fonts/, smaller Pip, no confetti); tiles Times Table Garden, Story Time, Word Builder, Calm with Pip, Pip's Adventures, Clock Time, Pip's Studio, Mini Games, with reused activities starting at Hard or Extra hard. NEW Times Table Garden (ages 7-8, research R10): 50 levels in 4 bands; Easy arrays of flowers for the 2, 10 and 5 tables (tap each row to count in steps), Medium 'a × b = ?' with the array for 2, 5, 10 up to ×10 and the 3 table, Hard the 4 table without pictures (flowers appear after a wrong answer) and '4 × ? = 12', Extra hard word problems (baskets of mangoes, vases of flowers, shopping with ringgit and sen) mixed with facts; no timer; after two wrong answers Pip counts the rows aloud. Checked GitHub: its new commits since v0.9.1 are voice clips (138 more Tamil), already-merged season greetings and privacy wording, so nothing needed merging into index.html.",
   "v0.13 2026-12-28: NEW for ages 3-4, Pip's Picnic (research R17): a free pretend-play picnic with Pip and three toy friends drawn in code (Bear, Bunny and Ellie the elephant); drag food to a friend or tap the food and then the friend (roti, nasi lemak, idli, dumplings, kuih, banana, watermelon, mango, cookie); friends eat with funny sounds and say 'Mmm, yummy!' or 'More please!'; pour tea from the teapot (sometimes 'Too hot! Blow on it', tap the cup to blow); put food in the pot and stir with a finger until the soup changes colour and a bowl of soup appears to share. Gentle prompts now and then, never required: 'Does every friend have a plate?' (one-to-one), 'Share the 4 cookies so everyone gets one' (fair sharing), and a friend whose cup fell (hug, new cup or help clean up, all kind choices). No levels, stars or wrong answers; 'Tidy up' ends with goodbyes and 'Picnic again'. First tile for ages 3-4. NEW for ages 6-7 and 7-8, Code Pip Home (research R12): lay out arrow cards (forward, turn left, turn right, then jump over puddles) to guide Pip across a garden to a kampung house, press Go and watch Pip follow the cards; a red card shows where Pip bumped a tree, reached the edge, stepped in a puddle or went the wrong way, and after two tries the path glows; Extra hard adds a mango to pick up for Grandma; 50 levels in 4 bands, 3 puzzles per level, puzzles made fresh each time, no timer; ages 7-8 start at Medium. Checked GitHub: its only new commits since v0.9.1 are voice clips (138 more Tamil, 26 Dec), so nothing needed merging into index.html.",
   "v0.14 2026-12-29 (Selva's request, live the same day): NEW Ages 8-9 and 9-10. Multiply and Divide (tables to 12, 2-digit times 1-digit, sharing, remainders), Big Numbers (place value, comparing, rounding, adding and taking away; to 9,999 for 8-9 and 999,999 for 9-10), Fraction Kitchen (naming, comparing, fractions of a number, equal fractions, adding and taking away, decimals), Pip's Sudoku (4x4 and 6x6, one solution each), Science Lab (18 question types over animals, materials, body, energy, light, food), Story Detectives (6 original reading cases, 3 questions each). Calmer home look for these ages. NEW language: Chinese (Simplified, Malaysia/Singapore wording) for the whole app, device voice only. NEW Feedback section in Grown-ups that opens an email to hello@cheerywhale.com. Published together with v0.10-v0.13.",
-  "v0.15 2026-12-29 (Selva's tester feedback): up to 6 children on one device, each with separate levels, stars, drawings, pictures and settings; 'Who is playing?' screen in 5 languages and a child button on the home screen; child 1 keeps the earlier save. FIX: leaving in the middle of a level now keeps the right answers so far. NEW Children and progress in Grown-ups: days, play time and right answers for the last 7 days, time by activity, levels finished; all kept on the device. Online parent login still deferred."
+  "v0.15 2026-12-29 (Selva's tester feedback): up to 6 children on one device, each with separate levels, stars, drawings, pictures and settings; 'Who is playing?' screen in 5 languages and a child button on the home screen; child 1 keeps the earlier save. FIX: leaving in the middle of a level now keeps the right answers so far. NEW Children and progress in Grown-ups: days, play time and right answers for the last 7 days, time by activity, levels finished; all kept on the device. Online parent login still deferred.",
+  "v0.16 2026-12-29 (Selva's request): guide for new users. An 8-step spoken tour in 5 languages shows once per device after the first screen, with a ? button on the home screen to replay it. How to use in Grown-ups (English): what each button does and what each activity teaches, with ages."
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -3307,12 +3323,48 @@ $('#kidrep').onclick=e=>{const p=e.target.closest('[data-play]'),x=e.target.clos
  else if(x){const id=x.dataset.drop;if(armK!==id){armK=id;renderKids();setTimeout(()=>{if(armK===id){armK='';renderKids()}},4000);return}armK='';dropKid(id);repId=KIDS.cur;renderKids();renderSets();renderGal()}};
 $('#kidadd').onclick=()=>{$('#parent').classList.remove('on');addKid()};
 
+/* ---------- v0.16: quick tour for new users, and How to use for grown-ups ---------- */
+Object.assign(W,{
+ tuHelp:['How to use','எப்படிப் பயன்படுத்துவது','कैसे इस्तेमाल करें','Cara guna','使用说明'],
+ tuNext:['Next','அடுத்து','आगे','Seterusnya','下一步'],
+ tuSkip:['Skip','தவிர்','छोड़ें','Langkau','跳过'],
+ tuEnd:["Let's play!",'விளையாடுவோம்!','चलो खेलें!','Jom main!','开始玩吧！'],
+ tu1:['Tap a picture to start an activity.','ஒரு விளையாட்டைத் தொடங்கப் படத்தைத் தொடு.','खेल शुरू करने के लिए किसी चित्र को छुओ।','Sentuh gambar untuk mula aktiviti.','点一张图片，开始活动。'],
+ tu2:['Inside an activity, tap the house to come back here.','விளையாட்டின் உள்ளே, வீட்டுப் படத்தைத் தொட்டால் இங்கே திரும்பலாம்.','खेल के अंदर, यहाँ लौटने के लिए घर के चित्र को छुओ।','Dalam aktiviti, sentuh gambar rumah untuk kembali ke sini.','在活动里，点小房子就能回到这里。'],
+ tu3:['Tap Pip to hear the question again.','கேள்வியை மீண்டும் கேட்க பிப்பைத் தொடு.','सवाल फिर से सुनने के लिए पिप को छुओ।','Sentuh Pip untuk dengar soalan sekali lagi.','点一点皮皮，再听一次题目。'],
+ tu4:['Tap the Level button to pick a level. The dots show how many answers are right.','நிலையைத் தேர்ந்தெடுக்க நிலைப் பொத்தானைத் தொடு. புள்ளிகள் எத்தனை விடைகள் சரி என்று காட்டும்.','लेवल चुनने के लिए लेवल बटन छुओ। बिंदु बताते हैं कि कितने जवाब सही हुए।','Sentuh butang Tahap untuk pilih tahap. Titik menunjukkan berapa jawapan yang betul.','点关卡按钮选一关。圆点表示答对了几题。'],
+ tu5:['Tap the microphone and talk. Pip says it back in a funny voice!','மைக்ரோஃபோனைத் தொட்டுப் பேசு. பிப் அதை வேடிக்கையான குரலில் திரும்பச் சொல்லும்!','माइक्रोफ़ोन छुओ और बोलो। पिप उसे मज़ेदार आवाज़ में दोहराएगा!','Sentuh mikrofon dan cakap. Pip akan ulang dengan suara lucu!','点麦克风说话。皮皮会用好玩的声音学你说！'],
+ tu6:['Tap the speaker to make the sound louder, softer or off.','ஒலியைக் கூட்ட, குறைக்க அல்லது நிறுத்த ஒலிபெருக்கியைத் தொடு.','आवाज़ तेज़, धीमी या बंद करने के लिए स्पीकर छुओ।','Sentuh pembesar suara untuk kuatkan, perlahankan atau tutup bunyi.','点喇叭，可以调大、调小或关掉声音。'],
+ tu7:['More than one child? Tap here to change or add a child.','ஒன்றுக்கு மேற்பட்ட குழந்தைகளா? மாற்றவோ சேர்க்கவோ இங்கே தொடவும்.','एक से ज़्यादा बच्चे? बदलने या जोड़ने के लिए यहाँ छुएँ।','Lebih daripada seorang anak? Sentuh sini untuk tukar atau tambah anak.','不止一个孩子？点这里换孩子或添加孩子。'],
+ tu8:['For grown-ups: press and hold here for 2 seconds to see progress, settings and feedback.','பெரியவர்களுக்கு: முன்னேற்றம், அமைப்புகள், கருத்துகளைப் பார்க்க இங்கே 2 விநாடிகள் அழுத்திப் பிடிக்கவும்.','बड़ों के लिए: प्रगति, सेटिंग और सुझाव देखने के लिए यहाँ 2 सेकंड दबाकर रखें।','Untuk orang dewasa: tekan dan tahan di sini selama 2 saat untuk lihat kemajuan, tetapan dan maklum balas.','家长请看：在这里按住2秒，可以查看进度、设置和反馈。']});
+const tourSteps=()=>[['tu1','#tiles .tile'],['tu2',null,()=>`<span class="tuic round">${I.home}</span>`],['tu3',null,()=>`<span class="tuic">${pip('happy')}</span>`],['tu4',null,()=>`<span class="pill lvb tulv" style="--c:${BANDS[0][3]}"><span>${w('level',{n:1})}</span><span class="ld"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span>`],['tu5','#mic'],['tu6','#vol'],['tu7','#kid'],['tu8','#gate']];
+let tourOff=null;
+const tour=()=>{if(tourOff)tourOff();KIDS.tour=1;saveKids();const steps=tourSteps();let i=0;const back=document.activeElement;
+ const el=document.createElement('div');el.className='tour';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',w('tuHelp'));document.body.appendChild(el);
+ const place=()=>{const t=steps[i][1]&&$(steps[i][1]);const ring=el.querySelector('.turing'),card=el.querySelector('.tucard');if(!t){ring.hidden=true;el.classList.add('plain');card.style.top='50%';card.style.bottom='auto';card.style.transform='translate(-50%,-50%)';return}
+  el.classList.remove('plain');ring.hidden=false;const q=t.getBoundingClientRect();ring.style.cssText=`left:${q.left-8}px;top:${q.top-8}px;width:${q.width+16}px;height:${q.height+16}px`;card.style.transform='translateX(-50%)';if(q.top+q.height/2>innerHeight/2){card.style.top='auto';card.style.bottom=Math.max(12,innerHeight-q.top+22)+'px'}else{card.style.bottom='auto';card.style.top=q.bottom+22+'px'}};
+ const end=()=>{el.remove();removeEventListener('resize',place);document.removeEventListener('keydown',key);tourOff=null;$('#home').scrollTop=0;$('#tiles').scrollTop=0;stopClips();try{speechSynthesis.cancel()}catch(e){}setBubble(nm()?w('hiName',{n:nm()}):w('hello'));back&&back.focus&&back.focus()};tourOff=end;
+ const key=e=>{if(e.key==='Escape')end()};
+ const draw=()=>{const [k,sel,pic]=steps[i],lastS=i===steps.length-1;
+  el.innerHTML=`<div class="turing"></div><div class="tucard">${pic?pic():''}<p>${esc(w(k))}</p><div class="tubar"><button class="skip" data-t="end">${lastS?'':w('tuSkip')}</button><small>${i+1} / ${steps.length}</small><button class="cta tun" data-t="next">${w(lastS?'tuEnd':'tuNext')}</button></div></div>`;if(lastS)el.querySelector('.skip').style.visibility='hidden';
+  if(sel)$(sel).scrollIntoView({block:'center'});place();el.querySelector('.tun').focus({preventScroll:true});say(w(k),false)};
+ el.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;pop();if(b.dataset.t==='end'||++i>=steps.length){end();return}draw()};
+ addEventListener('resize',place);document.addEventListener('keydown',key);draw()};
+$('#help').onclick=()=>{pop();tour()};
+$('#howt').onclick=()=>{$('#parent').classList.remove('on');goHome();tour()};
+const HOWB=[['Picture tiles','Start an activity.'],['House (top left, in an activity)','Go back to the home screen. Your child keeps their place.'],['Pip','In an activity: hear the question again. On the home screen: Pip dances and chats.'],['Level button (coloured, top)','Pick a level. Dots fill up with each right answer. Levels with a lock open one by one.'],['Pink microphone','Talk to Pip. Records 3 seconds, plays it back in a funny voice, saves nothing.'],['Speaker','Change the sound: full, medium, low or off.'],['Child name with ⇄','Change child or add a child (up to 6).'],['?','Show the quick tour again.'],['Grown-ups','Press and hold 2 seconds. Progress, language, age group, voice and feedback are in here.']];
+const HOWA={picnic:'Pretend play, sharing, and one plate for each friend.',colour:'Colours and finger control.',shapes:'Naming and matching shapes.',count:'Counting to 10 and which plate has more.',abc:'Letters and the words that go with them. In Chinese: first characters.',match:'Memory and concentration.',feel:'Naming feelings in everyday moments.',big:'Comparing sizes.',games:'Fun, quick reactions and planning a path.',pattern:'Spotting what comes next.',onemore:'Adding one more.',letterpic:'Matching a letter to a picture.',add:'Adding with pictures, to 10 or 20.',sounds:'Hearing the first sound in a word.',story:'Listening, story order and early reading.',words:'Building words from letters.',ten:'Numbers to 20 as ten and some more.',clock:"Telling the time: o'clock and half past.",calm:'Slow breathing and choosing what helps.',adv:'Solving small puzzles inside a story.',times:'Times tables 2, 3, 4, 5 and 10 with pictures.',studio:'Free drawing and making music.',code:'First coding: putting steps in order.',muldiv:'Times tables, division, sharing and remainders.',bignum:'Place value, comparing, rounding, adding and taking away.',frac:'Fractions, equal fractions and decimals.',sudoku:'Logic: each number once in every row, column and box.',sci:'Animals, materials, body, energy and food facts.',detect:'Reading a short story and finding clues.'};
+const AGE_LO={'34':3,'45':4,'56':5,'67':6,'78':7,'89':8,'910':9};
+const renderHow=()=>{$('#howb').innerHTML=HOWB.map(([a,b])=>`<div class="howr"><b>${a}</b><span>${b}</span></div>`).join('');
+ $('#howa').innerHTML=ACTS.map(a=>{const g=AGES.filter(k=>AGE_TILES[k].includes(a.id)).map(k=>AGE_LO[k]);if(!g.length||!HOWA[a.id])return'';const rs=[];g.forEach(x=>{const l=rs[rs.length-1];if(l&&l[1]===x)l[1]=x+1;else rs.push([x,x+1])});return`<div class="howr act"><i style="background:${a.c}">${a.icon}</i><span><b>${a.n[0]}</b> <small>ages ${rs.map(x=>x.join('–')).join(', ')}</small><br>${HOWA[a.id]}</span></div>`}).join('')};
+
 /* ---------- home + navigation ---------- */
 const renderHome=()=>{
  document.documentElement.lang=S.lang;document.body.classList.toggle('ex',OLDER());
  const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
  if($('#langs'))$('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
  $('#kid').textContent='👤 '+kidName(KIDS.cur)+' ⇄';$('#kid').setAttribute('aria-label',w('whoSwitch'));
+ $('#help').setAttribute('aria-label',w('tuHelp'));
  $('#vol').innerHTML=I.vol(S.sound?S.vol:0);
  if($('#ages'))$('#ages').innerHTML=AGES.map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');
  updateStars();
@@ -3354,7 +3406,7 @@ const renderSets=()=>{renderVoiceRows();$('#sets').innerHTML=OPTS.map((s,i)=>`<d
 $('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg','vsoft','vrec'].includes(s.k))say(w('hello'))};
 let gt=null;const gate=$('#gate');
 const gateOff=()=>{clearTimeout(gt);gate.classList.remove('hold')};
-gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();renderGal();repId=KIDS.cur;renderKids();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
+gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();renderGal();repId=KIDS.cur;renderKids();renderHow();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>gate.addEventListener(ev,gateOff));
 $('#closeP').onclick=()=>$('#parent').classList.remove('on');
 let armedG=false;$('#resetG').onclick=e=>{if(!armedG){armedG=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armedG=false;e.target.textContent='Start levels again'},3000);return}S.gp={};save();armedG=false;e.target.textContent='Levels reset'};
@@ -3368,7 +3420,7 @@ const showWelcome=()=>{
  $('#wlangs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();wl();renderHome();pop();say(w('getReady'))};
  $('#wages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();wl();renderHome();pop();say(w('age'+S.age))};
  $('#wpip').onclick=()=>{jump($('#wpip'));say(w('getReady'))};
- const done=()=>{S.welcomed=true;try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
+ const done=()=>{S.welcomed=true;try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();if(!KIDS.tour){tour();return}say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
  $('#wgo').onclick=done;
  $('#wname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wname').blur()}};
 };
@@ -3377,7 +3429,7 @@ $('#rewelcome').onclick=()=>{$('#parent').classList.remove('on');clearT();runCle
 $('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();renderKids();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
 
 /* ---------- feedback: opens the grown-up's own email app; the app itself sends nothing ---------- */
-{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.15 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
+{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.16 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
  $('#fbk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;kind=b.dataset.f;$('#fbk').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const need=()=>{if($('#fbt').value.trim())return false;$('#fbn').textContent='Please write a message first.';$('#fbt').focus();return true};
  $('#fbs').onclick=()=>{if(need())return;location.href='mailto:hello@cheerywhale.com?subject='+encodeURIComponent("Pip's Playground: "+kind)+'&body='+encodeURIComponent(body());$('#fbn').textContent='If no email app opened, tap Copy message and send it to hello@cheerywhale.com.'};
