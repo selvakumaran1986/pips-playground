@@ -1,7 +1,7 @@
 {
  "name": "Pip's Playground",
  "short_name": "Pip",
- "description": "A free, ad-free learning playground for young children in English, Tamil, Hindi and Malay.",
+ "description": "A free, ad-free learning playground for young children in English, Tamil, Hindi, Malay and Chinese.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
