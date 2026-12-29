@@ -23,6 +23,17 @@
 @media (orientation:portrait){.su{flex-direction:column}.sug{width:min(88vw,56vh,520px)}.sukeys{display:flex;flex-wrap:wrap;justify-content:center}.sukeys .ckopt{min-width:52px;min-height:56px;padding:4px 10px}.de{grid-template-columns:1fr}.qzopts{grid-template-columns:1fr 1fr}}
 @media (max-height:520px) and (orientation:landscape){.qz{gap:8px;justify-content:flex-start}.qzopts{grid-template-columns:repeat(4,1fr)}.sce{font-size:36px}.frpie{width:100px}.qzo .frpie{width:64px}.frbar{height:36px}.sukeys{grid-template-columns:repeat(3,1fr)}.sukeys .ckopt{min-height:50px}}
 .fb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fb .vnote,.fb label,.fb textarea{width:100%;box-sizing:border-box}.fb textarea{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #ced4da;border-radius:12px}
+/* v0.15 children and progress */
+#who{overflow:auto;align-items:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;background:linear-gradient(#8fd8f8,#d9f3ff)}#who:not(.on){display:none}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.whob{background:#fff;border-radius:26px;padding:18px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.1);color:#2a2140}
+.whob span{width:64px;height:64px;border-radius:50%;background:var(--c,#868e96);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.whob b{font-size:22px;max-width:100%;overflow-wrap:anywhere}.whob small{font-size:16px}.whob.add{background:rgba(255,255,255,.75)}
+.foot .kidb{margin-left:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.foot .kidb+.gate{margin-left:0}
+.krep{background:#f8f9fa;border-radius:16px;padding:12px 16px;margin:10px 0}.krep p{margin:4px 0}.krep h4{margin:14px 0 4px}
+.kst{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.kst span{flex:1 1 100px;background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}.kst b{display:block;font-size:22px}
+.krow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:16px;flex-wrap:wrap}.krow span:first-child{flex:1 1 170px}.krow i{flex:1 1 90px;height:10px;border-radius:5px;background:#dee2e6;overflow:hidden}.krow u{display:block;height:100%;background:#1c7ed6}
+#kidtabs{flex-wrap:wrap}.krep .btn{margin-top:10px}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -674,6 +685,7 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
   <div class="tiles" id="tiles"></div>
   <div class="foot">
     <button class="vol" id="vol" aria-label="Volume"></button>
+    <button id="kid" class="gate kidb"></button>
     <button id="gate" class="gate" aria-label="Grown-ups area: press and hold">Grown-ups · press and hold</button>
   </div>
 </section>
@@ -685,8 +697,14 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
   <div class="wsec"><h3 id="wageL"></h3><div class="wgrid" id="wages"></div></div>
   <div class="wsec"><label for="wname" id="wlbl"></label><input id="wname" maxlength="24" autocomplete="off" enterkeyhint="done"></div>
   <button class="cta" id="wgo"></button>
+  <button class="skip" id="wback" hidden></button>
   <p class="wnote" id="wnote"></p>
  </div>
+</section>
+
+<section id="who" class="screen">
+ <div class="wcard"><div class="whead"><span class="wp" id="whopip" aria-hidden="true"></span><p class="bubble" id="whoq"></p></div>
+ <div class="whos" id="whos"></div></div>
 </section>
 
 <section id="play" class="screen">
@@ -704,12 +722,16 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
     <h2 id="ptitle">Grown-ups area</h2>
     <p>Pip's Playground is an early version for ages 3 to 10. It has no ads, no purchases, no accounts and no tracking. Drawings, stars and settings stay on this device. Talk to Pip records 3 seconds of sound, plays it back in Pip's voice and then throws it away; nothing is saved or sent.</p>
     <p><a href="privacy.html">Privacy policy</a></p>
+    <h3>Children and progress</h3>
+    <p class="vnote">Each child has separate levels, stars, drawings and settings. Everything is saved in this browser on this device only.</p>
+    <div class="seg" id="kidtabs"></div><div id="kidrep"></div>
+    <button class="btn" id="kidadd">Add a child</button>
     <h3>Feedback and ideas</h3>
     <div class="fb"><p class="vnote">Tell us what to improve, what is broken or what your child enjoys. This opens an email to hello@cheerywhale.com for you to check and send.</p>
     <div class="seg" id="fbk"><button data-f="Idea" class="sel">Idea</button><button data-f="Problem">Problem</button><button data-f="We like it">We like it</button></div>
     <label for="fbt">Your message</label><textarea id="fbt" rows="4" maxlength="1500"></textarea>
     <button class="btn" id="fbs">Write the email</button> <button class="btn" id="fbc">Copy message</button><p class="vnote" id="fbn" role="status"></p></div>
-    <h3>Settings</h3>
+    <h3>Settings<span id="setfor"></span></h3>
     <div class="set"><span>Child's name (stays on this device)</span><span><input id="pname" maxlength="24" style="width:200px;font-size:18px;padding:8px 12px"> <button class="btn" id="pnameSave">Save</button></span></div>
     <div id="sets"></div>
     <div class="set" id="accRow"><span>English accent</span><select id="vacc" class="btn" style="font-size:16px"></select></div>
@@ -757,7 +779,7 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
 <script src="lib/gsap.min.js"></script>
 <script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.14",
+ "version": "0.15",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -779,7 +801,8 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
   "v0.11 2026-12-25: FIX for all ages (Selva's test, research R7): Pip now finishes each sentence before the next one starts. say() reports when the recorded clip or device voice has ended; 'Let's count together' in Counting Picnic, Add It Up and Count to 20 counts one number at a time after each is spoken, and the next question waits for the praise to finish (all levelled activities, streaks, Story Time). NEW for all ages: Calm with Pip (research R1): 14 everyday situations for Pip and 8 for Pip's friends; tap the balloon for three slow breaths, name the feeling (no wrong answers; new feelings worried and frustrated with new faces) and choose what helps; 50 levels in 4 bands, 3 rounds per level, ages 5-6 and 6-7 start at Hard/Extra hard. NEW for ages 4-7: Pip's Adventures (research R8), story 1 The Dark Cave: 8 scenes on canvas with a progress map (safe light from Grandpa Owl's lantern or fireflies, count crystals to pick a door, shape gate, colour-pattern stepping stones, key and door, Bulu the sleepy one-eyed cave friend with three kind choices that all end happily); puzzles change each play, harder numbers, shapes and patterns for ages 5-7; animated with GSAP 3.13.0 saved in lib/ (works offline, reduced motion respected). The same voice fix is applied to the recorded-voice test page preview-voice/index.html, so it carries over when the recorded voice is approved. Merged from GitHub: Cheery Whale season greetings (season.js) and the newer privacy wording.",
   "v0.12 2026-12-26: NEW for all ages, Pip's Studio (research R2): a free drawing page (two brush sizes, ten colours, rubber, undo, new page, 13 stickers from device emoji including an oil lamp, a lantern, a crescent moon and a Christmas tree) with Save to an on-device gallery (newest 24, separate key 'pip.gallery', shown in Grown-ups with download and delete); a music mat with 8 sounds made in code (6 pentatonic animal notes, drum, shaker) and 'Copy Pip' (Pip plays 2 to 5 notes, the child plays them back; a different note just replays the tune). NEW Ages 7-8 (research R9, step 1): on the first screen and in Grown-ups; calmer home look for this age (light-grey ground, white cards with coloured icon chips, Lexend font bundled in fonts/, smaller Pip, no confetti); tiles Times Table Garden, Story Time, Word Builder, Calm with Pip, Pip's Adventures, Clock Time, Pip's Studio, Mini Games, with reused activities starting at Hard or Extra hard. NEW Times Table Garden (ages 7-8, research R10): 50 levels in 4 bands; Easy arrays of flowers for the 2, 10 and 5 tables (tap each row to count in steps), Medium 'a × b = ?' with the array for 2, 5, 10 up to ×10 and the 3 table, Hard the 4 table without pictures (flowers appear after a wrong answer) and '4 × ? = 12', Extra hard word problems (baskets of mangoes, vases of flowers, shopping with ringgit and sen) mixed with facts; no timer; after two wrong answers Pip counts the rows aloud. Checked GitHub: its new commits since v0.9.1 are voice clips (138 more Tamil), already-merged season greetings and privacy wording, so nothing needed merging into index.html.",
   "v0.13 2026-12-28: NEW for ages 3-4, Pip's Picnic (research R17): a free pretend-play picnic with Pip and three toy friends drawn in code (Bear, Bunny and Ellie the elephant); drag food to a friend or tap the food and then the friend (roti, nasi lemak, idli, dumplings, kuih, banana, watermelon, mango, cookie); friends eat with funny sounds and say 'Mmm, yummy!' or 'More please!'; pour tea from the teapot (sometimes 'Too hot! Blow on it', tap the cup to blow); put food in the pot and stir with a finger until the soup changes colour and a bowl of soup appears to share. Gentle prompts now and then, never required: 'Does every friend have a plate?' (one-to-one), 'Share the 4 cookies so everyone gets one' (fair sharing), and a friend whose cup fell (hug, new cup or help clean up, all kind choices). No levels, stars or wrong answers; 'Tidy up' ends with goodbyes and 'Picnic again'. First tile for ages 3-4. NEW for ages 6-7 and 7-8, Code Pip Home (research R12): lay out arrow cards (forward, turn left, turn right, then jump over puddles) to guide Pip across a garden to a kampung house, press Go and watch Pip follow the cards; a red card shows where Pip bumped a tree, reached the edge, stepped in a puddle or went the wrong way, and after two tries the path glows; Extra hard adds a mango to pick up for Grandma; 50 levels in 4 bands, 3 puzzles per level, puzzles made fresh each time, no timer; ages 7-8 start at Medium. Checked GitHub: its only new commits since v0.9.1 are voice clips (138 more Tamil, 26 Dec), so nothing needed merging into index.html.",
-  "v0.14 2026-12-29 (Selva's request, live the same day): NEW Ages 8-9 and 9-10. Multiply and Divide (tables to 12, 2-digit times 1-digit, sharing, remainders), Big Numbers (place value, comparing, rounding, adding and taking away; to 9,999 for 8-9 and 999,999 for 9-10), Fraction Kitchen (naming, comparing, fractions of a number, equal fractions, adding and taking away, decimals), Pip's Sudoku (4x4 and 6x6, one solution each), Science Lab (18 question types over animals, materials, body, energy, light, food), Story Detectives (6 original reading cases, 3 questions each). Calmer home look for these ages. NEW language: Chinese (Simplified, Malaysia/Singapore wording) for the whole app, device voice only. NEW Feedback section in Grown-ups that opens an email to hello@cheerywhale.com. Published together with v0.10-v0.13."
+  "v0.14 2026-12-29 (Selva's request, live the same day): NEW Ages 8-9 and 9-10. Multiply and Divide (tables to 12, 2-digit times 1-digit, sharing, remainders), Big Numbers (place value, comparing, rounding, adding and taking away; to 9,999 for 8-9 and 999,999 for 9-10), Fraction Kitchen (naming, comparing, fractions of a number, equal fractions, adding and taking away, decimals), Pip's Sudoku (4x4 and 6x6, one solution each), Science Lab (18 question types over animals, materials, body, energy, light, food), Story Detectives (6 original reading cases, 3 questions each). Calmer home look for these ages. NEW language: Chinese (Simplified, Malaysia/Singapore wording) for the whole app, device voice only. NEW Feedback section in Grown-ups that opens an email to hello@cheerywhale.com. Published together with v0.10-v0.13.",
+  "v0.15 2026-12-29 (Selva's tester feedback): up to 6 children on one device, each with separate levels, stars, drawings, pictures and settings; 'Who is playing?' screen in 5 languages and a child button on the home screen; child 1 keeps the earlier save. FIX: leaving in the middle of a level now keeps the right answers so far. NEW Children and progress in Grown-ups: days, play time and right answers for the last 7 days, time by activity, levels finished; all kept on the device. Online parent login still deferred."
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -835,10 +858,17 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- settings ---------- */
 const S={ver:3,unlockAll:false,gp:{},vg:'f',vsoft:true,vrec:true,vacc:'',vname:'',name:'',age:'34',welcomed:false,sound:true,vol:0.7,rate:0.9,countMax:10,letters:'af',fills:{},level:0,lang:'en',mic:true,stars:0,bags:{},doneP:{},mtheme:'animals'};
-try{Object.assign(S,JSON.parse(localStorage.getItem('pip.v1')||'{}'))}catch(e){}
+/* v0.15: several children on one device. Each child has a separate save; child 1 keeps the original keys, so earlier progress is kept. */
+const DEF=JSON.stringify(S);
+const KIDS={cur:'1',ids:['1'],next:2};
+try{const k=JSON.parse(localStorage.getItem('pip.kids')||'null');if(k&&Array.isArray(k.ids)&&k.ids.length)Object.assign(KIDS,k);if(!KIDS.ids.includes(KIDS.cur))KIDS.cur=KIDS.ids[0]}catch(e){}
+const saveKids=()=>{try{localStorage.setItem('pip.kids',JSON.stringify(KIDS))}catch(e){}};
+const kKey=(id,b='pip.v1')=>id==='1'?b:b+'.'+id;
+const kRead=id=>{try{return Object.assign(JSON.parse(DEF),JSON.parse(localStorage.getItem(kKey(id))||'{}'))}catch(e){return JSON.parse(DEF)}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(kKey(KIDS.cur))||'{}'))}catch(e){}
 if(!S.bags)S.bags={};if(!S.doneP)S.doneP={};
 if((S.ver||0)<3){S.ver=3;S.countMax=10}
-const save=()=>{try{localStorage.setItem('pip.v1',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(kKey(KIDS.cur),JSON.stringify(S))}catch(e){}};
 /* shuffle bag: no repeats until every option has been used, kept between visits */
 const bag=(key,n)=>{let b=S.bags[key];if(!Array.isArray(b)||!b.length||b.some(x=>x>=n)){b=shuffle([...Array(n).keys()]);const lastV=S.bags[key+'_l'];if(n>1&&b[0]===lastV)b.push(b.shift())}const v=b.shift();S.bags[key]=b;S.bags[key+'_l']=v;save();return v};
 
@@ -1636,16 +1666,16 @@ Object.assign(W,{
  addAll:["Let's count them all together!",'எல்லாவற்றையும் சேர்ந்து எண்ணுவோம்!','चलो सबको साथ में गिनें!','Jom kira semuanya bersama!']
 });
 const LMIN=g=>{const m={'45':{L_count:13,L_abc:13,L_match:13,L_feel:13},'56':{L_count:26,L_abc:26,L_match:26,L_pattern:26,L_add:13,L_sound:26,L_story:13},'78':{L_code:13,L_count:39,L_abc:39,L_match:39,L_pattern:39,L_add:39,L_sound:39,L_story:39,L_words:39,L_ten:39,L_clock:26},'67':{L_count:39,L_abc:39,L_match:39,L_pattern:39,L_add:26,L_sound:39,L_story:26,L_words:26,L_ten:26},'89':{L_code:26,L_clock:39},'910':{L_code:39,L_frac:14,L_sudo:14,L_sci:14}}[S.age];return(m&&m[g])||1};
-const lvStart=g=>{const pr=prog(g);return Math.min(50,Math.max(pr.u,LMIN(g)))};
+const lvStart=g=>{const pr=prog(g);if(pr.at&&pr.at>=LMIN(g))return pr.at;return Math.min(50,Math.max(pr.u,LMIN(g)))};
 const lvBtn=(g,start,l,got,need)=>{let b=$('#lvb');if(!b){$('#pextra').insertAdjacentHTML('beforeend','<button class="pill lvb" id="lvb"></button>');b=$('#lvb')}
  b.style.setProperty('--c',BANDS[bandI(l)][3]);b.setAttribute('aria-label',w('levels'));
  b.innerHTML=`<span>${w('level',{n:l})}</span><span class="ld">${Array.from({length:need},(_,i)=>`<i class="${i<got?'on':''}"></i>`).join('')}</span>`;
  b.onclick=e=>{e.stopPropagation();pop();clearT();levelSelect(g,start,LMIN(g))}};
 function lvPlay(g,l,roundFn,need=5){
- runCleanups();clearT();let got=0;const b=bandI(l);
+ runCleanups();clearT();const pg=prog(g);let got=pg.at===l?Math.min(pg.n||0,need-1):0;const b=bandI(l);
  const start=L=>lvPlay(g,L,roundFn,need);
  const next=()=>{clearT();roundFn(ctx);lvBtn(g,start,l,got,need)};
- const ctx={l,b,k:l-BANDS[b][1],ok:t=>{got++;lvBtn(g,start,l,got,need);celebrate(t);if(got>=need)afterSay(()=>winLevel(g,l,start),700);else afterSay(next,1300)}};
+ const ctx={l,b,k:l-BANDS[b][1],ok:t=>{got++;logRight();const pr=prog(g);if(got>=need){delete pr.at;delete pr.n}else{pr.at=l;pr.n=got}save();lvBtn(g,start,l,got,need);celebrate(t);if(got>=need)afterSay(()=>winLevel(g,l,start),700);else afterSay(next,1300)}};
  next();
 }
 
@@ -2562,8 +2592,8 @@ const STU_STAMPS=['⭐','❤️','🌸','🦋','🐟','🐞','🌈','☀️','�
 const STU_W=1200,STU_H=900;
 let stuOps=[],stuMode='draw';
 const stuTool={k:'pen',c:'#4da3ff',w:14,e:'⭐'};
-const galGet=()=>{try{const a=JSON.parse(localStorage.getItem('pip.gallery')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
-const galPut=a=>{for(let i=0;i<30;i++){try{localStorage.setItem('pip.gallery',JSON.stringify(a));return true}catch(e){if(!a.length)return false;a.shift()}}return false};
+const galGet=()=>{try{const a=JSON.parse(localStorage.getItem(kKey(KIDS.cur,'pip.gallery'))||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const galPut=a=>{for(let i=0;i<30;i++){try{localStorage.setItem(kKey(KIDS.cur,'pip.gallery'),JSON.stringify(a));return true}catch(e){if(!a.length)return false;a.shift()}}return false};
 const stuPaint=(g,ops,sc=1)=>{g.save();g.scale(sc,sc);g.fillStyle='#fff';g.fillRect(0,0,STU_W,STU_H);g.lineCap='round';g.lineJoin='round';
  for(const o of ops){if(o.t==='clear'){g.fillStyle='#fff';g.fillRect(0,0,STU_W,STU_H);continue}
   if(o.t==='stamp'){g.font=o.s+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.e,o.x,o.y);continue}
@@ -3230,19 +3260,67 @@ const talk=async()=>{
  }catch(e){talking=false;mic.classList.remove('rec');hp.innerHTML=pip('happy');say(w('askMic'))}
 };
 
+/* ---------- children on this device, and a simple play log for the grown-up ---------- */
+Object.assign(W,{
+ whoQ:['Who is playing?','யார் விளையாடுவது?','कौन खेल रहा है?','Siapa yang bermain?','谁要玩？'],
+ whoAdd:['Add a child','ஒரு குழந்தையைச் சேர்','एक बच्चा जोड़ो','Tambah anak','添加孩子'],
+ whoN:['Child {n}','குழந்தை {n}','बच्चा {n}','Anak {n}','孩子{n}'],
+ whoSwitch:['Change child','குழந்தையை மாற்று','बच्चा बदलो','Tukar anak','换孩子'],
+ whoBack:['Back','திரும்பு','वापस','Kembali','返回']});
+const KID_MAX=6,KCOL=['#1c7ed6','#d6336c','#2b8a3e','#e8590c','#7048e8','#0b7285'];
+const kData=id=>id===KIDS.cur?S:kRead(id);
+const kidName=id=>kData(id).name||w('whoN',{n:KIDS.ids.indexOf(id)+1});
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let logId=null,logT=0,logTouch=0;
+const logDay=()=>{S.log=S.log||{};const k=dayKey();if(!S.log[k]){S.log[k]={r:0,a:{}};const ks=Object.keys(S.log).sort();while(ks.length>60)delete S.log[ks.shift()]}return S.log[k]};
+const logTick=()=>{if(!logId)return;const n=Date.now();const sec=Math.min(20,(n-logT)/1000);logT=n;if(n-logTouch>120000||document.hidden)return;const d=logDay();d.a[logId]=Math.round(((d.a[logId]||0)+sec)*10)/10;save()};
+const logStart=id=>{logTick();logId=id;logT=logTouch=Date.now()};
+const logStop=()=>{logTick();logId=null};
+const logRight=()=>{logDay().r++};
+setInterval(logTick,15000);document.addEventListener('pointerdown',()=>{logTouch=Date.now()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&logId){const n=Date.now();if(n-logTouch<=120000){const d=logDay();d.a[logId]=(d.a[logId]||0)+Math.min(20,(n-logT)/1000);save()}}logT=Date.now()});
+const useKid=id=>{goHome();save();KIDS.cur=id;saveKids();const d=kRead(id);Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);stuOps=[];try{loadClips(S.lang)}catch(e){}renderHome()};
+const addKid=()=>{if(KIDS.ids.length>=KID_MAX)return false;save();const keep={};['lang','sound','vol','rate','vg','vsoft','vrec','vacc','vname','mic'].forEach(k=>{if(S[k]!==undefined)keep[k]=S[k]});const id=String(KIDS.next++);KIDS.ids.push(id);saveKids();try{localStorage.setItem(kKey(id),JSON.stringify(Object.assign(JSON.parse(DEF),keep)))}catch(e){}useKid(id);showWelcome();say(w('getReady'));return true};
+const dropKid=id=>{if(KIDS.ids.length<2)return;if(id===KIDS.cur)useKid(KIDS.ids.find(x=>x!==id));KIDS.ids=KIDS.ids.filter(x=>x!==id);saveKids();try{localStorage.removeItem(kKey(id));localStorage.removeItem(kKey(id,'pip.gallery'))}catch(e){}renderHome()};
+const showWho=()=>{clearT();runCleanups();['home','play','welcome'].forEach(x=>$('#'+x).classList.remove('on'));$('#who').classList.add('on');$('#whopip').innerHTML=pip('happy');$('#whoq').textContent=w('whoQ');
+ $('#whos').innerHTML=KIDS.ids.map((id,i)=>{const d=kData(id);return`<button class="whob" data-k="${id}" style="--c:${KCOL[i%6]}"><span>${esc([...kidName(id)][0].toUpperCase())}</span><b>${esc(kidName(id))}</b><small>${w('age'+d.age)} · ⭐ ${d.stars||0}</small></button>`}).join('')+(KIDS.ids.length<KID_MAX?`<button class="whob add" data-k="+"><span>+</span><b>${w('whoAdd')}</b></button>`:'')};
+$('#whos').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pop();$('#who').classList.remove('on');if(b.dataset.k==='+'){addKid();return}if(b.dataset.k!==KIDS.cur)useKid(b.dataset.k);if(!S.welcomed){showWelcome();return}$('#home').classList.add('on');renderHome();say(nm()?w('hiName',{n:nm()}):w('hello'))};
+$('#kid').onclick=()=>{pop();save();showWho()};
+/* progress for the grown-up */
+const REP=[['count','L_count'],['shapes','L_shapes'],['abc','L_abc'],['match','L_match'],['feel','L_feel'],['calm','L_calm'],['pattern','L_pattern'],['add','L_add'],['sounds','L_sound'],['story','L_story'],['words','L_words'],['ten','L_ten'],['clock','L_clock'],['code','L_code'],['times','L_times'],['muldiv','L_md8'],['muldiv','L_md9'],['bignum','L_bn8'],['bignum','L_bn9'],['frac','L_frac'],['sci','L_sci'],['sudoku','L_sudo'],['detect','detect'],['Wiggle Worm','worm'],["Pip's Seed Maze",'maze'],['Bubble Pop','bubbles'],['Fruit Catch','catch']];
+let repId=KIDS.cur,armK='';
+const minTxt=s=>s<=0?'0 min':s<60?'under 1 min':Math.round(s/60)+' min';
+const renderKids=()=>{if(!KIDS.ids.includes(repId))repId=KIDS.cur;$('#setfor').textContent=KIDS.ids.length>1?' for '+kidName(KIDS.cur):'';$('#pname').value=S.name||'';
+ $('#kidtabs').innerHTML=KIDS.ids.map(id=>`<button data-r="${id}" class="${id===repId?'sel':''}">${esc(kidName(id))}</button>`).join('');$('#kidadd').hidden=KIDS.ids.length>=KID_MAX;
+ const d=kData(repId),lg=d.log||{},wk=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return lg[dayKey(x)]}).filter(Boolean);
+ const sum=o=>Object.values(o.a||{}).reduce((a,b)=>a+b,0),aw={};wk.forEach(o=>Object.entries(o.a||{}).forEach(([k,v])=>aw[k]=(aw[k]||0)+v));
+ const last=Object.keys(lg).sort().pop();const nameOf=k=>(ACTS.find(a=>a.id===k)||{n:[k]}).n[0];
+ const rows=REP.map(([a,g])=>{const p=(d.gp||{})[g];const n=p?Object.keys(p.s||{}).length:0;return p&&(n||p.n)?[nameOf(a)+(/9$/.test(g)?' (ages 9–10)':/L_(md|bn)8/.test(g)?' (ages 8–9)':''),n,g==='detect'?DE.length:50,g==='detect'?'cases':'levels']:null}).filter(Boolean);
+ const top=Object.entries(aw).sort((a,b)=>b[1]-a[1]);
+ $('#kidrep').innerHTML=`<div class="krep"><p><b>${esc(kidName(repId))}</b> · Ages ${String(W['age'+d.age][0]).replace('Ages ','')} · ⭐ ${d.stars||0}${last?' · last played '+new Date(last+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</p>
+ <div class="kst"><span><b>${wk.length}</b>${wk.length===1?'day':'days'} played</span><span><b>${minTxt(wk.reduce((a,o)=>a+sum(o),0))}</b>play time</span><span><b>${wk.reduce((a,o)=>a+(o.r||0),0)}</b>right answers</span></div><p class="vnote">Last 7 days. Play time and right answers are counted from version 0.15 onwards. Right answers are for activities with levels, not mini games.</p>
+ ${top.length?`<h4>Time by activity, last 7 days</h4>${top.map(([k,v])=>`<div class="krow"><span>${esc(nameOf(k))}</span><span>${minTxt(v)}</span></div>`).join('')}`:''}
+ <h4>Levels finished</h4>${rows.length?rows.map(([n,a,b,u])=>`<div class="krow"><span>${esc(n)}</span><i><u style="width:${Math.round(a/b*100)}%"></u></i><span>${a} of ${b} ${u}</span></div>`).join(''):'<p class="vnote">No levels finished yet.</p>'}
+ ${repId!==KIDS.cur?`<button class="btn" data-play="${repId}">Switch to ${esc(kidName(repId))}</button>`:''}${KIDS.ids.length>1?` <button class="btn warn" data-drop="${repId}">${armK===repId?'Tap again to delete everything for '+esc(kidName(repId)):'Remove '+esc(kidName(repId))}</button>`:''}</div>`};
+$('#kidtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(b){repId=b.dataset.r;armK='';renderKids()}};
+$('#kidrep').onclick=e=>{const p=e.target.closest('[data-play]'),x=e.target.closest('[data-drop]');if(p){$('#parent').classList.remove('on');const id=p.dataset.play;useKid(id);if(!S.welcomed)showWelcome()}
+ else if(x){const id=x.dataset.drop;if(armK!==id){armK=id;renderKids();setTimeout(()=>{if(armK===id){armK='';renderKids()}},4000);return}armK='';dropKid(id);repId=KIDS.cur;renderKids();renderSets();renderGal()}};
+$('#kidadd').onclick=()=>{$('#parent').classList.remove('on');addKid()};
+
 /* ---------- home + navigation ---------- */
 const renderHome=()=>{
  document.documentElement.lang=S.lang;document.body.classList.toggle('ex',OLDER());
  const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
  if($('#langs'))$('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
+ $('#kid').textContent='👤 '+kidName(KIDS.cur)+' ⇄';$('#kid').setAttribute('aria-label',w('whoSwitch'));
  $('#vol').innerHTML=I.vol(S.sound?S.vol:0);
  if($('#ages'))$('#ages').innerHTML=AGES.map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}">${w('age'+k)}</button>`).join('');
  updateStars();
 };
 $('#hpip').innerHTML=pip('happy');$('#ppip').innerHTML=pip('happy');$('#homeBtn').innerHTML=I.home;$('#mic').innerHTML=I.mic;
 renderHome();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));
-const openAct=id=>{const a=ACTS.find(x=>x.id===id);clearT();runCleanups();$('#home').classList.remove('on');$('#play').classList.add('on');document.body.style.setProperty('--tint',a.tint);$('#pextra').innerHTML='';$('#pextra').onclick=null;stage.innerHTML='';FN[id]()};
-const goHome=()=>{clearT();runCleanups();stopClips();sayEnd();try{speechSynthesis.cancel()}catch(e){}document.querySelector('.splash')?.remove();$('#play').classList.remove('on');$('#home').classList.add('on');stage.innerHTML='';updateStars();setBubble(nm()?w('hiName',{n:nm()}):w('next'))};
+const openAct=id=>{const a=ACTS.find(x=>x.id===id);clearT();runCleanups();$('#home').classList.remove('on');$('#play').classList.add('on');document.body.style.setProperty('--tint',a.tint);$('#pextra').innerHTML='';$('#pextra').onclick=null;stage.innerHTML='';logStart(id);FN[id]()};
+const goHome=()=>{logStop();clearT();runCleanups();stopClips();sayEnd();try{speechSynthesis.cancel()}catch(e){}document.querySelector('.splash')?.remove();$('#play').classList.remove('on');$('#home').classList.add('on');stage.innerHTML='';updateStars();setBubble(nm()?w('hiName',{n:nm()}):w('next'))};
 $('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(t){pop();openAct(t.dataset.a)}};
 $('#homeBtn').onclick=goHome;
 $('#ppip').onclick=()=>{jump($('#ppip'));if(last)say(last)};
@@ -3276,29 +3354,30 @@ const renderSets=()=>{renderVoiceRows();$('#sets').innerHTML=OPTS.map((s,i)=>`<d
 $('#sets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=OPTS[b.dataset.i];S[s.k]=s.o[b.dataset.j][0];if(s.k==='vol')S.sound=S.vol>0;save();renderSets();renderHome();if(s.k==='vg')S.vname='';save();renderSets();if(['rate','vol','lang','vg','vsoft','vrec'].includes(s.k))say(w('hello'))};
 let gt=null;const gate=$('#gate');
 const gateOff=()=>{clearTimeout(gt);gate.classList.remove('hold')};
-gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();renderGal();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
+gate.addEventListener('pointerdown',()=>{gate.classList.add('hold');gt=setTimeout(()=>{gateOff();loadVoices();renderSets();renderGal();repId=KIDS.cur;renderKids();$('#pname').value=S.name||'';$('#parent').classList.add('on')},2000)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>gate.addEventListener(ev,gateOff));
 $('#closeP').onclick=()=>$('#parent').classList.remove('on');
 let armedG=false;$('#resetG').onclick=e=>{if(!armedG){armedG=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armedG=false;e.target.textContent='Start levels again'},3000);return}S.gp={};save();armedG=false;e.target.textContent='Levels reset'};
 let armed=false;$('#resetD').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to clear';setTimeout(()=>{armed=false;e.target.textContent='Clear all drawings'},3000);return}S.fills={};S.doneP={};save();armed=false;e.target.textContent='Drawings cleared'};
 /* ---------- welcome ---------- */
 const showWelcome=()=>{
- const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${S.lang===k?'sel':''}" aria-pressed="${S.lang===k}">${n}</button>`).join('');$('#wages').innerHTML=AGES.map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}" aria-pressed="${S.age===k}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('getReady');$('#wageL').textContent=w('ageQ');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wnote').textContent=w('laterNote')};
+ $('#who').classList.remove('on');$('#wback').hidden=S.welcomed||KIDS.ids.length<2;$('#wback').onclick=()=>{const id=KIDS.cur;dropKid(id);showWho()};
+ const wl=()=>{$('#wlangs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${S.lang===k?'sel':''}" aria-pressed="${S.lang===k}">${n}</button>`).join('');$('#wages').innerHTML=AGES.map(k=>`<button data-g="${k}" class="${S.age===k?'sel':''}" aria-pressed="${S.age===k}">${w('age'+k)}</button>`).join('');$('#wq').textContent=w('getReady');$('#wageL').textContent=w('ageQ');$('#wlbl').textContent=w('nameLbl');$('#wgo').textContent=w('letsPlay');$('#wnote').textContent=w('laterNote');$('#wback').textContent=w('whoBack')};
  $('#wpip').innerHTML=pip('happy');wl();$('#wname').value=S.name||'';
  $('#home').classList.remove('on');$('#play').classList.remove('on');$('#welcome').classList.add('on');$('#welcome').scrollTop=0;
  $('#wlangs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;save();wl();renderHome();pop();say(w('getReady'))};
  $('#wages').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.age=b.dataset.g;save();wl();renderHome();pop();say(w('age'+S.age))};
  $('#wpip').onclick=()=>{jump($('#wpip'));say(w('getReady'))};
- const done=()=>{S.welcomed=true;S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
+ const done=()=>{S.welcomed=true;try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}S.name=$('#wname').value.trim().slice(0,24);save();$('#welcome').classList.remove('on');$('#home').classList.add('on');renderHome();pipDance();say(nm()?w('nice',{n:nm()})+' '+w('hiName',{n:nm()}):w('hello'))};
  $('#wgo').onclick=done;
  $('#wname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#wname').blur()}};
 };
-if(!S.welcomed)showWelcome();
+if(!S.welcomed)showWelcome();else if(KIDS.ids.length>1)showWho();
 $('#rewelcome').onclick=()=>{$('#parent').classList.remove('on');clearT();runCleanups();showWelcome();say(w('getReady'))};
-$('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
+$('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();renderKids();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
 
 /* ---------- feedback: opens the grown-up's own email app; the app itself sends nothing ---------- */
-{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.14 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
+{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.15 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
  $('#fbk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;kind=b.dataset.f;$('#fbk').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const need=()=>{if($('#fbt').value.trim())return false;$('#fbn').textContent='Please write a message first.';$('#fbt').focus();return true};
  $('#fbs').onclick=()=>{if(need())return;location.href='mailto:hello@cheerywhale.com?subject='+encodeURIComponent("Pip's Playground: "+kind)+'&body='+encodeURIComponent(body());$('#fbn').textContent='If no email app opened, tap Copy message and send it to hello@cheerywhale.com.'};
