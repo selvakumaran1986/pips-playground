@@ -708,6 +708,10 @@ body.ex .hhead h1{color:#1c3d7a;text-shadow:none}
 body.ex .tile{background:#fff;background:color-mix(in srgb,var(--c) 13%,#fff);border:2px solid var(--c);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 30%,#fff)}
 body.ex .tile b{text-shadow:none;color:#1f2937}body.ex .tile .ic{border-radius:24%}
 @media (max-width:900px) and (orientation:portrait){body.ex .tile .ic{width:clamp(72px,15vmin,110px)}body.ex .tile b{font-size:17px}}
+/* v0.18 3D stories */
+body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stretch}.s3d{border:0;width:100%;height:100%;display:block;flex:1;background:#1b1f4b}
+@media (orientation:landscape) and (min-width:901px){.tiles.many.most{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (orientation:portrait) and (min-width:601px){.tiles.many.most .tile .ic{width:min(38%,9vmin)}}
 </style>
 </head>
 <body>
@@ -838,7 +842,7 @@ body.ex .tile b{text-shadow:none;color:#1f2937}body.ex .tile .ic{border-radius:2
 <script src="lib/gsap.min.js"></script>
 <script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.17",
+ "version": "0.18",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -864,7 +868,8 @@ body.ex .tile b{text-shadow:none;color:#1f2937}body.ex .tile .ic{border-radius:2
   "v0.15 2026-12-29 (Selva's tester feedback): up to 6 children on one device, each with separate levels, stars, drawings, pictures and settings; 'Who is playing?' screen in 5 languages and a child button on the home screen; child 1 keeps the earlier save. FIX: leaving in the middle of a level now keeps the right answers so far. NEW Children and progress in Grown-ups: days, play time and right answers for the last 7 days, time by activity, levels finished; all kept on the device. Online parent login still deferred.",
   "v0.16 2026-12-29 (Selva's request): guide for new users. An 8-step spoken tour in 5 languages shows once per device after the first screen, with a ? button on the home screen to replay it. How to use in Grown-ups (English): what each button does and what each activity teaches, with ages.",
   "v0.16.1 2026-12-29 (Selva's iPhone screenshot): removed an artifact viewer wrapper that had been baked into index.html since v0.14 (when building from the preview artifact, start at the page's own <!DOCTYPE html>); icon boxes for ages 7-10 stay square in Safari; the page now asks browsers and Dark Reader to keep its light colours.",
-  "v0.17 2026-12-29 (tester feedback through Selva): the title was white on grey for ages 7-10 and could not be read, now dark blue; more colour on the 7-10 home screen; new top bar with the child's name and a Parents button with a gear icon (tap, then hold a clearly labelled button); the parents area has four tabs (Settings, Progress, Help, Feedback) with age, language and volume first; sound and ? buttons stay visible on phones."
+  "v0.17 2026-12-29 (tester feedback through Selva): the title was white on grey for ages 7-10 and could not be read, now dark blue; more colour on the 7-10 home screen; new top bar with the child's name and a Parents button with a gear icon (tap, then hold a clearly labelled button); the parents area has four tabs (Settings, Progress, Help, Feedback) with age, language and volume first; sound and ? buttons stay visible on phones.",
+  "v0.18 2026-12-29 (Selva's request): NEW 3D Stories for ages 3-7, first story Pip and the Lost Star (5 pages, tap and drag, 5 languages, original). Lives in stories3d/lost-star.html with lib/three.module.min.js (three.js 0.170.0, MIT) and loads only when opened. The app speaks the lines, so voice, volume and mute settings apply."
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -3322,6 +3327,19 @@ const talk=async()=>{
  }catch(e){talking=false;mic.classList.remove('rec');hp.innerHTML=pip('happy');say(w('askMic'))}
 };
 
+/* ---------- v0.18: 3D Stories. Each story is its own page, loaded only when a child opens it ---------- */
+Object.assign(W,{s3Load:['The story is getting ready…','கதை தயாராகிறது…','कहानी तैयार हो रही है…','Cerita sedang disediakan…','故事正在准备……']});
+function story3d(){runCleanups();clearT();
+ stage.innerHTML=`<iframe class="s3d" src="stories3d/lost-star.html" title="${esc(X(['Pip and the Lost Star','பிப்பும் தொலைந்த நட்சத்திரமும்','पिप और खोया हुआ तारा','Pip dan Bintang yang Hilang','皮皮和迷路的星星']))}"></iframe>`;
+ const f=stage.querySelector('iframe');document.body.classList.add('in3d');setBubble(w('s3Load'));
+ const on=e=>{if(e.source!==f.contentWindow||!e.data)return;const k=e.data.pip3d;logTouch=Date.now();
+  if(k==='ready')f.contentWindow.postMessage({pip3dLang:LI()},'*');
+  else if(k==='say')say(String(e.data.text).slice(0,300));
+  else if(k==='done'){logRight();if(+e.data.page===4){prog('s3d').s[1]=1;S.stars=(S.stars||0)+1;save();updateStars();yay();confetti()}else{pop();save()}}};
+ addEventListener('message',on);cleanups.push(()=>{removeEventListener('message',on);document.body.classList.remove('in3d')})}
+T14('story3d',['3D Stories','3D கதைகள்','3D कहानियाँ','Cerita 3D','3D故事'],'#364fc7','#edf2ff','<path d="M50 12l10 21 23 3-17 16 5 23-21-11-21 11 5-23-17-16 23-3z" fill="#ffd93d"/><path d="M12 84q38-22 76 0z" fill="#69db7c"/><circle cx="43" cy="42" r="3" fill="#2a2140"/><circle cx="57" cy="42" r="3" fill="#2a2140"/><path d="M44 50q6 6 12 0" stroke="#2a2140" stroke-width="3" fill="none" stroke-linecap="round"/>',story3d);
+['34','45','56','67'].forEach(k=>AGE_TILES[k].splice(AGE_TILES[k].indexOf('story')+1,0,'story3d'));
+
 /* ---------- children on this device, and a simple play log for the grown-up ---------- */
 Object.assign(W,{
  whoQ:['Who is playing?','யார் விளையாடுவது?','कौन खेल रहा है?','Siapa yang bermain?','谁要玩？'],
@@ -3355,7 +3373,7 @@ const showWho=()=>{clearT();runCleanups();['home','play','welcome'].forEach(x=>$
 $('#whos').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pop();$('#who').classList.remove('on');if(b.dataset.k==='+'){addKid();return}if(b.dataset.k!==KIDS.cur)useKid(b.dataset.k);if(!S.welcomed){showWelcome();return}$('#home').classList.add('on');renderHome();say(nm()?w('hiName',{n:nm()}):w('hello'))};
 $('#kid').onclick=()=>{pop();save();showWho()};
 /* progress for the grown-up */
-const REP=[['count','L_count'],['shapes','L_shapes'],['abc','L_abc'],['match','L_match'],['feel','L_feel'],['calm','L_calm'],['pattern','L_pattern'],['add','L_add'],['sounds','L_sound'],['story','L_story'],['words','L_words'],['ten','L_ten'],['clock','L_clock'],['code','L_code'],['times','L_times'],['muldiv','L_md8'],['muldiv','L_md9'],['bignum','L_bn8'],['bignum','L_bn9'],['frac','L_frac'],['sci','L_sci'],['sudoku','L_sudo'],['detect','detect'],['Wiggle Worm','worm'],["Pip's Seed Maze",'maze'],['Bubble Pop','bubbles'],['Fruit Catch','catch']];
+const REP=[['count','L_count'],['shapes','L_shapes'],['abc','L_abc'],['match','L_match'],['feel','L_feel'],['calm','L_calm'],['pattern','L_pattern'],['add','L_add'],['sounds','L_sound'],['story','L_story'],['words','L_words'],['ten','L_ten'],['clock','L_clock'],['code','L_code'],['times','L_times'],['muldiv','L_md8'],['muldiv','L_md9'],['bignum','L_bn8'],['bignum','L_bn9'],['frac','L_frac'],['sci','L_sci'],['sudoku','L_sudo'],['detect','detect'],['story3d','s3d'],['Wiggle Worm','worm'],["Pip's Seed Maze",'maze'],['Bubble Pop','bubbles'],['Fruit Catch','catch']];
 let repId=KIDS.cur,armK='';
 const minTxt=s=>s<=0?'0 min':s<60?'under 1 min':Math.round(s/60)+' min';
 const renderKids=()=>{if(!KIDS.ids.includes(repId))repId=KIDS.cur;$('#setfor').textContent=KIDS.ids.length>1?' for '+kidName(KIDS.cur):'';$('#pname').value=S.name||'';
@@ -3363,7 +3381,7 @@ const renderKids=()=>{if(!KIDS.ids.includes(repId))repId=KIDS.cur;$('#setfor').t
  const d=kData(repId),lg=d.log||{},wk=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return lg[dayKey(x)]}).filter(Boolean);
  const sum=o=>Object.values(o.a||{}).reduce((a,b)=>a+b,0),aw={};wk.forEach(o=>Object.entries(o.a||{}).forEach(([k,v])=>aw[k]=(aw[k]||0)+v));
  const last=Object.keys(lg).sort().pop();const nameOf=k=>(ACTS.find(a=>a.id===k)||{n:[k]}).n[0];
- const rows=REP.map(([a,g])=>{const p=(d.gp||{})[g];const n=p?Object.keys(p.s||{}).length:0;return p&&(n||p.n)?[nameOf(a)+(/9$/.test(g)?' (ages 9–10)':/L_(md|bn)8/.test(g)?' (ages 8–9)':''),n,g==='detect'?DE.length:50,g==='detect'?'cases':'levels']:null}).filter(Boolean);
+ const rows=REP.map(([a,g])=>{const p=(d.gp||{})[g];const n=p?Object.keys(p.s||{}).length:0;return p&&(n||p.n)?[nameOf(a)+(/9$/.test(g)?' (ages 9–10)':/L_(md|bn)8/.test(g)?' (ages 8–9)':''),n,g==='detect'?DE.length:g==='s3d'?1:50,g==='detect'?'cases':g==='s3d'?'story':'levels']:null}).filter(Boolean);
  const top=Object.entries(aw).sort((a,b)=>b[1]-a[1]);
  $('#kidrep').innerHTML=`<div class="krep"><p><b>${esc(kidName(repId))}</b> · Ages ${String(W['age'+d.age][0]).replace('Ages ','')} · ⭐ ${d.stars||0}${last?' · last played '+new Date(last+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</p>
  <div class="kst"><span><b>${wk.length}</b>${wk.length===1?'day':'days'} played</span><span><b>${minTxt(wk.reduce((a,o)=>a+sum(o),0))}</b>play time</span><span><b>${wk.reduce((a,o)=>a+(o.r||0),0)}</b>right answers</span></div><p class="vnote">Last 7 days. Play time and right answers are counted from version 0.15 onwards. Right answers are for activities with levels, not mini games.</p>
@@ -3405,7 +3423,7 @@ const tour=()=>{if(tourOff)tourOff();KIDS.tour=1;saveKids();const steps=tourStep
 $('#help').onclick=()=>{pop();tour()};
 $('#howt').onclick=()=>{$('#parent').classList.remove('on');goHome();tour()};
 const HOWB=[['Picture tiles','Start an activity.'],['House (top left, in an activity)','Go back to the home screen. Your child keeps their place.'],['Pip','In an activity: hear the question again. On the home screen: Pip dances and chats.'],['Level button (coloured, top)','Pick a level. Dots fill up with each right answer. Levels with a lock open one by one.'],['Pink microphone','Talk to Pip. Records 3 seconds, plays it back in a funny voice, saves nothing.'],['Speaker','Change the sound: full, medium, low or off.'],['Child\'s name (top left)','Change child or add a child (up to 6).'],['?','Show the quick tour again.'],['⚙️ Parents (top right)','Tap it, then press and hold the button until it fills. Settings, progress, help and feedback are in here.']];
-const HOWA={picnic:'Pretend play, sharing, and one plate for each friend.',colour:'Colours and finger control.',shapes:'Naming and matching shapes.',count:'Counting to 10 and which plate has more.',abc:'Letters and the words that go with them. In Chinese: first characters.',match:'Memory and concentration.',feel:'Naming feelings in everyday moments.',big:'Comparing sizes.',games:'Fun, quick reactions and planning a path.',pattern:'Spotting what comes next.',onemore:'Adding one more.',letterpic:'Matching a letter to a picture.',add:'Adding with pictures, to 10 or 20.',sounds:'Hearing the first sound in a word.',story:'Listening, story order and early reading.',words:'Building words from letters.',ten:'Numbers to 20 as ten and some more.',clock:"Telling the time: o'clock and half past.",calm:'Slow breathing and choosing what helps.',adv:'Solving small puzzles inside a story.',times:'Times tables 2, 3, 4, 5 and 10 with pictures.',studio:'Free drawing and making music.',code:'First coding: putting steps in order.',muldiv:'Times tables, division, sharing and remainders.',bignum:'Place value, comparing, rounding, adding and taking away.',frac:'Fractions, equal fractions and decimals.',sudoku:'Logic: each number once in every row, column and box.',sci:'Animals, materials, body, energy and food facts.',detect:'Reading a short story and finding clues.'};
+const HOWA={picnic:'Pretend play, sharing, and one plate for each friend.',colour:'Colours and finger control.',shapes:'Naming and matching shapes.',count:'Counting to 10 and which plate has more.',abc:'Letters and the words that go with them. In Chinese: first characters.',match:'Memory and concentration.',feel:'Naming feelings in everyday moments.',big:'Comparing sizes.',games:'Fun, quick reactions and planning a path.',pattern:'Spotting what comes next.',onemore:'Adding one more.',letterpic:'Matching a letter to a picture.',add:'Adding with pictures, to 10 or 20.',sounds:'Hearing the first sound in a word.',story:'Listening, story order and early reading.',words:'Building words from letters.',ten:'Numbers to 20 as ten and some more.',clock:"Telling the time: o'clock and half past.",calm:'Slow breathing and choosing what helps.',adv:'Solving small puzzles inside a story.',times:'Times tables 2, 3, 4, 5 and 10 with pictures.',studio:'Free drawing and making music.',code:'First coding: putting steps in order.',muldiv:'Times tables, division, sharing and remainders.',bignum:'Place value, comparing, rounding, adding and taking away.',frac:'Fractions, equal fractions and decimals.',sudoku:'Logic: each number once in every row, column and box.',sci:'Animals, materials, body, energy and food facts.',detect:'Reading a short story and finding clues.',story3d:'Listening, helping a friend and counting inside a 3D story. Drag to look around.'};
 const AGE_LO={'34':3,'45':4,'56':5,'67':6,'78':7,'89':8,'910':9};
 const renderHow=()=>{$('#howb').innerHTML=HOWB.map(([a,b])=>`<div class="howr"><b>${a}</b><span>${b}</span></div>`).join('');
  $('#howa').innerHTML=ACTS.map(a=>{const g=AGES.filter(k=>AGE_TILES[k].includes(a.id)).map(k=>AGE_LO[k]);if(!g.length||!HOWA[a.id])return'';const rs=[];g.forEach(x=>{const l=rs[rs.length-1];if(l&&l[1]===x)l[1]=x+1;else rs.push([x,x+1])});return`<div class="howr act"><i style="background:${a.c}">${a.icon}</i><span><b>${a.n[0]}</b> <small>ages ${rs.map(x=>x.join('–')).join(', ')}</small><br>${HOWA[a.id]}</span></div>`}).join('')};
@@ -3413,7 +3431,7 @@ const renderHow=()=>{$('#howb').innerHTML=HOWB.map(([a,b])=>`<div class="howr"><
 /* ---------- home + navigation ---------- */
 const renderHome=()=>{
  document.documentElement.lang=S.lang;document.body.classList.toggle('ex',OLDER());
- const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').classList.toggle('lots',ids.length>12);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
+ const ids=AGE_TILES[S.age]||AGE_TILES['34'];$('#tiles').classList.toggle('many',ids.length>6);$('#tiles').classList.toggle('lots',ids.length>12);$('#tiles').classList.toggle('most',ids.length>15);$('#tiles').innerHTML=ids.map(id=>ACTS.find(a=>a.id===id)).map(a=>`<button class="tile" data-a="${a.id}" style="--c:${a.c}"><span class="ic">${a.icon}</span><b>${X(a.n)}</b></button>`).join('');
  if($('#langs'))$('#langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${S.lang===k?'sel':''}" lang="${k}">${n}</button>`).join('');
  $('#kid').innerHTML='👤 <b>'+esc(kidName(KIDS.cur))+'</b> ▾';$('#par b').textContent=w('paBtn');$('#kid').setAttribute('aria-label',w('whoSwitch'));
  $('#help').innerHTML='<i>?</i> '+esc(w('tuHelp'));
@@ -3486,7 +3504,7 @@ $('#rewelcome').onclick=()=>{$('#parent').classList.remove('on');clearT();runCle
 $('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();renderKids();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
 
 /* ---------- feedback: opens the grown-up's own email app; the app itself sends nothing ---------- */
-{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.17 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
+{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.18 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
  $('#fbk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;kind=b.dataset.f;$('#fbk').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const need=()=>{if($('#fbt').value.trim())return false;$('#fbn').textContent='Please write a message first.';$('#fbt').focus();return true};
  $('#fbs').onclick=()=>{if(need())return;location.href='mailto:hello@cheerywhale.com?subject='+encodeURIComponent("Pip's Playground: "+kind)+'&body='+encodeURIComponent(body());$('#fbn').textContent='If no email app opened, tap Copy message and send it to hello@cheerywhale.com.'};
