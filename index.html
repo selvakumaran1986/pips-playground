@@ -1,50 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* v0.14 ages 8-10 */
-.qz{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:14px;width:100%;min-height:100%;max-width:1000px;margin:auto}
-.qzdisp{font:700 clamp(30px,6vmin,60px)/1.2 Lexend,system-ui;color:#1c3d5a;background:#fff;border-radius:24px;padding:10px 28px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
-.qzpic{display:flex;justify-content:center;width:100%}
-.qzopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;width:100%;max-width:820px}
-.qzopts.wide{max-width:920px}
-.qzo{font-family:Lexend,system-ui;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(24px,4.4vmin,40px);padding:12px}
-.qzo small{font:600 clamp(16px,2.2vmin,22px)/1.25 Lexend,'Baloo 2','Baloo Thambi 2',system-ui}
-.sce{font-size:clamp(44px,9vmin,84px);line-height:1.1}
-.frc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}.frc b:first-child{border-bottom:4px solid currentColor;padding:0 .3em}
-.frpie{width:min(34vmin,240px);height:auto}.qzo .frpie{width:min(18vmin,130px)}
-.frbar{display:flex;width:min(80vw,560px);height:64px;border:3px solid #7f4f24;border-radius:12px;overflow:hidden;background:#fff}.frbar i{flex:1;border-right:3px solid #7f4f24}.frbar i:last-child{border:0}.frbar i.on{background:#f76707}
-.frset{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.frset span{background:#fff;border-radius:14px;padding:6px 10px;font-size:clamp(18px,3.4vmin,30px)}
-.su{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);width:100%;min-height:100%}
-.sug{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(66vmin,520px);aspect-ratio:1;background:#5f3dc4;border:4px solid #5f3dc4;border-radius:14px;gap:2px;overflow:hidden}
-.sug button{background:#fff;font:600 clamp(22px,5vmin,42px) Lexend,system-ui;color:#1971c2;border-radius:0;min-width:0;min-height:0;padding:0}
-.sug .fix{color:#212529;background:#f1f3f5}.sug .near{background:#e5dbff}.sug .sel{background:#ffec99;outline:4px solid #f08c00;outline-offset:-4px}.sug .br{margin-right:3px}.sug .bb{margin-bottom:3px}
-.sukeys{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sukeys .ckopt{min-width:76px;min-height:72px;padding:4px 12px}
-.de{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;width:100%;max-width:1100px;margin:auto;align-items:center}
-.det{background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,.08);color:#212529}.det h3{margin:0 0 8px;font-size:clamp(20px,3vmin,30px)}.det p{margin:0 0 14px;font:400 clamp(18px,2.7vmin,25px)/1.6 Lexend,'Baloo 2','Baloo Thambi 2',system-ui}
-.deq{display:flex;flex-direction:column;gap:12px}.deq .ttqt{max-width:none}.deq .ckopt{font:600 clamp(17px,2.5vmin,23px)/1.3 Lexend,'Baloo 2','Baloo Thambi 2',system-ui;min-height:60px;min-width:0;text-align:left}
-.gmenu.dem .gcard{font-size:clamp(17px,2.4vmin,24px)}
-@media (orientation:portrait){.su{flex-direction:column}.sug{width:min(88vw,56vh,520px)}.sukeys{display:flex;flex-wrap:wrap;justify-content:center}.sukeys .ckopt{min-width:52px;min-height:56px;padding:4px 10px}.de{grid-template-columns:1fr}.qzopts{grid-template-columns:1fr 1fr}}
-@media (max-height:520px) and (orientation:landscape){.qz{gap:8px;justify-content:flex-start}.qzopts{grid-template-columns:repeat(4,1fr)}.sce{font-size:36px}.frpie{width:100px}.qzo .frpie{width:64px}.frbar{height:36px}.sukeys{grid-template-columns:repeat(3,1fr)}.sukeys .ckopt{min-height:50px}}
-.fb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fb .vnote,.fb label,.fb textarea{width:100%;box-sizing:border-box}.fb textarea{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #ced4da;border-radius:12px}
-/* v0.15 children and progress */
-#who{overflow:auto;align-items:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;background:linear-gradient(#8fd8f8,#d9f3ff)}#who:not(.on){display:none}
-.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
-.whob{background:#fff;border-radius:26px;padding:18px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.1);color:#2a2140}
-.whob span{width:64px;height:64px;border-radius:50%;background:var(--c,#868e96);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.whob b{font-size:22px;max-width:100%;overflow-wrap:anywhere}.whob small{font-size:16px}.whob.add{background:rgba(255,255,255,.75)}
-.foot .kidb{margin-left:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.foot .kidb+.gate{margin-left:0}
-.krep{background:#f8f9fa;border-radius:16px;padding:12px 16px;margin:10px 0}.krep p{margin:4px 0}.krep h4{margin:14px 0 4px}
-.kst{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.kst span{flex:1 1 100px;background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}.kst b{display:block;font-size:22px}
-.krow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:16px;flex-wrap:wrap}.krow span:first-child{flex:1 1 170px}.krow i{flex:1 1 90px;height:10px;border-radius:5px;background:#dee2e6;overflow:hidden}.krow u{display:block;height:100%;background:#1c7ed6}
-#kidtabs{flex-wrap:wrap}.krep .btn{margin-top:10px}
-/* v0.16 guide */
-.helpb{font:700 28px Fredoka,system-ui;color:#2a2140}
-.tour{position:fixed;inset:0;z-index:70}.tour.plain{background:rgba(42,33,64,.72)}
-.turing{position:fixed;border-radius:26px;box-shadow:0 0 0 5px #ffd93d,0 0 0 9999px rgba(42,33,64,.72);pointer-events:none}.turing[hidden]{display:none}
-.tucard{position:fixed;left:50%;width:min(92vw,460px);box-sizing:border-box;background:#fff;border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#2a2140;text-align:center}
-.tucard p{margin:0;font-size:22px;font-weight:600;line-height:1.35}
-.tubar{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}.tubar small{font-size:16px}.tubar .cta{font-size:20px;padding:10px 22px;min-height:52px}
-.tuic{width:84px;height:84px;display:grid;place-items:center}.tuic svg{width:100%;height:100%}.tuic.round{padding:16px;box-sizing:border-box}
-.how{border:1px solid #dee2e6;border-radius:14px;padding:4px 14px;margin:8px 0;font-family:system-ui,sans-serif}.how summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center}.how summary::before{content:'▸';margin-right:8px}.how[open] summary::before{content:'▾'}
-.howr{padding:9px 0;border-top:1px solid #f1f3f5;font-size:16px;line-height:1.45}.howr>b{display:block}.howr.act{display:flex;gap:12px;align-items:flex-start}.howr i{flex:none;width:40px;height:40px;border-radius:10px;padding:5px;box-sizing:border-box}.howr i svg{width:100%;height:100%}.howr small{color:#495057;font-size:14px}
-</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,11 +9,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pip's Playground">
 <meta name="theme-color" content="#8ed8f8">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#2a2140;--sky:#8ed8f8;--sky2:#d8f3ff;--tint:#fff6e0;--r:28px}
+:root{color-scheme:only light;--ink:#2a2140;--sky:#8ed8f8;--sky2:#d8f3ff;--tint:#fff6e0;--r:28px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;font-family:'Fredoka','Baloo 2','Baloo Thambi 2',ui-rounded,system-ui,sans-serif;color:var(--ink);background:var(--sky);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-size:18px;line-height:1.3}
@@ -678,6 +633,57 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
 .cdbtns .cdgo{flex:1}
 @media (orientation:portrait){.cd{flex-direction:column}.cdmapw{flex:1;width:100%;min-height:0}.cdside{width:100%;max-width:640px}}
 @media (max-width:600px){.cdcard{min-height:64px}.cdcard svg{width:30px;height:30px}.cdpal{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.cdslot{width:44px;height:44px}.cdq{display:none}}
+/* v0.14 ages 8-10 */
+.qz{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:14px;width:100%;min-height:100%;max-width:1000px;margin:auto}
+.qzdisp{font:700 clamp(30px,6vmin,60px)/1.2 Lexend,system-ui;color:#1c3d5a;background:#fff;border-radius:24px;padding:10px 28px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.qzpic{display:flex;justify-content:center;width:100%}
+.qzopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;width:100%;max-width:820px}
+.qzopts.wide{max-width:920px}
+.qzo{font-family:Lexend,system-ui;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(24px,4.4vmin,40px);padding:12px}
+.qzo small{font:600 clamp(16px,2.2vmin,22px)/1.25 Lexend,'Baloo 2','Baloo Thambi 2',system-ui}
+.sce{font-size:clamp(44px,9vmin,84px);line-height:1.1}
+.frc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}.frc b:first-child{border-bottom:4px solid currentColor;padding:0 .3em}
+.frpie{width:min(34vmin,240px);height:auto}.qzo .frpie{width:min(18vmin,130px)}
+.frbar{display:flex;width:min(80vw,560px);height:64px;border:3px solid #7f4f24;border-radius:12px;overflow:hidden;background:#fff}.frbar i{flex:1;border-right:3px solid #7f4f24}.frbar i:last-child{border:0}.frbar i.on{background:#f76707}
+.frset{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.frset span{background:#fff;border-radius:14px;padding:6px 10px;font-size:clamp(18px,3.4vmin,30px)}
+.su{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);width:100%;min-height:100%}
+.sug{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(66vmin,520px);aspect-ratio:1;background:#5f3dc4;border:4px solid #5f3dc4;border-radius:14px;gap:2px;overflow:hidden}
+.sug button{background:#fff;font:600 clamp(22px,5vmin,42px) Lexend,system-ui;color:#1971c2;border-radius:0;min-width:0;min-height:0;padding:0}
+.sug .fix{color:#212529;background:#f1f3f5}.sug .near{background:#e5dbff}.sug .sel{background:#ffec99;outline:4px solid #f08c00;outline-offset:-4px}.sug .br{margin-right:3px}.sug .bb{margin-bottom:3px}
+.sukeys{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sukeys .ckopt{min-width:76px;min-height:72px;padding:4px 12px}
+.de{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;width:100%;max-width:1100px;margin:auto;align-items:center}
+.det{background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 10px rgba(0,0,0,.08);color:#212529}.det h3{margin:0 0 8px;font-size:clamp(20px,3vmin,30px)}.det p{margin:0 0 14px;font:400 clamp(18px,2.7vmin,25px)/1.6 Lexend,'Baloo 2','Baloo Thambi 2',system-ui}
+.deq{display:flex;flex-direction:column;gap:12px}.deq .ttqt{max-width:none}.deq .ckopt{font:600 clamp(17px,2.5vmin,23px)/1.3 Lexend,'Baloo 2','Baloo Thambi 2',system-ui;min-height:60px;min-width:0;text-align:left}
+.gmenu.dem .gcard{font-size:clamp(17px,2.4vmin,24px)}
+@media (orientation:portrait){.su{flex-direction:column}.sug{width:min(88vw,56vh,520px)}.sukeys{display:flex;flex-wrap:wrap;justify-content:center}.sukeys .ckopt{min-width:52px;min-height:56px;padding:4px 10px}.de{grid-template-columns:1fr}.qzopts{grid-template-columns:1fr 1fr}}
+@media (max-height:520px) and (orientation:landscape){.qz{gap:8px;justify-content:flex-start}.qzopts{grid-template-columns:repeat(4,1fr)}.sce{font-size:36px}.frpie{width:100px}.qzo .frpie{width:64px}.frbar{height:36px}.sukeys{grid-template-columns:repeat(3,1fr)}.sukeys .ckopt{min-height:50px}}
+.fb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fb .vnote,.fb label,.fb textarea{width:100%;box-sizing:border-box}.fb textarea{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #ced4da;border-radius:12px}
+/* v0.15 children and progress */
+#who{overflow:auto;align-items:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;background:linear-gradient(#8fd8f8,#d9f3ff)}#who:not(.on){display:none}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.whob{background:#fff;border-radius:26px;padding:18px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.1);color:#2a2140}
+.whob span{width:64px;height:64px;border-radius:50%;background:var(--c,#868e96);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.whob b{font-size:22px;max-width:100%;overflow-wrap:anywhere}.whob small{font-size:16px}.whob.add{background:rgba(255,255,255,.75)}
+.foot .kidb{margin-left:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.foot .kidb+.gate{margin-left:0}
+.krep{background:#f8f9fa;border-radius:16px;padding:12px 16px;margin:10px 0}.krep p{margin:4px 0}.krep h4{margin:14px 0 4px}
+.kst{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.kst span{flex:1 1 100px;background:#fff;border-radius:12px;padding:8px 12px;font-size:15px}.kst b{display:block;font-size:22px}
+.krow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:16px;flex-wrap:wrap}.krow span:first-child{flex:1 1 170px}.krow i{flex:1 1 90px;height:10px;border-radius:5px;background:#dee2e6;overflow:hidden}.krow u{display:block;height:100%;background:#1c7ed6}
+#kidtabs{flex-wrap:wrap}.krep .btn{margin-top:10px}
+/* v0.16 guide */
+.helpb{font:700 28px Fredoka,system-ui;color:#2a2140}
+.tour{position:fixed;inset:0;z-index:70}.tour.plain{background:rgba(42,33,64,.72)}
+.turing{position:fixed;border-radius:26px;box-shadow:0 0 0 5px #ffd93d,0 0 0 9999px rgba(42,33,64,.72);pointer-events:none}.turing[hidden]{display:none}
+.tucard{position:fixed;left:50%;width:min(92vw,460px);box-sizing:border-box;background:#fff;border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#2a2140;text-align:center}
+.tucard p{margin:0;font-size:22px;font-weight:600;line-height:1.35}
+.tubar{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}.tubar small{font-size:16px}.tubar .cta{font-size:20px;padding:10px 22px;min-height:52px}
+.tuic{width:84px;height:84px;display:grid;place-items:center}.tuic svg{width:100%;height:100%}.tuic.round{padding:16px;box-sizing:border-box}
+.how{border:1px solid #dee2e6;border-radius:14px;padding:4px 14px;margin:8px 0;font-family:system-ui,sans-serif}.how summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center}.how summary::before{content:'▸';margin-right:8px}.how[open] summary::before{content:'▾'}
+.howr{padding:9px 0;border-top:1px solid #f1f3f5;font-size:16px;line-height:1.45}.howr>b{display:block}.howr.act{display:flex;gap:12px;align-items:flex-start}.howr i{flex:none;width:40px;height:40px;border-radius:10px;padding:5px;box-sizing:border-box}.howr i svg{width:100%;height:100%}.howr small{color:#495057;font-size:14px}
+[hidden]{display:none!important}
+/* v0.16.1: icon boxes stay square in Safari; ask browsers and dark-mode extensions to keep the app's own light colours */
+.tile .ic{position:relative;flex:none;height:auto}.tile .ic svg{position:absolute;inset:0}
+body.ex .tile .ic{padding:0}body.ex .tile .ic svg{inset:10%;width:80%;height:80%}
+@media (max-width:900px) and (orientation:portrait){body.ex .tile .ic{width:clamp(64px,14vmin,96px)}}
 </style>
 </head>
 <body>
@@ -794,7 +800,7 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
 <script src="lib/gsap.min.js"></script>
 <script type="application/json" id="team-log">{
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.16",
+ "version": "0.16.1",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -818,7 +824,8 @@ body.ex .cdq,body.ex .cdcard b{font-family:Lexend,'Baloo 2','Baloo Thambi 2',sys
   "v0.13 2026-12-28: NEW for ages 3-4, Pip's Picnic (research R17): a free pretend-play picnic with Pip and three toy friends drawn in code (Bear, Bunny and Ellie the elephant); drag food to a friend or tap the food and then the friend (roti, nasi lemak, idli, dumplings, kuih, banana, watermelon, mango, cookie); friends eat with funny sounds and say 'Mmm, yummy!' or 'More please!'; pour tea from the teapot (sometimes 'Too hot! Blow on it', tap the cup to blow); put food in the pot and stir with a finger until the soup changes colour and a bowl of soup appears to share. Gentle prompts now and then, never required: 'Does every friend have a plate?' (one-to-one), 'Share the 4 cookies so everyone gets one' (fair sharing), and a friend whose cup fell (hug, new cup or help clean up, all kind choices). No levels, stars or wrong answers; 'Tidy up' ends with goodbyes and 'Picnic again'. First tile for ages 3-4. NEW for ages 6-7 and 7-8, Code Pip Home (research R12): lay out arrow cards (forward, turn left, turn right, then jump over puddles) to guide Pip across a garden to a kampung house, press Go and watch Pip follow the cards; a red card shows where Pip bumped a tree, reached the edge, stepped in a puddle or went the wrong way, and after two tries the path glows; Extra hard adds a mango to pick up for Grandma; 50 levels in 4 bands, 3 puzzles per level, puzzles made fresh each time, no timer; ages 7-8 start at Medium. Checked GitHub: its only new commits since v0.9.1 are voice clips (138 more Tamil, 26 Dec), so nothing needed merging into index.html.",
   "v0.14 2026-12-29 (Selva's request, live the same day): NEW Ages 8-9 and 9-10. Multiply and Divide (tables to 12, 2-digit times 1-digit, sharing, remainders), Big Numbers (place value, comparing, rounding, adding and taking away; to 9,999 for 8-9 and 999,999 for 9-10), Fraction Kitchen (naming, comparing, fractions of a number, equal fractions, adding and taking away, decimals), Pip's Sudoku (4x4 and 6x6, one solution each), Science Lab (18 question types over animals, materials, body, energy, light, food), Story Detectives (6 original reading cases, 3 questions each). Calmer home look for these ages. NEW language: Chinese (Simplified, Malaysia/Singapore wording) for the whole app, device voice only. NEW Feedback section in Grown-ups that opens an email to hello@cheerywhale.com. Published together with v0.10-v0.13.",
   "v0.15 2026-12-29 (Selva's tester feedback): up to 6 children on one device, each with separate levels, stars, drawings, pictures and settings; 'Who is playing?' screen in 5 languages and a child button on the home screen; child 1 keeps the earlier save. FIX: leaving in the middle of a level now keeps the right answers so far. NEW Children and progress in Grown-ups: days, play time and right answers for the last 7 days, time by activity, levels finished; all kept on the device. Online parent login still deferred.",
-  "v0.16 2026-12-29 (Selva's request): guide for new users. An 8-step spoken tour in 5 languages shows once per device after the first screen, with a ? button on the home screen to replay it. How to use in Grown-ups (English): what each button does and what each activity teaches, with ages."
+  "v0.16 2026-12-29 (Selva's request): guide for new users. An 8-step spoken tour in 5 languages shows once per device after the first screen, with a ? button on the home screen to replay it. How to use in Grown-ups (English): what each button does and what each activity teaches, with ages.",
+  "v0.16.1 2026-12-29 (Selva's iPhone screenshot): removed an artifact viewer wrapper that had been baked into index.html since v0.14 (when building from the preview artifact, start at the page's own <!DOCTYPE html>); icon boxes for ages 7-10 stay square in Safari; the page now asks browsers and Dark Reader to keep its light colours."
  ],
  "backlog": [
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
@@ -3429,7 +3436,7 @@ $('#rewelcome').onclick=()=>{$('#parent').classList.remove('on');clearT();runCle
 $('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();renderKids();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
 
 /* ---------- feedback: opens the grown-up's own email app; the app itself sends nothing ---------- */
-{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.16 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
+{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.16.1 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
  $('#fbk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;kind=b.dataset.f;$('#fbk').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const need=()=>{if($('#fbt').value.trim())return false;$('#fbn').textContent='Please write a message first.';$('#fbt').focus();return true};
  $('#fbs').onclick=()=>{if(need())return;location.href='mailto:hello@cheerywhale.com?subject='+encodeURIComponent("Pip's Playground: "+kind)+'&body='+encodeURIComponent(body());$('#fbn').textContent='If no email app opened, tap Copy message and send it to hello@cheerywhale.com.'};
