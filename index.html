@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pip&#39;s Playground</title>
-<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 10, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi, Malay and Chinese. Children colour twenty pictures, match shapes, count picnic food, add two groups together, find letters, hear starting sounds and pick the matching picture, listen to short picture stories read by Pip, with each word lighting up as it is read (a lost shoe, a train ride, roti canai with Grandpa, and festival visits to friends for Hari Raya, Deepavali, Chinese New Year and Christmas), older children can read them alone, and put the scenes in order, count to twenty with ten frames, tell the time on a clock (o'clock and half past), build simple words from letter tiles, play memory match, finish patterns name feelings such as proud and shy, for Pip and for Pip's friends, calm down with Pip by taking three slow breaths with a growing balloon and choosing what helps (a hug, taking turns, asking a grown-up), play through a cave adventure where a lantern or fireflies light the way, crystals are counted, a stone gate needs the right shape, stepping stones follow a colour pattern and a sleepy, fluffy one-eyed cave friend called Bulu becomes Pip's friend, with 50 levels from easy to extra hard in each learning activity, plus mini games: a worm that eats fruit, a seed maze with friendly clouds, bubble popping and catching falling fruit in a basket. Big touch buttons, spoken instructions and celebration screens suit tablets. Children can also draw and add stickers in Pip's Studio, play a music mat and copy Pip's tunes, from ages 7 to 8 learn times tables with rows of flowers and shopping word problems in ringgit and sen, and from ages 6 to 8 guide Pip home across a garden with arrow cards (forward, turn, jump) in a first coding game. The youngest children can play a pretend picnic, feeding Pip and toy friends a bear, a bunny and an elephant roti, idli, nasi lemak and dumplings, pouring tea, stirring soup and sharing cookies fairly. On later picnics they count grapes for a friend, put candles on a birthday cake and blow them out, and share cake slices. Children aged 4 to 7 play Pip's Number Path, a straight 1 to 10 (or 1 to 20) board game with dot dice, taking turns with Bear or a grown-up and saying each number as Pip moves.">
+<meta name="claude:search" content="A colourful, ad-free learning playground for children aged 3 to 10, guided by Pip, a friendly yellow character with a leaf on its head, in English, Tamil, Hindi, Malay and Chinese. Children colour twenty pictures, match shapes, count picnic food, add two groups together, find letters, hear starting sounds and pick the matching picture, listen to short picture stories read by Pip, with each word lighting up as it is read (a lost shoe, a train ride, roti canai with Grandpa, and festival visits to friends for Hari Raya, Deepavali, Chinese New Year and Christmas), older children can read them alone, and put the scenes in order, count to twenty with ten frames, tell the time on a clock (o'clock and half past), build simple words from letter tiles, play memory match, finish patterns name feelings such as proud and shy, for Pip and for Pip's friends, calm down with Pip by taking three slow breaths with a growing balloon and choosing what helps (a hug, taking turns, asking a grown-up), play through a cave adventure where a lantern or fireflies light the way, crystals are counted, a stone gate needs the right shape, stepping stones follow a colour pattern and a sleepy, fluffy one-eyed cave friend called Bulu becomes Pip's friend, with 50 levels from easy to extra hard in each learning activity, plus mini games: a worm that eats fruit, a seed maze with friendly clouds, bubble popping and catching falling fruit in a basket. Big touch buttons, spoken instructions and celebration screens suit tablets. Children can also draw and add stickers in Pip's Studio, play a music mat and copy Pip's tunes, from ages 7 to 8 learn times tables with rows of flowers and shopping word problems in ringgit and sen, and from ages 6 to 8 guide Pip home across a garden with arrow cards (forward, turn, jump) in a first coding game. The youngest children can play a pretend picnic, feeding Pip and toy friends a bear, a bunny and an elephant roti, idli, nasi lemak and dumplings, pouring tea, stirring soup and sharing cookies fairly. On later picnics they count grapes for a friend, put candles on a birthday cake and blow them out, and share cake slices. Children aged 4 to 7 play Pip's Number Path, a straight 1 to 10 (or 1 to 20) board game with dot dice, taking turns with Bear or a grown-up and saying each number as Pip moves. A Block Garden mini game lets children fit falling blocks into rows that turn into flowers.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pip's Playground">
@@ -18,6 +18,7 @@
 :root{color-scheme:only light;--ink:#2a2140;--sky:#8ed8f8;--sky2:#d8f3ff;--tint:#fff6e0;--r:28px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html,body,button{touch-action:manipulation}
 body{margin:0;font-family:'Fredoka','Baloo 2','Baloo Thambi 2',ui-rounded,system-ui,sans-serif;color:var(--ink);background:var(--sky);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-size:18px;line-height:1.3}
 button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:4px solid #2a2140;outline-offset:3px}
@@ -474,6 +475,50 @@ h1{margin:0;font-size:clamp(34px,5.6vmin,56px);line-height:1.05;font-weight:700;
 .acol{width:1.5em;height:1em;border-radius:50%;display:inline-block;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
 .afade{position:absolute;inset:0;background:#1a1030;opacity:0;z-index:5;pointer-events:none}
 @media (max-height:520px) and (orientation:landscape){.amap{margin-top:4px;padding:3px 10px}.aopt{min-height:64px;padding:4px 14px}.aopts{min-height:68px}}
+/* v0.22 Pip's Adventures: story picker and Benny the Bus */
+.apick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,24px);width:100%;height:100%}
+.apickp{width:clamp(90px,16vmin,150px)}.apickp svg{width:100%;display:block}
+.apickc{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,3vw,32px)}
+.acard{background:#fff;border:0;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;gap:6px;padding:clamp(12px,2.4vmin,22px) clamp(16px,3vw,30px);min-width:clamp(150px,30vw,260px);cursor:pointer;color:#2a2140}
+.acarde{font-size:clamp(60px,14vmin,120px);line-height:1.1}
+.acard b{font:600 clamp(22px,4vmin,34px) Fredoka,system-ui}
+.bbus{position:absolute;left:14%;bottom:7%;width:clamp(170px,36vmin,340px);margin-left:calc(clamp(170px,36vmin,340px)/-2);z-index:3;pointer-events:none}
+.bbody{position:relative}.bbody>svg{width:100%;display:block}
+.bseats{position:absolute;left:10.8%;top:18%;width:70%;height:30%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;font-size:clamp(18px,4.4vmin,40px);line-height:1}
+.bseats span{display:block}.bseats .bmore{position:absolute;left:-6%;top:-38%;background:#fff;border-radius:999px;padding:0 8px;box-shadow:0 2px 0 rgba(0,0,0,.15);font:700 clamp(14px,2.6vmin,22px) Fredoka,system-ui;color:#2a2140}
+.bdrv{position:absolute;left:83.6%;top:17%;width:12%}.bdrv svg{width:100%;display:block}
+.bwh{position:absolute;bottom:-3%;width:17%}.bwh svg{width:100%;display:block}
+.bwh.b1{left:12%}.bwh.b2{left:69%}
+.bbus.go .bwh svg{animation:bspin .5s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+.bbus.flat .bwh.b2{transform:scaleY(.7);transform-origin:bottom}
+.bsign{position:absolute;right:3%;bottom:24%;font-size:clamp(40px,8vmin,70px)}
+.bqueue{position:absolute;right:12%;bottom:20%;display:flex;gap:clamp(4px,1.2vw,14px);flex-wrap:wrap-reverse;justify-content:flex-end;max-width:56%}
+.bpal{position:relative;background:none;border:0;padding:0;font-size:clamp(42px,8.5vmin,76px);line-height:1;min-width:64px;min-height:64px;cursor:pointer}
+.bum{position:absolute;left:50%;top:-.55em;transform:translateX(-50%);font-size:.6em;pointer-events:none}
+.bnum{font:700 clamp(34px,6vmin,52px) Fredoka,system-ui;min-width:1.2em;text-align:center}
+.blight{position:absolute;right:14%;bottom:22%;display:flex;flex-direction:column;gap:6px;background:#343a40;padding:8px;border-radius:16px;z-index:1}
+.blight::after{content:'';position:absolute;left:50%;top:100%;width:10px;height:clamp(30px,10vmin,90px);margin-left:-5px;background:#495057}
+.blight i{width:clamp(26px,6vmin,52px);height:clamp(26px,6vmin,52px);border-radius:50%;display:block}
+.blight .r{background:#5c1f1f}.blight .y{background:#5c4a12}.blight .gn{background:#1f4d2a}
+.blight.isr .r{background:#ff3b3b;box-shadow:0 0 18px #ff6b6b}
+.blight.isg .gn{background:#40c057;box-shadow:0 0 18px #69db7c}
+.bwheel{position:absolute;left:50%;top:6%;width:clamp(120px,30vmin,250px);transform:translateX(-50%);background:rgba(255,255,255,.55);border-radius:50%;padding:8px}
+.bwheel svg{width:100%;display:block}
+.bpc{width:clamp(56px,11vmin,96px);display:block}
+.bcrow{position:absolute;left:50%;top:10%;transform:translateX(-50%);display:flex;gap:clamp(6px,1.6vw,18px);background:rgba(255,255,255,.8);border-radius:999px;padding:6px 18px;font-size:clamp(40px,8vmin,72px);line-height:1.1}
+.bcrow span{display:block}
+.bhouses{position:absolute;left:30%;right:2%;bottom:20%;display:flex;justify-content:space-around;align-items:flex-end}
+.bhouse{position:relative;background:none;border:0;padding:0;width:clamp(88px,20vmin,170px);cursor:pointer}
+.bhouse svg{width:100%;display:block}
+.bhouse.ok{animation:apulse 1.1s 2}
+.bhop{position:absolute;left:50%;top:-30%;transform:translateX(-50%);font-size:clamp(34px,7vmin,60px);animation:bhop .8s ease-out}
+@keyframes bhop{from{transform:translate(-50%,60%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.bwho{display:flex;align-items:center;gap:12px;background:#fff;border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:6px 20px;font:600 clamp(24px,4.4vmin,38px) Fredoka,system-ui;color:#2a2140}
+.bwho span{font-size:1.6em;line-height:1}
+.bpe{font-size:clamp(40px,8vmin,64px);line-height:1}
+.bsky{position:absolute;left:0;right:0;top:0;height:60%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),transparent 60%);border:0;cursor:pointer;animation:bglow 1.4s ease-in-out infinite}
+@keyframes bglow{50%{opacity:.4}}
 
 /* v0.12 Times Table Garden */
 .tt{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:14px 20px;width:100%;height:100%;max-width:1100px;align-items:center}
@@ -814,6 +859,29 @@ body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stre
  .blanket .item{font-size:clamp(44px,min(calc(150vw / (var(--n,3) + 2)),16vh),170px)}
  .num{width:clamp(64px,17vw,100px);font-size:clamp(34px,9vw,56px)}
 }
+
+/* v0.21 Word Cards */
+.vcl{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,40px);width:100%}
+.vcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:40px;box-shadow:0 10px 0 rgba(0,0,0,.1),inset 0 0 0 8px var(--c);padding:clamp(20px,4vmin,40px);width:min(70vw,60vh,520px);aspect-ratio:4/5}
+.vce{font-size:clamp(110px,min(40vw,30vh),300px);line-height:1}
+.vcard b{font-size:clamp(34px,min(10vw,7vh),72px);font-weight:700;color:#2a2140}
+.vcact{animation:vcbob 1.2s ease-in-out infinite}
+@keyframes vcbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.vcnav{width:clamp(56px,10vmin,84px);height:clamp(56px,10vmin,84px);border-radius:50%;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.1);display:grid;place-items:center;flex:none}
+.vcnav svg{width:50%}
+.vcdots{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}.vcdots i{width:10px;height:10px;border-radius:50%;background:rgba(42,33,64,.18)}.vcdots i.on{background:#2a2140}
+.vcq{width:clamp(64px,12vmin,96px);height:clamp(64px,12vmin,96px);border-radius:50%;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.1);font-size:clamp(28px,5vmin,44px)}
+.vco .opt{font-size:clamp(70px,min(24vw,14vh),170px)}
+.gmenu.vcm{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,720px)}
+#stage:has(.vcl){flex-direction:column}
+@media (orientation:portrait){.vco{flex-direction:column}}
+
+/* v0.21.1 (Selva's iPhone): game over box, arrow pad fits, Studio colours higher */
+.gover{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(42,33,64,.35)}
+.goverb{background:#fff;border-radius:32px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 0 rgba(0,0,0,.15);max-width:90vw}
+.goverp{width:110px}.goverp svg{width:100%;height:auto}.goverb h3{margin:0;font-size:clamp(24px,5vw,34px);color:#2a2140;text-align:center}
+@media (max-width:600px){.pad{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px)}}
+@media (orientation:portrait){.stu{justify-content:center}.stucvw{flex:none}}
 </style>
 </head>
 <body>
@@ -912,7 +980,7 @@ body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stre
       <li>Count to 20 (ages 5–6 and 6–7, new): numbers are shown in "ten frames", boxes of ten squares, so your child sees 13 as a full ten and 3 more. Your child says how many dots there are, taps squares to make a number and then taps the tick, picks the frame that shows a number, and later answers "ten and how many?", "one more" and "one less". After a wrong answer Pip counts the dots together, starting from ten. Try it at home with an egg box or ice-cube tray and some buttons.</li>
       <li>Feelings Friends (ages 3–4 and 4–5, now with levels): Pip is in an everyday moment and your child picks how Pip feels. Easy starts with two choices and four feelings (happy, sad, sleepy, surprised), then adds angry and scared; Medium adds proud and shy with three choices; from Hard, Pip's friends Aisyah, Priya, Mei and Daniel have feelings too ("How does Mei feel?"), with up to four choices. No feeling is bad: Pip always says what can help. Ages 4–5 start at Medium. Ask "When did you feel proud?" or "What helps when you feel shy?".</li>
       <li>Calm with Pip (all ages, new): Pip has a big feeling in an everyday moment (the tower falls, a friend grabs a toy, thunder, a first day at school). Your child taps the balloon to take three slow breaths with Pip, names the feeling and picks something that helps: ask for help, take turns, ask for a hug, tell a grown-up, try again. There are no wrong answers and no timer: if your child picks a different feeling, Pip says "Good thinking!" and names how Pip feels. From Medium the feelings worried and frustrated are added; from Hard your child helps a friend (Aisyah, Priya, Mei or Daniel) calm down and chooses a kind thing to do. Three rounds finish a level. Try the balloon breaths together at bedtime or when feelings get big.</li>
-      <li>Pip's Adventures (ages 4–5 and up, new): a story your child plays through. In The Dark Cave, Pip needs light (Grandpa Owl's lantern or friendly fireflies; never matches or fire), counts crystals to choose a door, finds the stone that fits a gate, finishes a colour pattern on stepping stones, finds a key and meets Bulu, a sleepy, fluffy cave friend sitting in front of the way out. Your child chooses to sing a soft song, ask kindly or find another path; every choice ends happily. A map at the top shows how far Pip has come. There is no timer and no losing, and the puzzles change each time. Ages 5–7 get bigger numbers, more shapes and harder patterns. More adventures are coming. Ask your child to tell you the story afterwards.</li>
+      <li>Pip's Adventures (ages 4–5 and up, new): a story your child plays through. In The Dark Cave, Pip needs light (Grandpa Owl's lantern or friendly fireflies; never matches or fire), counts crystals to choose a door, finds the stone that fits a gate, finishes a colour pattern on stepping stones, finds a key and meets Bulu, a sleepy, fluffy cave friend sitting in front of the way out. Your child chooses to sing a soft song, ask kindly or find another path; every choice ends happily. A map at the top shows how far Pip has come. There is no timer and no losing, and the puzzles change each time. Ages 5–7 get bigger numbers, more shapes and harder patterns. New: Benny the Bus (ages 3–4 and up), a gentle rainy-day story. Your child helps animal friends onto the bus while Pip counts, says stop or go at the traffic light, fixes a wheel with jigsaw pieces, takes each friend to the house with the right shape on the door, says goodbye at the park and makes a rainbow. Ages 3–4 go straight to Benny; older children choose their story first. Ask your child to tell you the story afterwards.</li>
       <li>Clock Time (ages 5–6 and 6–7, new): a big clock with a short red hand for the hour and a long blue hand for the minutes. Easy: "What time is it?" for o'clock times; Medium: pick the clock that shows a time, and tap a number to move the short hand; Hard adds half past; Extra hard mixes them and your child sets both hands (long hand first). Some questions follow Pip's day (breakfast, lunch, bath, bedtime). After a wrong answer Pip points out where the hands are. Talk about the time at home: "It's half past six, bath time!".</li>
       <li>Starting Sounds (ages 4–5): Pip says a sound and shows its letter; your child picks the picture that begins with it. In English and Malay Pip says the letter's sound ("mmm", "buh") and, in the easier levels, an example word. In Tamil and Hindi it uses the first letter of the word. Say the sounds together and play "I spy something that starts with…" around the house.</li>
       <li>Fruit Catch (Mini Games): slide a finger to move Pip's basket. Missed fruit simply rolls away and more keeps coming, so there is no losing. From Hard, only one kind of fruit counts and the others bounce off gently.</li>
@@ -927,7 +995,7 @@ body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stre
     <p>Pip's Playground is an early version for ages 3 to 10. It has no ads, no purchases, no accounts and no tracking. Drawings, stars and settings stay on this device. Talk to Pip records 3 seconds of sound, plays it back in Pip's voice and then throws it away; nothing is saved or sent.</p>
     <p><a href="privacy.html">Privacy policy</a></p>
     <h3>About the content</h3>
-    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch) the Add It Up, Starting Sounds and Word Builder games, the Count to 20 game, the Clock Time game (clock drawn in code), the Feelings Friends situations and faces (Pip and Pip's friends drawn in code), the Calm with Pip situations, balloon and faces (drawn in code), Pip's Adventures (The Dark Cave story, cave scenes, lantern, stone gate, door and Bulu the cave friend, all drawn in code; owl, key and other small pictures use device emoji), and the sixteen Story Time stories and their pictures (scenery, kampung house, kolam, ketupat, kuih, sweets, lanterns and fairy lights drawn in code, with Pip and device emoji), are original and made for this project; the Picnic chapati, putu mayam, satay, birthday cake, candles, cake slices and party hat, and Pip's Number Path board, dot dice and grown-up token are drawn in code for this project (mooncake and grapes use device emoji), and the party tune is an original tune made in code; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2, Baloo Thambi 2 and Lexend (SIL Open Font Licence). Times Table Garden (flower rows, baskets, vases and shopping drawn with code and device emoji) and Pip's Studio (tools, stickers from device emoji, and music mat sounds made in code with the browser's sound engine) are original to this project. Pip's Picnic (Bear, Bunny and Ellie the elephant, the picnic mat, sun, tree, pot, cups, plates, idli and kuih pictures, all drawn in code; other foods use device emoji; sounds made in code) and Code Pip Home (garden map, kampung house, puddles and arrow cards drawn in code; trees and mango use device emoji) are original to this project. Animation in Pip's Adventures uses GSAP 3.13.0 by GreenSock (free to use under the GSAP Standard "No Charge" Licence, gsap.com/standard-license), saved with the app in lib/ so it works offline and makes no outside requests. Season greetings (season.js) are original Cheery Whale artwork drawn in code. Pip's recorded voice uses short clips made with Google Gemini text-to-speech, stored with the app, for English, Tamil and Malay; any sentence without a clip, and all Hindi, uses your device's built-in voice. If your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
+    <p>Pip, the pictures and the activities are original to this project. Animal, food and object pictures use the emoji built into your device. Pip's English voice is made with Kokoro, an open-source text-to-speech voice released under the Apache 2.0 licence; the recordings are made once and stored in the app, so no text is sent anywhere. The Word Cards pictures use device emoji. The mini games (Wiggle Worm, Pip's Seed Maze, Bubble Pop, Fruit Catch, Block Garden, all drawn in code) the Add It Up, Starting Sounds and Word Builder games, the Count to 20 game, the Clock Time game (clock drawn in code), the Feelings Friends situations and faces (Pip and Pip's friends drawn in code), the Calm with Pip situations, balloon and faces (drawn in code), Pip's Adventures (The Dark Cave story, cave scenes, lantern, stone gate, door and Bulu the cave friend, all drawn in code; owl, key and other small pictures use device emoji; Benny the Bus, the rainy street, traffic light, wheel pieces, houses and rainbow drawn in code, with the animal friends from device emoji), and the sixteen Story Time stories and their pictures (scenery, kampung house, kolam, ketupat, kuih, sweets, lanterns and fairy lights drawn in code, with Pip and device emoji), are original and made for this project; the Picnic chapati, putu mayam, satay, birthday cake, candles, cake slices and party hat, and Pip's Number Path board, dot dice and grown-up token are drawn in code for this project (mooncake and grapes use device emoji), and the party tune is an original tune made in code; the basket and scenery in Fruit Catch are drawn in code. All colouring pictures, including the snail and hot-air balloon, are original drawings made for this project. Fonts: Fredoka, Baloo 2, Baloo Thambi 2 and Lexend (SIL Open Font Licence). Times Table Garden (flower rows, baskets, vases and shopping drawn with code and device emoji) and Pip's Studio (tools, stickers from device emoji, and music mat sounds made in code with the browser's sound engine) are original to this project. Pip's Picnic (Bear, Bunny and Ellie the elephant, the picnic mat, sun, tree, pot, cups, plates, idli and kuih pictures, all drawn in code; other foods use device emoji; sounds made in code) and Code Pip Home (garden map, kampung house, puddles and arrow cards drawn in code; trees and mango use device emoji) are original to this project. Animation in Pip's Adventures uses GSAP 3.13.0 by GreenSock (free to use under the GSAP Standard "No Charge" Licence, gsap.com/standard-license), saved with the app in lib/ so it works offline and makes no outside requests. Season greetings (season.js) are original Cheery Whale artwork drawn in code. Pip's recorded voice uses short clips made with Google Gemini text-to-speech, stored with the app, for English, Tamil and Malay; any sentence without a clip, and all Hindi, uses your device's built-in voice. If your device has no Tamil, Hindi or Malay voice, the words still show on screen. Tamil, Hindi and Malay text is a first draft and is being checked by native speakers.</p>
     <p class="maker"><img src="brand/cheery-whale.svg" alt="Cheery Whale" width="150" height="57"><span>Pip's Playground is made by Cheery Whale.</span></p>
     <p class="vnote" style="margin:6px 0 0">© 2026 Cheery Whale. All rights reserved.</p>
     </div>
@@ -945,7 +1013,7 @@ body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stre
 <script type="application/json" id="team-log">
 {
  "about": "Team log for Pip's Playground. The weekly AI team reads and updates this. Not shown to children.",
- "version": "0.20",
+ "version": "0.22",
  "done": [
   "v0.1 2026-12-12: six activities for ages 3-4 (Colour Garden, Shape Playground, Counting Picnic, Alphabet Adventure, Animal Match, Feelings Friends), grown-ups area, on-device saving",
   "v0.2 2026-12-12 (Selva's feedback): English, Tamil, Hindi and Malay; volume button; Talk to Pip (microphone, funny-voice playback, nothing saved); counting with 3 modes (count, fill Pip's basket, which plate has more) and 18 items without repeats; Feelings with 6 feelings and 24 situations that do not repeat between visits; Colour Garden with 12 pictures and a picture chooser; celebration screen with stars; Memory Match with animals, fruit, vehicles, numbers and letters",
@@ -974,11 +1042,16 @@ body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stre
   "v0.17 2026-12-29 (tester feedback through Selva): the title was white on grey for ages 7-10 and could not be read, now dark blue; more colour on the 7-10 home screen; new top bar with the child's name and a Parents button with a gear icon (tap, then hold a clearly labelled button); the parents area has four tabs (Settings, Progress, Help, Feedback) with age, language and volume first; sound and ? buttons stay visible on phones.",
   "v0.18 2026-12-29 (Selva's request): NEW 3D Stories for ages 3-7, first story Pip and the Lost Star (5 pages, tap and drag, 5 languages, original). Lives in stories3d/lost-star.html with lib/three.module.min.js (three.js 0.170.0, MIT) and loads only when opened. The app speaks the lines, so voice, volume and mute settings apply.",
   "v0.19 2026-12-29 (Selva's request): NEW Language Corner for all ages (learn Tamil, Hindi, Malay, Chinese or English: 7 topics, 56 words with sound guide, listen / find / read, and finger writing of 26+26, 30, 44 and 30 letters or characters). Science Lab +100 questions and Story Detectives +20 cases, matched by topic to KSSR Science Years 1-4 and MOE P3-P4, shown only in English until Selva approves and they are translated. FIX: extra tap in Times Table Garden. Voice: Hindi and Chinese clips can now be used; Chinese lines are split into sentences for clips.",
-  "v0.20 2026-12-30: NEW for ages 3-4, Pip's Picnic part 2 (research R17): four new foods drawn in code or from the device (chapati, putu mayam, mooncake, satay; each visit shows two of them with six other foods), a new counting prompt 'Give Bear 2 grapes' (1 to 4, Pip counts each grape aloud, a friend who gets a grape by mistake just eats it happily), and a Birthday button: a friend in a party hat turns 2 to 5, the child puts that many candles on the cake while Pip counts, taps to blow them out, an original party tune plays, then shares one slice with each friend. NEW for ages 4-7, Pip's Number Path (research R6): straight board game 1-10 with a 1-3 dot dice for ages 4-5, 1-20 with a 1-6 dot dice for ages 5-7; play with Bear (Bear rolls and moves by itself) or with a grown-up; the child taps each next square and Pip says the number; gentle hint when a different square is tapped; no losing, the game ends when everyone reaches the end. 5 languages. Same day, after Selva's iPhone check: on phones and iPads held upright the four friends now sit around the pot in two rows (about 70% bigger and higher up), the tree and a flower bush stand on the grass line instead of floating in the sky, and the food buttons are bigger on phones (64px, 10 items in two rows). Selva OK'd the v0.20 words in all languages (31 Dec). Designer pass the same day (Selva's iPhone screenshots): on upright phones and iPads, pictures now grow to fill the free space instead of staying small: Memory Match pictures fill each card, Shape Playground shapes are about twice as big, Counting Picnic fruit and plates, the ABC card and letter choices, the Colour Garden picture and the feelings choices are bigger, and the picnic food buttons are bigger; on iPads held sideways, shapes and counting pictures are bigger too. Layout pass 2 (Selva's iPhone): Big and Small stacks the three pictures large on upright screens; Counting Picnic's mat fits its pictures, pictures grow when there are few, and the number buttons sit right under the mat; Fruit Catch fruit and basket are bigger on phones. RULE CHANGE (Selva): in Pip's Seed Maze on Easy, when a cloud touches Pip, Pip tips over dizzy, Pip says 'Oh no! The cloud caught Pip. Let's try again!' and the level starts again (harder levels keep 3 hearts)."
+  "v0.20 2026-12-30: NEW for ages 3-4, Pip's Picnic part 2 (research R17): four new foods drawn in code or from the device (chapati, putu mayam, mooncake, satay; each visit shows two of them with six other foods), a new counting prompt 'Give Bear 2 grapes' (1 to 4, Pip counts each grape aloud, a friend who gets a grape by mistake just eats it happily), and a Birthday button: a friend in a party hat turns 2 to 5, the child puts that many candles on the cake while Pip counts, taps to blow them out, an original party tune plays, then shares one slice with each friend. NEW for ages 4-7, Pip's Number Path (research R6): straight board game 1-10 with a 1-3 dot dice for ages 4-5, 1-20 with a 1-6 dot dice for ages 5-7; play with Bear (Bear rolls and moves by itself) or with a grown-up; the child taps each next square and Pip says the number; gentle hint when a different square is tapped; no losing, the game ends when everyone reaches the end. 5 languages. Same day, after Selva's iPhone check: on phones and iPads held upright the four friends now sit around the pot in two rows (about 70% bigger and higher up), the tree and a flower bush stand on the grass line instead of floating in the sky, and the food buttons are bigger on phones (64px, 10 items in two rows). Selva OK'd the v0.20 words in all languages (31 Dec). Designer pass the same day (Selva's iPhone screenshots): on upright phones and iPads, pictures now grow to fill the free space instead of staying small: Memory Match pictures fill each card, Shape Playground shapes are about twice as big, Counting Picnic fruit and plates, the ABC card and letter choices, the Colour Garden picture and the feelings choices are bigger, and the picnic food buttons are bigger; on iPads held sideways, shapes and counting pictures are bigger too. Layout pass 2 (Selva's iPhone): Big and Small stacks the three pictures large on upright screens; Counting Picnic's mat fits its pictures, pictures grow when there are few, and the number buttons sit right under the mat; Fruit Catch fruit and basket are bigger on phones. RULE CHANGE (Selva): in Pip's Seed Maze on Easy, when a cloud touches Pip, Pip tips over dizzy, Pip says 'Oh no! The cloud caught Pip. Let's try again!' and the level starts again (harder levels keep 3 hearts).",
+  "v0.21 2026-12-31 (Selva's request, same day): NEW Mini Game Block Garden, an original falling-blocks puzzle (own name and look): fill a whole row and flowers grow. 50 levels in 4 bands: Easy 6x10 garden with 2- and 3-square pieces, slow fall and no losing (a full garden gently clears its top half); Medium adds 4-square square and T pieces; Hard and Extra hard use all seven 4-square pieces on a 10-wide garden with 3 hearts. Tap the garden or ↻ to turn, arrows to move, ▼ to drop, dotted outline shows where the piece will land. 5 languages. FIX (Selva): pinch and double-tap zoom are blocked everywhere, because children could zoom in and not get back out (Safari ignores the usual 'no zoom' setting, so the app now stops the zoom gestures itself). NEW Word Cards for ages 3-6 (Selva's request): four word boxes (Animals 12, Vehicles 10, Move with Pip 12 actions where Pip asks 'Can you do it too?', My body 8 where Pip asks the child to point), big picture cards with swipe and arrows, and a find game (2 choices for ages 3-4, 3 for older). FIX (Selva): letter cards say the letter once, 'A is for apple' (English, Hindi, Malay). NEW English voice for everyone (Selva picked voice 1, slower pace): every English sentence that has a translation was recorded again with the open-source Kokoro voice 'Heart' (Apache-2.0 licence), packed into 16 bundle files in voice/en so the whole voice uploads at once; sentences with names or numbers in them still use the device voice for now. Fixes from Selva's iPhone (1 Jan): Counting Picnic now counts up to 5 from level 1 and up to 10 by level 16 (Grown-ups 'Counting goes up to' still applies); the arrow pad in Wiggle Worm, Seed Maze and Block Garden sits higher so it is never cut off on phones; Fruit Catch says nothing when a fruit is missed, it splats with a fun sound and colourful bits; Block Garden says nothing about flowers, and when the garden is full a box asks 'It is full! Play again?' (no clearing, no hearts); Pip's Studio drawing page, tools and colours sit higher on upright screens. Voice part 2 (Selva: 'game voices still robotic'): 1,145 more English sentences recorded in the same Kokoro voice (game level lines, counting, adding, clock times, letters, Word Cards lines, numbers to 50), 2,291 English sentences in all, found by playing every activity automatically and listing every combination of numbers, letters and clock times; a line where only some sentences are recorded (for example one with the child's name) now plays the recorded ones and uses the device voice only for the rest. Another Claude session added 2,929 Malay, Tamil, Hindi, Chinese and older-voice English clips to GitHub on 1 Jan; English now uses only the Kokoro voice Selva chose, the other languages keep those clips.",
+  "v0.22 2027-01-01 (Selva's go-ahead on a call: build the story adventure recommended first, as a preview): NEW Pip's Adventures story 2, Benny the Bus Gets Everyone Home, from the Story adventures doc (gentle story, no villain). Seven stops on the map: a rainy street, then tap each animal friend at the bus stop to help them on while Pip counts (3 for ages 3-4, 5 for 4-5, 6 for 5+; ages 4-5 and up then answer 'How many friends are on the bus?' and Pip counts with the child after a wrong answer), stop or go at the traffic light (2, 3 or 4 rounds), fix the flat tyre by picking the wheel piece that fits each gap (2, 3 or 4 gaps), take friends to the house with the right shape on the door (circle, square, triangle; star from 5-6), say goodbye at the park (English ages 4-5 and up pick the friend whose name starts with a letter; other languages and ages 3-4 pick the friend Pip names), then tap the sky for a rainbow. Bus, street, rain, traffic light, wheel, houses and rainbow drawn in code; animal friends (bear, duck, cat, frog, mouse, rabbit, lion) use device emoji. Pip's Adventures now opens a story picker (Benny the Bus, The Dark Cave); ages 3-4 get the tile for the first time and go straight to Benny. 5 languages (Tamil, Hindi, Malay and Chinese lines are first drafts); no recorded clips yet, so the new lines use the device voice."
  ],
  "backlog": [
+  "[all] Benny the Bus (v0.22 preview): Selva's notes after trying it on the iPad, then record voice clips for the new lines and a native-speaker check of the Tamil, Hindi, Malay and Chinese wording (Tamil பென்னி பேருந்து, Hindi बेनी बस, Malay Bas Benny)",
+  "[4-5] Pip's Adventures stories 3 and 4 from the Story adventures doc: Ollie the Octopus and the Lost Shells (big and small, one for each, patterns, rhymes) and Hoot's Moon Party (opposites, matching babies to parents, steps in order); then the ages 5-7 quest The Princess in the Cloud Tower",
   "[all] Any fixes from Selva's feedback on the real iPad (always first)",
-  "[all] NEW Mini Game (Selva's request 31 Dec): an original falling-blocks puzzle in Pip's style (own name and look, not a copy of any commercial game): Easy for ages 4-6 with big 2-3 square pieces, slow fall and no 'game over' (a full board just gently clears); harder levels with 4-square pieces for ages 6-10",
+  "[all] Voice part 3: record the remaining English lines (letter-sound lines such as 'sss... like seal', some Colour Garden and Word Builder names) and copy the new Malay, Tamil, Hindi and Chinese clips from GitHub into the preview and live copies; Hindi and Chinese could move to Kokoro voices too",
+  "[all] GitHub: ask Selva to add the repository selvakumaran1986/pips-playground to this scheduled task (in a new claude.ai chat), so runs can push directly instead of Selva uploading by hand",
   "[5-10] NEW Pip's Chess (Selva's request 31 Dec): one player against Pip (easy, medium, hard computer moves) and two players on one device; tap a piece to see where it can go, gentle 'undo', no timer; original board and piece art; ages 5-6 start with a 'Learn the pieces' mini-lesson",
   "[all] Designer pass part 2: check every activity for ages 5-10 on a phone held upright (same 'grow to fill the space' rule), and the Mini Games",
   "[8-9] [9-10] NEXT (Selva OK'd 31 Dec): translate the v0.19 Science Lab +100 questions and Story Detectives +20 cases into Tamil, Hindi, Malay and Chinese, then show them in every language",
@@ -1027,6 +1100,9 @@ body.in3d #pbubble{visibility:hidden}body.in3d #stage{padding:0;align-items:stre
 </script>
 <script>
 {
+/* v0.21 (Selva): no pinch or double-tap zoom, so small children cannot get stuck zoomed in (Safari ignores user-scalable=no) */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 const $=s=>document.querySelector(s);
 const stage=$('#stage');
 const R=a=>a[Math.floor(Math.random()*a.length)];
@@ -1147,13 +1223,24 @@ let last='';
 const CLIP={};
 const clipId=(l,t)=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(l+'|'+t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const clipSplit=t=>String(t).replace(/\s+/g,' ').trim().split(/(?<=(?<!\.)[.!?।])\s+|(?<=[。！？])(?=[^”’」\s。！？])/).map(x=>x.trim()).filter(Boolean);
-const loadClips=l=>{if(CLIP[l]!==undefined)return;CLIP[l]=null;fetch('voice/'+l+'/list.json').then(r=>r.ok?r.json():[]).then(a=>{CLIP[l]=new Set(a)}).catch(()=>{delete CLIP[l]})};
+/* v0.21: a voice folder is either one .m4a per sentence (list.json = array of ids) or, for v2, a few bundle files (list.json = {v:2,idx:{id:[pack,offset,length]}}) so a whole voice uploads as 17 files */
+const PACK={},PBUF={};
+const loadClips=l=>{if(CLIP[l]!==undefined)return;CLIP[l]=null;fetch('voice/'+l+'/list.json').then(r=>r.ok?r.json():[]).then(a=>{if(a&&a.v===2){PACK[l]=a.idx;PACK[l+'.x']=[a.ext||'bin',a.type||'audio/mp4'];CLIP[l]=new Set(Object.keys(a.idx))}else CLIP[l]=new Set(a)}).catch(()=>{delete CLIP[l]})};
+const clipURL=(l,id)=>{const e=PACK[l]&&PACK[l][id];if(e){const [p,o,n]=e;const k=l+p;const X2=PACK[l+'.x']||['bin','audio/mp4'];PBUF[k]=PBUF[k]||fetch('voice/'+l+'/pk'+p+'.'+X2[0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(x=>{delete PBUF[k];throw x});return PBUF[k].then(b=>URL.createObjectURL(new Blob([b.slice(o,o+n)],{type:X2[1]})))}
+ return fetch('voice/'+l+'/'+id+'.m4a').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b))};
 let clipTok=0,clipEl=null;
 const stopClips=()=>{clipTok++;if(clipEl){try{clipEl.pause()}catch(e){}clipEl=null}};
 const playClips=(ids,l,fallback,k,fin=()=>{})=>{const tok=++clipTok;if(clipEl){try{clipEl.pause()}catch(e){}clipEl=null}
- const urls=ids.map(id=>fetch('voice/'+l+'/'+id+'.m4a').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
+ const urls=ids.map(id=>clipURL(l,id));
  let i=0;const next=()=>{if(tok!==clipTok)return;if(i>=ids.length){clipEl=null;if(k&&k.tok===karaTok)k.cb(-1);fin();return}
   urls[i++].then(u=>{if(tok!==clipTok)return;const a=new Audio(u);clipEl=a;if(k){const si=i-1;a.addEventListener('playing',()=>karaClip(a,k,si),{once:true})}a.volume=S.vol;a.preservesPitch=true;a.playbackRate=S.rate<0.85?0.85:1;a.onended=()=>{URL.revokeObjectURL(u);setTimeout(next,120)};a.play().catch(()=>{if(i===1)fallback();else fin()})}).catch(()=>{if(tok!==clipTok)return;if(i===1)fallback();else setTimeout(next,0)})};
+ next()};
+/* v0.21: a line where only some sentences are recorded (for example one with the child's name) plays the recorded ones and lets the device voice say only the rest */
+const mixPlay=(sents,ids,l,fin)=>{const tok=++clipTok;let i=0;
+ const next=()=>{if(tok!==clipTok)return;if(i>=ids.length){clipEl=null;fin();return}const j=i++;
+  if(CLIP[l]&&CLIP[l].has(ids[j])){clipURL(l,ids[j]).then(u=>{if(tok!==clipTok)return;const a=new Audio(u);clipEl=a;a.volume=S.vol;a.preservesPitch=true;a.playbackRate=S.rate<0.85?0.85:1;a.onended=()=>{URL.revokeObjectURL(u);setTimeout(next,120)};a.onerror=()=>setTimeout(next,0);a.play().catch(()=>setTimeout(next,0))}).catch(()=>setTimeout(next,0));return}
+  try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en'){setTimeout(next,estMs(sents[j]));return}const u=new SpeechSynthesisUtterance(sents[j]);const soft=S.vsoft!==false;u.rate=S.rate*(soft?(S.lang==='en'?0.94:0.88):1);u.pitch=soft&&S.vg!=='m'?1.15:1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;
+   let done=false;const go=()=>{if(done)return;done=true;setTimeout(next,80)};u.addEventListener('end',go);u.addEventListener('error',go);setTimeout(go,estMs(sents[j])*1.6+800);speechSynthesis.speak(u)}catch(e){setTimeout(next,0)}};
  next()};
 /* v0.9: words light up as Pip reads (karaoke); boundary events when the device voice gives them, otherwise timed by word length */
 let karaCb=null,karaTok=0;
@@ -1175,7 +1262,7 @@ const afterSay=(f,ms=0)=>{const tok=chainTok;later(()=>{curSay.then(()=>{if(tok=
 const say=(t,show=true)=>{sayEnd();let myR;const pr=new Promise(r=>{myR=r});sayDone=myR;curSay=pr;const fin=()=>{if(sayDone===myR)sayEnd()};setTimeout(fin,estMs(t)*1.5+1000);
  sayInner(t,show,fin);return pr};
 const sayInner=(t,show,fin)=>{const kcb=karaCb;karaCb=null;const ktok=++karaTok;last=t;if(show)setBubble(t);if(!S.sound||!S.vol){kcb&&kcb(-1);setTimeout(fin,Math.min(900,estMs(t)/2));return}const tts=()=>{try{const code=LANGS[LI()][2];const v=voiceFor(code);if(!v&&S.lang!=='en'){setTimeout(fin,estMs(t));return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const soft=S.vsoft!==false;u.rate=S.rate*(soft?(S.lang==='en'?0.94:0.88):1);u.pitch=soft&&S.vg!=='m'?1.15:1.05;u.volume=S.vol;if(v){u.voice=v;u.lang=v.lang}else u.lang=code;if(kcb)karaTTS(u,t,kcb,ktok);u.addEventListener('end',fin);u.addEventListener('error',fin);speechSynthesis.speak(u)}catch(e){fin()}};
- if(S.vrec!==false){const l=S.lang;loadClips(l);const set=CLIP[l];if(set&&set.size){const ids=clipSplit(t).map(x=>clipId(l,x));if(ids.every(id=>set.has(id))){stopClips();try{speechSynthesis.cancel()}catch(e){}playClips(ids,l,tts,kcb&&{cb:kcb,tok:ktok,sents:clipSplit(t)},fin);return}}}
+ if(S.vrec!==false){const l=S.lang;loadClips(l);const set=CLIP[l];if(set&&set.size){const ids=clipSplit(t).map(x=>clipId(l,x));if(ids.every(id=>set.has(id))){stopClips();try{speechSynthesis.cancel()}catch(e){}playClips(ids,l,tts,kcb&&{cb:kcb,tok:ktok,sents:clipSplit(t)},fin);return}if(ids.some(id=>set.has(id))){stopClips();try{speechSynthesis.cancel()}catch(e){}if(kcb)kcb(-1);mixPlay(clipSplit(t),ids,l,fin);return}}}
  stopClips();tts()};
 try{loadClips(S.lang)}catch(e){}
 let ac=null;
@@ -1185,6 +1272,7 @@ const pop=()=>tone([[660,.12,0]]);
 const yay=()=>tone([[523,.16,0],[659,.16,.12],[784,.16,.24],[1047,.35,.36]]);
 const fanfare=()=>tone([[523,.14,0],[523,.14,.15],[523,.14,.3],[659,.3,.45],[784,.18,.8],[659,.14,1],[784,.5,1.15]]);
 const soft=()=>tone([[392,.18,0],[330,.22,.12]]);
+const splatSnd=()=>{tone([[900,.05,0],[620,.07,.05],[300,.1,.11],[160,.22,.2]]);try{pnWhoosh()}catch(e){}};
 const missSnd=()=>tone([[520,.09,0],[415,.09,.08],[330,.12,.16],[247,.22,.26]]);
 
 const confetti=()=>{if(reduce)return;const box=document.createElement('div');box.className='confetti';const cols=['#ff5d5d','#ffd93d','#4cd471','#4da3ff','#a77bff','#ff8fc7','#ff9f43'];box.innerHTML=Array.from({length:50},()=>`<i style="left:${Math.random()*100}%;background:${R(cols)};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()).toFixed(2)}s"></i>`).join('');document.body.appendChild(box);setTimeout(()=>box.remove(),3600)};
@@ -1352,7 +1440,7 @@ const itName=it=>X(it.slice(1));
 function counting(){const g='L_count';lvPlay(g,lvStart(g),countRound)}
 const countRound=ctx=>{
  const {l,b}=ctx;let busy=false;
- let maxN=Math.min(10,3+Math.floor((l-1)/6));if(S.age==='34')maxN=Math.min(maxN,S.countMax||10);
+ let maxN=Math.min(10,5+Math.floor((l-1)/3));if(S.age==='34')maxN=Math.min(maxN,S.countMax||10);
  const pickN=()=>1+bag('cn'+maxN,maxN);
  const rot=()=>`style="transform:rotate(${Math.round(Math.random()*24-12)}deg)"`;
  const win=t=>{busy=true;ctx.ok(t)};
@@ -1394,7 +1482,7 @@ const AB={
 AB.zh=[['人','人','🧑'],['口','口','👄'],['手','手','✋'],['耳','耳朵','👂'],['日','日','☀️'],['月','月亮','🌙'],['山','山','⛰️'],['水','水','💧'],['火','火','🔥'],['木','木头','🪵'],['牛','牛','🐮'],['羊','羊','🐑'],['马','马','🐴'],['鱼','鱼','🐟'],['鸟','鸟','🐦'],['花','花','🌸'],['车','车','🚗'],['伞','伞','☂️'],['米','米饭','🍚'],['果','果汁','🧃'],['猫','猫','🐱'],['狗','狗','🐶'],['门','门','🚪'],['书','书','📕']];
 const abList=()=>AB[S.lang]||AB.en;
 const lname=L=>S.lang==='en'?LN[L]:L;
-const lline=([L,wd])=>S.lang==='en'?(L==='X'?`${LN.X}. Fox ends with ${LN.X}.`:`${LN[L]}. ${LN[L]} is for ${wd}.`):S.lang==='hi'?`${L}... ${L} से ${wd}`:S.lang==='ms'?`${L}... ${L} untuk ${wd}`:`${L}... ${wd}`;
+const lline=([L,wd])=>S.lang==='en'?(L==='X'?`Fox ends with ${LN.X}.`:`${LN[L]} is for ${wd}.`):S.lang==='hi'?`${L} से ${wd}`:S.lang==='ms'?`${L} untuk ${wd}`:`${L}... ${wd}`;
 const LC=['#ff5d5d','#ff9f43','#f5a300','#2fbf71','#4da3ff','#9b6bff','#ff6fae'];
 function abc(){
  let mode='learn';const list=abList();let i=Math.min((S.abcI||{})[S.lang]||0,list.length-1);
@@ -1667,7 +1755,7 @@ function letterpic(){
 
 /* ===== Mini Games ===== */
 const pipImg=new Image();pipImg.src='data:image/svg+xml,'+encodeURIComponent(pip('happy').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
-const makeCanvas=(cols,rows)=>{const box=stage.getBoundingClientRect();const portrait=innerHeight>innerWidth;const padW=innerWidth<=600||innerHeight<=520?200:260;const availW=box.width-(portrait?24:padW),availH=box.height-(portrait?padW:24);const cell=Math.floor(Math.max(18,Math.min(availW/cols,availH/rows)));const cv=document.createElement('canvas');const dpr=Math.min(2,devicePixelRatio||1);cv.width=cols*cell*dpr;cv.height=rows*cell*dpr;cv.style.width=cols*cell+'px';cv.style.height=rows*cell+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);return{cv,g,cell}};
+const makeCanvas=(cols,rows)=>{const box=stage.getBoundingClientRect();const portrait=innerHeight>innerWidth;const padW=innerHeight<=520?200:innerWidth<=600?262:290;const availW=box.width-(portrait?24:padW),availH=box.height-(portrait?padW:24);const cell=Math.floor(Math.max(18,Math.min(availW/cols,availH/rows)));const cv=document.createElement('canvas');const dpr=Math.min(2,devicePixelRatio||1);cv.width=cols*cell*dpr;cv.height=rows*cell*dpr;cv.style.width=cols*cell+'px';cv.style.height=rows*cell+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);return{cv,g,cell}};
 const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
 const controls=(cv,onDir)=>{
  const pad=document.createElement('div');pad.className='pad';pad.innerHTML='<span></span><button data-d="u" aria-label="Up">▲</button><span></span><button data-d="l" aria-label="Left">◀</button><span></span><button data-d="r" aria-label="Right">▶</button><span></span><button data-d="d" aria-label="Down">▼</button><span></span>';
@@ -1716,9 +1804,9 @@ const winLevel=(g,l,start)=>{const pr=prog(g);pr.s[l]=1;pr.u=Math.max(pr.u,Math.
 
 function games(){
  runCleanups();
- const G=[['worm','🐛',['Wiggle Worm','விக்கிள் புழு','विगल कीड़ा','Cacing Wiggle'],'#2fbf71'],['maze','🌱',["Pip's Seed Maze",'பிப்பின் விதைப் பாதை','पिप की बीज भूलभुलैया','Pagar Biji Pip'],'#ff9f43'],['bubbles','🫧',['Bubble Pop','குமிழி உடை','बुलबुले फोड़ो','Pecah Buih'],'#4da3ff'],['catch','🧺',['Fruit Catch','பழம் பிடி','फल पकड़ो','Tangkap Buah'],'#ff6fae']];
+ const G=[['worm','🐛',['Wiggle Worm','விக்கிள் புழு','विगल कीड़ा','Cacing Wiggle'],'#2fbf71'],['maze','🌱',["Pip's Seed Maze",'பிப்பின் விதைப் பாதை','पिप की बीज भूलभुलैया','Pagar Biji Pip'],'#ff9f43'],['bubbles','🫧',['Bubble Pop','குமிழி உடை','बुलबुले फोड़ो','Pecah Buih'],'#4da3ff'],['catch','🧺',['Fruit Catch','பழம் பிடி','फल पकड़ो','Tangkap Buah'],'#ff6fae'],['blocks','🧱',['Block Garden','கட்டத் தோட்டம்','ब्लॉक बगीचा','Taman Blok'],'#7b4dff']];
  stage.innerHTML=`<div class="gmenu">${G.map(g=>`<button class="gcard" data-g="${g[0]}" style="background:${g[3]}"><span>${g[1]}</span>${X(g[2])}<small>⭐ ${Object.keys(prog(g[0]).s).length} / 50</small></button>`).join('')}</div>`;
- stage.querySelector('.gmenu').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pop();const g=b.dataset.g;levelSelect(g,({worm,maze,bubbles,catch:fruitCatch})[g])};
+ stage.querySelector('.gmenu').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pop();const g=b.dataset.g;levelSelect(g,({worm,maze,bubbles,catch:fruitCatch,blocks})[g])};
  say(w('games'));
 }
 function gameShell(cols,rows){stage.innerHTML='<div class="game" id="gw"></div>';const gw=$('#gw');const c=makeCanvas(cols,rows);gw.appendChild(c.cv);return{...c,gw}}
@@ -1965,7 +2053,7 @@ function fruitCatch(l=1){
     say(caught<=10?cap(num(caught))+'!':R(X(W.praise)),false);hud();
     if(caught>=goal){over=true;stop();winLevel('catch',l,fruitCatch);return}
     if(b===3&&caught%5===0)newTarget();continue}
-   if(f.y>H2+fr||f.x<-fr*2||f.x>W2+fr*2){fs.splice(i,1);if(!f.bounced&&(!target||f.e===target)){missSnd();misses++;if(missT<=0){missT=2.5;say(misses%3===0?w('rolled'):w('missFruit'),false)}}}}
+   if(f.y>H2+fr||f.x<-fr*2||f.x>W2+fr*2){fs.splice(i,1);if(!f.bounced&&(!target||f.e===target)){splatSnd();misses++;for(let q=0;q<12;q++)parts.push({x:Math.max(12,Math.min(W2-12,f.x)),y:H2-ground-4,a:Math.PI+Math.random()*Math.PI,l:14,c:['#ff6b6b','#ffd43b','#ff922b','#51cf66'][q%4]})}}}
   parts.forEach(p=>p.l-=dt*40);parts=parts.filter(p=>p.l>0);draw()});
  pipImg.onload=draw;draw();hud();
  if(b>=2){target=R(FRUIT);hud();say(lvlTag(l)+'. '+w('catchGo')+' '+w('catchOnly',{x:X(target[1])}),false)}else say(lvlTag(l)+'. '+w('catchGo'),false);
@@ -2563,7 +2651,7 @@ const tw=(t,v)=>{const g=window.gsap;const o=Object.assign({},v);if(reduce){o.du
  setTimeout(()=>{o.onUpdate&&o.onUpdate();o.onComplete&&o.onComplete()},(o.delay||0)*1000+(o.duration||0)*1000);return null};
 let advTweens=[];
 const advStops=['⛰️','💡','💎','🔷','🪨','🗝️','☀️'];
-function adv(){
+function advCave(){
  runCleanups();clearT();advTweens.forEach(t=>t&&t.kill&&t.kill());advTweens=[];
  const older=AGE5P();
  stage.innerHTML=`<div class="adv"><div class="amap" id="amap">${advStops.map((e,i)=>`<span class="ast" data-i="${i}">${e}</span>`).join('<i class="ad"></i>')}<span class="amk" id="amk">${pip('happy')}</span></div><div class="ascene" id="asc"><canvas id="acv"></canvas><div class="aobj" id="aobj"></div><div class="apip" id="apip">${pip('happy')}</div></div><div class="aopts" id="aopts"></div></div>`;
@@ -2661,13 +2749,174 @@ function adv(){
   say(w('advFriend'))};
  /* 7: the end */
  scenes[7]=()=>{st.kind='out';st.dark=0;st.sunOut=.25;st.lights=[];st.flies=[];placePip(58);ao.innerHTML=`<div class="abulu out">${buluSVG(true)}</div>`;draw();setStop(7);$('#amap').querySelectorAll('.ast').forEach(x=>x.classList.add('done'));
-  jump(ap);confetti();say(w('advEnd'));afterSay(()=>splash(w('advStar'),[[w('advAgain'),adv],[w('home'),goHome]]),500)};
+  jump(ap);confetti();say(w('advEnd'));afterSay(()=>splash(w('advStar'),[[w('advAgain'),advCave],[w('home'),goHome]]),500)};
  scenes[0]();
 }
 ACTS.push({id:'adv',n:["Pip's Adventures",'பிப்பின் சாகசங்கள்','पिप के रोमांच','Pengembaraan Pip'],c:'#5f3dc4',tint:'#f3f0ff',icon:'<svg viewBox="0 0 100 100"><path d="M8 88q4-56 42-62q38 6 42 62z" fill="#fff"/><path d="M30 88q2-34 20-36q18 2 20 36z" fill="#5f3dc4"/><path d="M50 60l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd43b"/><circle cx="20" cy="22" r="5" fill="#ffe066"/><circle cx="80" cy="16" r="4" fill="#ffe066"/><circle cx="70" cy="34" r="3" fill="#ffe066"/></svg>'});
 AGE_TILES['45'].splice(1,0,'adv');
 AGE_TILES['56'].splice(2,0,'adv');
 AGE_TILES['67'].splice(2,0,'adv');
+/* ===== v0.22 Pip's Adventures story 2: Benny the Bus Gets Everyone Home (Selva's go-ahead 1 Jan 2027; gentle story for ages 3-4 and 4-5, with harder settings for 5-7). A little bus takes animal friends home in the rain: count friends onto the bus, stop and go at the traffic light, fix the wheel, drop friends at the house with the right shape, say goodbye at the park, make a rainbow. No timer, no losing. Scenes drawn in code; animals use device emoji. ===== */
+Object.assign(W,{
+ advPick:['Which adventure shall we play?','எந்தச் சாகசம் விளையாடலாம்?','कौन-सा रोमांच खेलें?','Pengembaraan mana kita nak main?','我们玩哪个冒险呢？'],
+ caveName:['The Dark Cave','இருண்ட குகை','अँधेरी गुफा','Gua Gelap','黑黑的山洞'],
+ busName:['Benny the Bus','பென்னி பேருந்து','बेनी बस','Bas Benny','巴士本尼'],
+ busIntro:["Beep beep! I'm Benny the Bus. It's raining, and my friends need a ride home. Will you drive with me? Tap Go.",'பீப் பீப்! நான் பென்னி பேருந்து. மழை பெய்கிறது, என் நண்பர்கள் வீட்டுக்குப் போக வேண்டும். என்னுடன் வருவாயா? போ என்பதைத் தொடு.','पीं पीं! मैं बेनी बस हूँ। बारिश हो रही है, और मेरे दोस्तों को घर जाना है। क्या तुम मेरे साथ चलोगे? चलो वाला बटन छुओ।','Pon pon! Saya Bas Benny. Hujan turun, dan kawan-kawan saya perlu balik ke rumah. Jom ikut saya? Sentuh Pergi.','嘀嘀！我是巴士本尼。下雨了，我的朋友们要回家。你和我一起去好吗？点一下“出发”。'],
+ busStop:['Friends are waiting at the bus stop. Tap each friend to help them get on!','நண்பர்கள் பேருந்து நிறுத்தத்தில் காத்திருக்கிறார்கள். ஒவ்வொரு நண்பரையும் தொட்டு பேருந்தில் ஏற உதவு!','दोस्त बस स्टॉप पर इंतज़ार कर रहे हैं। हर दोस्त को छूकर बस में चढ़ने में मदद करो!','Kawan-kawan sedang menunggu di perhentian bas. Sentuh setiap kawan untuk bantu mereka naik!','朋友们在车站等车。点一点每个朋友，帮他们上车！'],
+ busHowMany:['How many friends are on the bus?','பேருந்தில் எத்தனை நண்பர்கள் இருக்கிறார்கள்?','बस में कितने दोस्त हैं?','Berapa orang kawan dalam bas?','巴士上有几个朋友？'],
+ busCountOk:['Yes! {n} friends. Off we go!','ஆமாம்! {n} நண்பர்கள். கிளம்புவோம்!','हाँ! {n} दोस्त। चलो चलें!','Ya! {n} orang kawan. Jom bertolak!','对！{n}个朋友。出发啦！'],
+ busAllOn:['Everyone is on the bus. Off we go!','எல்லோரும் பேருந்தில் ஏறிவிட்டார்கள். கிளம்புவோம்!','सब बस में बैठ गए। चलो चलें!','Semua dah naik bas. Jom bertolak!','大家都上车了。出发啦！'],
+ busLight:['A traffic light! Look at the colour. Should Benny stop or go?','போக்குவரத்து விளக்கு! நிறத்தைப் பார். பென்னி நிற்க வேண்டுமா, போக வேண்டுமா?','ट्रैफ़िक लाइट! रंग देखो। बेनी रुके या चले?','Lampu isyarat! Lihat warnanya. Benny patut berhenti atau jalan?','红绿灯！看看颜色。本尼要停还是要走？'],
+ busLight2:['The light changed! Stop or go?','விளக்கு மாறிவிட்டது! நிற்கலாமா, போகலாமா?','लाइट बदल गई! रुकें या चलें?','Lampu dah bertukar! Berhenti atau jalan?','灯变了！停还是走？'],
+ busStopB:['Stop','நில்','रुको','Berhenti','停'],
+ busGoB:['Go','போ','चलो','Jalan','走'],
+ busRedOk:['Red means stop. Well done! We wait.','சிவப்பு என்றால் நில். சபாஷ்! காத்திருப்போம்.','लाल का मतलब रुको। शाबाश! हम रुकते हैं।','Merah maksudnya berhenti. Bagus! Kita tunggu.','红灯停。真棒！我们等一等。'],
+ busGreenOk:['Green means go. Vroom!','பச்சை என்றால் போ. வ்ரூம்!','हरे का मतलब चलो। घूँ!','Hijau maksudnya jalan. Vrum!','绿灯行。呜，出发！'],
+ busRedNo:['Look, the light is red. Red means stop.','பார், விளக்கு சிவப்பாக இருக்கிறது. சிவப்பு என்றால் நில்.','देखो, लाइट लाल है। लाल का मतलब रुको।','Tengok, lampu merah. Merah maksudnya berhenti.','看，是红灯。红灯要停。'],
+ busGreenNo:['Look, the light is green. Green means go.','பார், விளக்கு பச்சையாக இருக்கிறது. பச்சை என்றால் போ.','देखो, लाइट हरी है। हरे का मतलब चलो।','Tengok, lampu hijau. Hijau maksudnya jalan.','看，是绿灯。绿灯可以走。'],
+ busBump:["Bump! Oh no, Benny has a flat tyre. Let's fix the wheel. Which piece fits the gap?",'டமார்! ஐயோ, பென்னியின் டயர் பஞ்சர் ஆகிவிட்டது. சக்கரத்தைச் சரி செய்வோம். இடைவெளியில் எந்தத் துண்டு பொருந்தும்?','धप! अरे, बेनी का टायर पंक्चर हो गया। चलो पहिया ठीक करें। खाली जगह में कौन-सा टुकड़ा फिट होगा?','Dum! Alamak, tayar Benny pancit. Jom baiki roda. Kepingan mana yang muat di ruang kosong?','砰！哎呀，本尼的轮胎瘪了。我们来修轮子吧。哪一块能放进空的地方？'],
+ busPieceOk:['It fits!','பொருந்துகிறது!','फिट हो गया!','Muat!','放进去了！'],
+ busPieceNo:['Not that one. Look at the shape of the gap.','அது இல்லை. இடைவெளியின் வடிவத்தைப் பார்.','यह वाला नहीं। खाली जगह का आकार देखो।','Bukan yang itu. Lihat bentuk ruang kosong.','不是这块。看看空位的形状。'],
+ busNext:['Which piece fits the next gap?','அடுத்த இடைவெளியில் எந்தத் துண்டு பொருந்தும்?','अगली खाली जगह में कौन-सा टुकड़ा फिट होगा?','Kepingan mana yang muat di ruang seterusnya?','下一个空位放哪一块？'],
+ busFixed:["The wheel is fixed! Thank you! Let's go.",'சக்கரம் சரியாகிவிட்டது! நன்றி! போகலாம்.','पहिया ठीक हो गया! धन्यवाद! चलो चलें।','Roda dah baik! Terima kasih! Jom jalan.','轮子修好了！谢谢你！我们走吧。'],
+ busHouse:['{a} lives in the house with the {s} on the door. Tap that house.','{a} வசிக்கும் வீட்டின் கதவில் {s} இருக்கிறது. அந்த வீட்டைத் தொடு.','{a} का घर वह है जिसके दरवाज़े पर {s} बना है। उस घर को छुओ।','{a} tinggal di rumah yang ada {s} di pintunya. Sentuh rumah itu.','{a}住在门上有{s}的房子里。点一下那座房子。'],
+ busHouseOk:['Home at last! Bye bye, {a}!','வீடு வந்துவிட்டது! டாட்டா, {a}!','घर आ गया! टाटा, {a}!','Dah sampai rumah! Selamat tinggal, {a}!','到家啦！再见，{a}！'],
+ busHouseNo:['That door has a {s}. Find the {t}.','அந்தக் கதவில் {s} இருக்கிறது. {t} வடிவத்தைத் தேடு.','उस दरवाज़े पर {s} है। {t} ढूँढो।','Pintu itu ada {s}. Cari {t}.','那扇门上是{s}。找一找{t}。'],
+ busWhoL:["Last stop, the park! This friend's name starts with {l}. Who is it?","Last stop, the park! This friend's name starts with {l}. Who is it?","Last stop, the park! This friend's name starts with {l}. Who is it?","Last stop, the park! This friend's name starts with {l}. Who is it?","Last stop, the park! This friend's name starts with {l}. Who is it?"],
+ busWhoLNo:['{b} starts with {m}. Find the friend that starts with {l}.','{b} starts with {m}. Find the friend that starts with {l}.','{b} starts with {m}. Find the friend that starts with {l}.','{b} starts with {m}. Find the friend that starts with {l}.','{b} starts with {m}. Find the friend that starts with {l}.'],
+ busWho:['Last stop, the park! {a} is getting off here. Tap {a}.','கடைசி நிறுத்தம், பூங்கா! {a} இங்கே இறங்குகிறது. {a}-ஐத் தொடு.','आखिरी स्टॉप, पार्क! अब {a} के उतरने की बारी है। {a} को छुओ।','Perhentian terakhir, taman! {a} turun di sini. Sentuh {a}.','最后一站，公园！{a}要在这里下车。点一下{a}。'],
+ busWhoOk:['Yes! Bye bye, {a}! See you tomorrow!','ஆமாம்! டாட்டா, {a}! நாளை பார்ப்போம்!','हाँ! टाटा, {a}! कल मिलेंगे!','Ya! Selamat tinggal, {a}! Jumpa esok!','对！再见，{a}！明天见！'],
+ busWhoNo:['That is {b}. Find {a}.','அது {b}. {a}-ஐத் தேடு.','यह {b} है। {a} को ढूँढो।','Itu {b}. Cari {a}.','那是{b}。找一找{a}。'],
+ busSun:['The rain has stopped! Tap the sky to make a rainbow.','மழை நின்றுவிட்டது! வானவில் வர வானத்தைத் தொடு.','बारिश रुक गई! इंद्रधनुष बनाने के लिए आसमान को छुओ।','Hujan dah berhenti! Sentuh langit untuk buat pelangi.','雨停了！点一下天空，变出一道彩虹。'],
+ busEnd:['Everyone is home, warm and dry. Thank you for driving with Benny! The end.','எல்லோரும் வீட்டில் கதகதப்பாக இருக்கிறார்கள், யாரும் நனையவில்லை. பென்னியுடன் வந்ததற்கு நன்றி! முற்றும்.','सब घर पहुँच गए, सूखे और आराम से। बेनी के साथ चलने के लिए धन्यवाद! समाप्त।','Semua dah sampai rumah, hangat dan kering. Terima kasih ikut Benny! Tamat.','大家都回家了，暖暖的，干干的。谢谢你和本尼一起出发！完。']
+});
+const BUS_PALS=[{e:'🐻',n:['Bear','கரடி','भालू','Beruang','小熊'],l:'B'},{e:'🦆',n:['Duck','வாத்து','बत्तख','Itik','小鸭'],l:'D'},{e:'🐱',n:['Cat','பூனை','बिल्ली','Kucing','小猫'],l:'C'},{e:'🐸',n:['Frog','தவளை','मेंढक','Katak','青蛙'],l:'F'},{e:'🐭',n:['Mouse','எலி','चूहा','Tikus','小老鼠'],l:'M'},{e:'🐰',n:['Rabbit','முயல்','खरगोश','Arnab','小兔'],l:'R'},{e:'🦁',n:['Lion','சிங்கம்','शेर','Singa','狮子'],l:'L'}];
+const BUS_HOUSE_COL=['#ff8787','#74c0fc','#ffd43b','#8ce99a'];
+const busSVG=()=>`<svg viewBox="0 0 240 130" aria-hidden="true"><ellipse cx="120" cy="124" rx="104" ry="6" fill="rgba(0,0,0,.18)"/><path d="M14 30q0-18 18-18h170q24 0 30 30l6 30v28q0 10-10 10H22q-8 0-8-8z" fill="#ffd43b" stroke="#e8590c" stroke-width="4"/><path d="M14 86h224" stroke="#e8590c" stroke-width="4"/><rect x="200" y="22" width="30" height="40" rx="8" fill="#d0ebff" stroke="#e8590c" stroke-width="3"/><g fill="#d0ebff" stroke="#e8590c" stroke-width="3"><rect x="26" y="24" width="38" height="38" rx="8"/><rect x="70" y="24" width="38" height="38" rx="8"/><rect x="114" y="24" width="38" height="38" rx="8"/><rect x="158" y="24" width="36" height="38" rx="8"/></g><circle cx="232" cy="78" r="5" fill="#fff9db" stroke="#e8590c" stroke-width="2"/><path d="M18 74h12" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round"/><circle cx="196" cy="48" r="3" fill="#2a2140" opacity=".0"/><path d="M212 48q6 6 12 0" stroke="#2a2140" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="210" cy="38" r="3.5" fill="#2a2140"/><circle cx="224" cy="38" r="3.5" fill="#2a2140"/></svg>`;
+const busWheel='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#343a40"/><circle cx="20" cy="20" r="8" fill="#ced4da"/><path d="M20 12v16M12 20h16" stroke="#868e96" stroke-width="3"/></svg>';
+/* wheel jigsaw: 4 quarters of a wheel; quarter q = 0 top-right, 1 bottom-right, 2 bottom-left, 3 top-left */
+const BUS_Q='<path d="M50 50V6a44 44 0 0 1 44 44z" fill="#343a40"/><path d="M50 50V32a18 18 0 0 1 18 18z" fill="#ced4da"/><path d="M50 50V34M50 50h16" stroke="#868e96" stroke-width="4"/><circle cx="76" cy="24" r="4" fill="#fab005"/>';
+const BUS_VB=['48 4 48 48','48 48 48 48','4 48 48 48','4 4 48 48'];
+const busPiece=q=>`<svg class="bpc" viewBox="${BUS_VB[q]}" aria-hidden="true"><g transform="rotate(${q*90} 50 50)">${BUS_Q}</g></svg>`;
+function adv(){
+ if(S.age==='34'){advBus();return}
+ runCleanups();clearT();
+ stage.innerHTML=`<div class="apick"><div class="apickp">${pip('happy')}</div><div class="apickc"><button class="acard" data-s="bus"><span class="acarde">🚌</span><b>${esc(w('busName'))}</b></button><button class="acard" data-s="cave"><span class="acarde">⛰️</span><b>${esc(w('caveName'))}</b></button></div></div>`;
+ stage.querySelector('.apickc').onclick=e=>{const b=e.target.closest('.acard');if(!b)return;pop();(b.dataset.s==='bus'?advBus:advCave)()};
+ say(w('advPick'));
+}
+function advBus(){
+ runCleanups();clearT();advTweens.forEach(t=>t&&t.kill&&t.kill());advTweens=[];
+ const little=S.age==='34',older=AGE5P();
+ const stops=['🌧️','🚏','🚦','🔧','🏠','🌳','🌈'];
+ stage.innerHTML=`<div class="adv bus"><div class="amap" id="amap">${stops.map((e,i)=>`<span class="ast" data-i="${i}">${e}</span>`).join('<i class="ad"></i>')}<span class="amk" id="amk">${pip('happy')}</span></div><div class="ascene" id="asc"><canvas id="acv"></canvas><div class="aobj" id="aobj"></div><div class="bbus" id="bbus"><div class="bbody">${busSVG()}<div class="bseats" id="bseats"></div><span class="bdrv">${pip('happy')}</span></div><span class="bwh b1">${busWheel}</span><span class="bwh b2">${busWheel}</span></div></div><div class="aopts" id="aopts"></div></div>`;
+ const cv=$('#acv'),g=cv.getContext('2d'),asc=$('#asc'),bus=$('#bbus'),ao=$('#aobj'),opts=$('#aopts'),seats=$('#bseats');
+ const rng=mkRng(Date.now()%100000);
+ const st={sky:0,rain:1,bow:0,light:'',park:0};
+ const drops=Array.from({length:70},()=>({x:rng(),y:rng(),v:.5+rng()*.5}));
+ const clouds=Array.from({length:4},(_,i)=>({x:.1+i*.26+(rng()-.5)*.06,y:.1+rng()*.08,s:.7+rng()*.5}));
+ let Wd=0,Hd=0,raf=0,alive=true;
+ const size=()=>{const r=asc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);Wd=r.width;Hd=r.height;cv.width=Math.max(1,Math.round(Wd*d));cv.height=Math.max(1,Math.round(Hd*d));g.setTransform(d,0,0,d,0,0)};
+ const draw=()=>{if(!cv.isConnected||!g)return;const W2=Wd,H2=Hd,m=Math.min(W2,H2);g.clearRect(0,0,W2,H2);
+  const sk=st.sky,gr=g.createLinearGradient(0,0,0,H2);gr.addColorStop(0,sk>.5?'#74c0fc':'#868e96');gr.addColorStop(1,sk>.5?'#d0ebff':'#ced4da');g.fillStyle=gr;g.fillRect(0,0,W2,H2);
+  if(sk>.5){g.fillStyle='#ffe066';g.beginPath();g.arc(W2*.86,H2*.18,m*.08,0,7);g.fill()}
+  if(st.bow>0){const cx=W2*.5,cy=H2*.78,R0=Math.min(W2*.42,H2*.62);['#ff6b6b','#ff922b','#ffd43b','#69db7c','#4dabf7','#9775fa'].forEach((c,i)=>{g.strokeStyle=c;g.globalAlpha=st.bow;g.lineWidth=m*.028;g.beginPath();g.arc(cx,cy,R0-i*m*.028,Math.PI,0);g.stroke()});g.globalAlpha=1}
+  g.fillStyle=sk>.5?'#fff':'#adb5bd';clouds.forEach(c=>{const x=c.x*W2,y=c.y*H2,r=m*.06*c.s;g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r,y+r*.2,r*.8,0,7);g.arc(x-r,y+r*.25,r*.7,0,7);g.fill()});
+  g.fillStyle=st.park?'#8ce99a':'#69db7c';g.fillRect(0,H2*.66,W2,H2*.12);
+  if(st.park){[.12,.3,.82].forEach(x=>{g.fillStyle='#8d6e63';g.fillRect(W2*x-m*.012,H2*.5,m*.024,H2*.17);g.fillStyle='#40c057';g.beginPath();g.arc(W2*x,H2*.48,m*.08,0,7);g.fill()})}
+  g.fillStyle='#495057';g.fillRect(0,H2*.78,W2,H2*.22);
+  g.fillStyle='#f8f9fa';for(let x=0;x<W2;x+=m*.16)g.fillRect(x,H2*.885,m*.08,Math.max(3,H2*.012));
+  if(st.rain>0){g.strokeStyle='rgba(208,235,255,'+(.75*st.rain)+')';g.lineWidth=2;drops.forEach(d=>{const x=d.x*W2,y=d.y*H2;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+m*.035);g.stroke()})}};
+ const loop=()=>{if(!alive||!cv.isConnected)return;if(st.rain>0&&!reduce){drops.forEach(d=>{d.y+=.012*d.v;if(d.y>1){d.y=-.05;d.x=rng()}});draw()}raf=requestAnimationFrame(loop)};
+ const ro=new ResizeObserver(()=>{size();draw()});ro.observe(asc);
+ cleanups.push(()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();advTweens.forEach(t=>t&&t.kill&&t.kill());advTweens=[]});
+ size();draw();raf=requestAnimationFrame(loop);
+ const setStop=i=>{const s=$('#amap').querySelectorAll('.ast');s.forEach((x,j)=>{x.classList.toggle('done',j<i);x.classList.toggle('cur',j===i)});const t=s[i];const mk=$('#amk');if(t)tw(mk,{left:t.offsetLeft+t.offsetWidth/2,duration:.8,ease:'power2.inOut'})};
+ const placeBus=x=>{bus.style.left=x+'%';if(window.gsap)gsap.set(bus,{y:0,opacity:1,rotation:0});else bus.style.opacity=1};
+ const drive=(to,dur=1.6,done)=>{bus.classList.add('go');const b=tw(bus,{y:-4,duration:.15,repeat:Math.max(1,Math.round(dur/.15)),yoyo:true,ease:'sine.inOut'});tw(bus,{left:to+'%',duration:dur,ease:'power1.inOut',onComplete:()=>{b&&b.kill&&b.kill();bus.classList.remove('go');tw(bus,{y:0,duration:.1});done&&done()}})};
+ const btns=(list,fn)=>{opts.innerHTML=list.map((b,i)=>`<button class="aopt popin" data-i="${i}">${b[0]}<span>${b[1]}</span></button>`).join('');opts.onclick=e=>{const x=e.target.closest('.aopt');if(!x||x.disabled)return;fn(+x.dataset.i,x)}};
+ const fadeTo=fn=>{const f=document.createElement('div');f.className='afade';asc.appendChild(f);tw(f,{opacity:1,duration:.45,onComplete:()=>{fn();tw(f,{opacity:0,duration:.45,onComplete:()=>f.remove()})}})};
+ const nm2=p=>X(p.n);
+ const rider=[];/* friends on the bus */
+ const showSeats=()=>{seats.innerHTML=rider.slice(0,4).map(p=>`<span>${p.e}</span>`).join('')+(rider.length>4?`<span class="bmore">+${rider.length-4}</span>`:'')};
+ const pals=shuffle(BUS_PALS);
+ const nPals=little?3:older?6:5;
+ const scenes=[];
+ /* 0: rainy street */
+ scenes[0]=()=>{st.sky=0;st.rain=1;st.park=0;placeBus(14);ao.innerHTML='';draw();setStop(0);
+  btns([['▶️',w('advGo')]],()=>{opts.innerHTML='';pop();tone([[392,.18,0],[392,.18,.25]]);drive(30,1.4,()=>scenes[1]())});
+  say(w('busIntro'))};
+ /* 1: bus stop, count friends on */
+ scenes[1]=()=>{setStop(1);const wait=pals.slice(0,nPals);let on=0,busy=false;
+  ao.innerHTML=`<div class="bsign">🚏</div><div class="bqueue">${wait.map((p,i)=>`<button class="bpal popin" data-i="${i}" aria-label="${esc(nm2(p))}"><span class="bum">☂️</span>${p.e}</button>`).join('')}</div>`;
+  opts.innerHTML='';
+  ao.querySelector('.bqueue').onclick=e=>{const b=e.target.closest('.bpal');if(!b||b.disabled||busy)return;b.disabled=true;pop();on++;
+   const r1=b.getBoundingClientRect(),r2=seats.getBoundingClientRect();tw(b,{x:r2.left-r1.left,y:r2.top-r1.top,scale:.4,opacity:0,duration:.7,ease:'power2.in',onComplete:()=>{b.style.visibility='hidden';rider.push(wait[+b.dataset.i]);showSeats()}});
+   say(cap(num(on)));
+   if(on===nPals){busy=true;afterSay(()=>{if(little){yay();say(w('busAllOn'));afterSay(leave1,300);return}
+    ao.innerHTML=`<div class="bcrow">${rider.map(p=>`<span>${p.e}</span>`).join('')}</div>`;
+    const near=shuffle([nPals-1,nPals+1,nPals+2].filter(v=>v>=1)).slice(0,older?2:1);const ch=shuffle([nPals,...near]);
+    const pick=(i,x)=>{const v=ch[i];
+     if(v===nPals){x.classList.add('ok');pop();yay();opts.onclick=null;ao.querySelectorAll('.bcrow span').forEach(jump);say(w('busCountOk',{n:num(nPals)}));afterSay(leave1,300)}
+     else{soft();wob(x);opts.onclick=null;say(w('together'));const kids=[...ao.querySelectorAll('.bcrow span')];const steps=rider.map((p,j)=>[cap(num(j+1)),()=>{const k=kids[Math.min(j,kids.length-1)];jump(k)}]);curSay.then(()=>sayChain(steps,300)).then(ok=>{if(ok){btns(ch.map(v=>[`<span class="bnum">${v}</span>`,'']),pick);say(w('busHowMany'))}})}};
+    btns(ch.map(v=>[`<span class="bnum">${v}</span>`,'']),pick);
+    say(w('busHowMany'))},500)}};
+  say(w('busStop'))};
+ const leave1=()=>{opts.innerHTML='';drive(112,1.8,()=>fadeTo(()=>{ao.innerHTML='';placeBus(-30);drive(22,1.2,()=>scenes[2]())}))};
+ /* 2: traffic light */
+ scenes[2]=()=>{setStop(2);const rounds=little?2:older?4:3;let k=0,busy=false;
+  const seq=[];for(let i=0;i<rounds;i++)seq.push(i===0?'red':i===rounds-1?'green':(rng()<.5?'red':'green'));
+  ao.innerHTML=`<div class="blight" id="blight"><i class="r"></i><i class="y"></i><i class="gn"></i></div>`;const lt=$('#blight');
+  const show=()=>{lt.classList.remove('isr','isg');void lt.offsetWidth;lt.classList.add(seq[k]==='red'?'isr':'isg');busy=false};
+  btns([['✋',w('busStopB')],['🟢',w('busGoB')]],(i,x)=>{if(busy)return;const want=seq[k]==='red'?0:1;
+   if(i===want){busy=true;pop();x.classList.add('ok');later(()=>x.classList.remove('ok'),700);
+    if(want===0){say(w('busRedOk'));afterSay(()=>{k++;show();say(w('busLight2'))},500)}
+    else{k++;yay();say(w('busGreenOk'));if(k>=rounds){afterSay(()=>{opts.innerHTML='';drive(112,1.6,()=>fadeTo(()=>{ao.innerHTML='';placeBus(-30);scenes[3]()}))},200)}else{bus.classList.add('go');tw(bus,{left:'30%',duration:.8});later(()=>bus.classList.remove('go'),800);afterSay(()=>{show();say(w('busLight2'))},500)}}}
+   else{soft();wob(x);say(w(seq[k]==='red'?'busRedNo':'busGreenNo'))}});
+  show();say(w('busLight'))};
+ /* 3: flat tyre, wheel jigsaw */
+ scenes[3]=()=>{setStop(3);drive(30,1.2,()=>{tone([[180,.25,0]]);if(window.gsap)tw(bus,{rotation:-3,duration:.15,yoyo:true,repeat:3});bus.classList.add('flat');
+   const gaps=shuffle([0,1,2,3]).slice(0,little?2:older?4:3);let gi=0,busy=false;
+   const paint=()=>{ao.innerHTML=`<div class="bwheel" id="bwheel"><svg viewBox="0 0 100 100" aria-hidden="true">${[0,1,2,3].map(q=>gaps.indexOf(q)<gi&&gaps.includes(q)||!gaps.includes(q)?`<g transform="rotate(${q*90} 50 50)">${BUS_Q}</g>`:`<g transform="rotate(${q*90} 50 50)"><path d="M50 50V6a44 44 0 0 1 44 44z" fill="${q===gaps[gi]?'#fff3bf':'rgba(255,255,255,.35)'}" stroke="${q===gaps[gi]?'#fab005':'#868e96'}" stroke-width="3" stroke-dasharray="6 4"/></g>`).join('')}</svg></div>`};
+   const ask=()=>{paint();const t=gaps[gi];const others=shuffle([0,1,2,3].filter(q=>q!==t)).slice(0,little?1:older?3:2);const ch=shuffle([t,...others]);busy=false;
+    btns(ch.map(q=>[busPiece(q),'']),(i,x)=>{if(busy)return;if(ch[i]===t){busy=true;pop();x.classList.add('ok');gi++;paint();
+      if(gi>=gaps.length){yay();bus.classList.remove('flat');say(w('busFixed'));afterSay(()=>{opts.innerHTML='';ao.innerHTML='';drive(112,1.6,()=>fadeTo(()=>{placeBus(-30);scenes[4]()}))},300)}
+      else{say(w('busPieceOk'));afterSay(()=>{ask();say(w('busNext'))},200)}}
+     else{soft();wob(x);say(w('busPieceNo'))}})};
+   ask();say(w('busBump'))})};
+ /* 4: houses with shapes on the doors */
+ scenes[4]=()=>{setStop(4);const rounds=little?2:3;let r=0,busy=false;
+  const keys=older?['circle','square','triangle','star']:['circle','square','triangle'];const doors=shuffle(keys);
+  ao.innerHTML=`<div class="bhouses">${doors.map((k,i)=>`<button class="bhouse" data-i="${i}" style="--hc:${BUS_HOUSE_COL[i]}" aria-label="${esc(X(ADV_SH[k]))}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 46L50 10l42 36z" fill="#c92a2a"/><rect x="16" y="44" width="68" height="52" rx="4" fill="var(--hc)"/><rect x="34" y="56" width="32" height="40" rx="4" fill="#fff"/><g fill="#5f3dc4" transform="translate(37 60) scale(.26)">${ADV_SHP[k]}</g><rect x="20" y="52" width="10" height="10" rx="2" fill="#fff9db"/><rect x="70" y="52" width="10" height="10" rx="2" fill="#fff9db"/></svg></button>`).join('')}</div>`;
+  drive(12,1.2,()=>{});
+  const ask=()=>{const p=rider[r%rider.length];const t=R(keys);busy=false;
+   opts.innerHTML=`<div class="bwho"><span>${p.e}</span><b>${esc(nm2(p))}</b><svg class="ashp" viewBox="0 0 100 100"><g fill="#5f3dc4">${ADV_SHP[t]}</g></svg></div>`;
+   ao.querySelector('.bhouses').onclick=e=>{const b=e.target.closest('.bhouse');if(!b||busy)return;const k=doors[+b.dataset.i];
+    if(k===t){busy=true;pop();yay();b.classList.add('ok');const i=rider.indexOf(p);if(i>=0)rider.splice(i,1);showSeats();
+     const f=document.createElement('span');f.className='bhop';f.textContent=p.e;b.appendChild(f);later(()=>{f.remove();b.classList.remove('ok')},1600);
+     say(w('busHouseOk',{a:nm2(p)}));r++;afterSay(()=>{if(r<rounds)ask();else{opts.innerHTML='';ao.querySelector('.bhouses').onclick=null;drive(112,1.6,()=>fadeTo(()=>{ao.innerHTML='';placeBus(-30);scenes[5]()}))}},300)}
+    else{soft();wob(b);say(w('busHouseNo',{s:X(ADV_SH[k]),t:X(ADV_SH[t])}))}};
+   say(w('busHouse',{a:nm2(p),s:X(ADV_SH[t])}))};
+  later(ask,900)};
+ /* 5: the park, last friends get off */
+ scenes[5]=()=>{setStop(5);st.park=1;draw();drive(30,1.2,()=>{
+   const rounds=Math.max(1,Math.min(little?1:2,rider.length));let r=0,busy=false;
+   const letters=S.lang==='en'&&!little;
+   const ask=()=>{const p=rider[0];const pool=shuffle(BUS_PALS.filter(q=>q!==p&&(!letters||q.l!==p.l))).slice(0,little?1:older?3:2);const ch=shuffle([p,...pool]);busy=false;
+    btns(ch.map(q=>[`<span class="bpe">${q.e}</span>`,letters?'':esc(nm2(q))]),(i,x)=>{if(busy)return;const q=ch[i];
+     if(q===p){busy=true;pop();yay();x.classList.add('ok');rider.shift();showSeats();say(w('busWhoOk',{a:nm2(p)}));r++;
+      afterSay(()=>{if(r<rounds&&rider.length)ask();else{opts.innerHTML='';rider.length=0;showSeats();scenes[6]()}},300)}
+     else{soft();wob(x);say(letters?w('busWhoLNo',{b:nm2(q),m:q.l,l:p.l}):w('busWhoNo',{a:nm2(p),b:nm2(q)}))}});
+    say(letters?w('busWhoL',{l:p.l}):w('busWho',{a:nm2(p)}))};
+   ask()})};
+ /* 6: rainbow and the end */
+ scenes[6]=()=>{setStop(6);$('#amap').querySelectorAll('.ast').forEach(x=>x.classList.add('done'));tw(st,{rain:0,duration:1.2,onUpdate:draw,onComplete:draw});st.sky=1;draw();let done=false;
+  opts.innerHTML='';const tap=document.createElement('button');tap.className='bsky';tap.setAttribute('aria-label','rainbow');ao.appendChild(tap);
+  tap.onclick=()=>{if(done)return;done=true;tap.remove();tone([[523,.2,0],[659,.2,.15],[784,.2,.3],[1047,.4,.45]]);tw(st,{bow:1,duration:1.6,onUpdate:draw,onComplete:draw});jump(bus);confetti();say(w('busEnd'));afterSay(()=>splash(w('advStar'),[[w('advAgain'),advBus],[w('home'),goHome]]),500)};
+  say(w('busSun'))};
+ scenes[0]();
+}
+AGE_TILES['34'].splice(Math.max(0,AGE_TILES['34'].indexOf('feel')),0,'adv');
 
 const FN={colour,shapes,count:counting,abc,match,feel,big,games,pattern,onemore,letterpic,add:addup,sounds,story,words,ten:tens,clock,calm,adv};
 
@@ -3501,7 +3750,7 @@ const lcIdx=l=>LANGS.findIndex(x=>x[0]===l);
 const lcWord=(e,l)=>e[1+lcIdx(l)],lcRom=(e,l)=>l==='ta'?e[6]:l==='hi'?e[7]:l==='zh'?e[8]:'';
 /* speak in the language being learned, not in the app's language */
 const lcSay=(t,l,cb)=>{let ok=false;const fin=()=>{if(!ok){ok=true;cb&&cb()}};stopClips();try{speechSynthesis.cancel()}catch(e){}if(!S.sound||!S.vol){setTimeout(fin,300);return true}
- loadClips(l);const id=clipId(l,t);if(S.vrec!==false&&CLIP[l]&&CLIP[l].has(id)){const tok=clipTok,a=new Audio('voice/'+l+'/'+id+'.m4a');clipEl=a;a.volume=S.vol;a.onended=fin;a.onerror=fin;a.play().catch(fin);return true}
+ loadClips(l);const id=clipId(l,t);if(S.vrec!==false&&CLIP[l]&&CLIP[l].has(id)){const tok=clipTok;clipURL(l,id).then(u=>{if(tok!==clipTok)return;const a=new Audio(u);clipEl=a;a.volume=S.vol;a.onended=fin;a.onerror=fin;a.play().catch(fin)}).catch(fin);return true}
  const code=LANGS[lcIdx(l)][2],v=voiceFor(code);if(!v&&l!=='en'){setTimeout(fin,300);return false}
  try{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:code;if(v)u.voice=v;u.rate=.75;u.volume=S.vol;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}return true};
 function langc(){runCleanups();clearT();$('#pextra').innerHTML='';
@@ -3762,8 +4011,137 @@ ACTS.push({id:'npath',n:["Pip's Number Path",'பிப்பின் எண்
 FN.npath=numPath;
 ['45','56','67'].forEach(k=>{const a=AGE_TILES[k];const i=a.indexOf('count');a.splice(i<0?1:i,0,'npath')});
 
+
+/* ---------- v0.21 Word Cards (Selva's request): first words by topic, learn cards and a find game; action cards ask the child to do the action, body cards ask them to point ---------- */
+const VC=[
+ {k:'ani',e:'🐾',c:'#2fbf71',n:['Animals','விலங்குகள்','जानवर','Haiwan'],w:[
+  ['🐱',['cat','பூனை','बिल्ली','kucing']],['🐶',['dog','நாய்','कुत्ता','anjing']],['🐮',['cow','பசு','गाय','lembu']],['🐘',['elephant','யானை','हाथी','gajah']],
+  ['🦁',['lion','சிங்கம்','शेर','singa']],['🐒',['monkey','குரங்கு','बंदर','monyet']],['🐟',['fish','மீன்','मछली','ikan']],['🐦',['bird','பறவை','चिड़िया','burung']],
+  ['🐰',['rabbit','முயல்','खरगोश','arnab']],['🦆',['duck','வாத்து','बत्तख','itik']],['🐯',['tiger','புலி','बाघ','harimau']],['🐢',['turtle','ஆமை','कछुआ','penyu']]]},
+ {k:'veh',e:'🚗',c:'#1c7ed6',n:['Vehicles','வாகனங்கள்','गाड़ियाँ','Kenderaan'],w:[
+  ['🚗',['car','கார்','कार','kereta']],['🚌',['bus','பேருந்து','बस','bas']],['🚆',['train','ரயில்','रेलगाड़ी','kereta api']],['✈️',['aeroplane','விமானம்','हवाई जहाज़','kapal terbang']],
+  ['⛵',['boat','படகு','नाव','bot']],['🚲',['bicycle','மிதிவண்டி','साइकिल','basikal']],['🏍️',['motorbike','மோட்டார் சைக்கிள்','मोटरसाइकिल','motosikal']],['🚚',['lorry','லாரி','ट्रक','lori']],
+  ['🚒',['fire engine','தீயணைப்பு வண்டி','दमकल','kereta bomba']],['🚁',['helicopter','ஹெலிகாப்டர்','हेलीकॉप्टर','helikopter']]]},
+ {k:'act',e:'🏃',c:'#f76707',act:1,n:['Move with Pip','பிப்புடன் ஆடு','पिप के साथ हिलो-डुलो','Bergerak dengan Pip'],w:[
+  ['🏃',['run','ஓடு','दौड़ो','lari']],['🦘',['jump','குதி','कूदो','lompat']],['🏊',['swim','நீந்து','तैरो','berenang']],['👏',['clap','கை தட்டு','ताली बजाओ','tepuk tangan']],
+  ['💃',['dance','ஆடு','नाचो','menari']],['😴',['sleep','தூங்கு','सो जाओ','tidur']],['😋',['eat','சாப்பிடு','खाओ','makan']],['🥤',['drink','குடி','पियो','minum']],
+  ['👋',['wave','கை அசை','हाथ हिलाओ','lambai']],['🧗',['climb','ஏறு','चढ़ो','panjat']],['📖',['read','படி','पढ़ो','baca']],['🎤',['sing','பாடு','गाओ','nyanyi']]]},
+ {k:'body',e:'👀',c:'#d6336c',body:1,n:['My body','என் உடல்','मेरा शरीर','Badan saya'],w:[
+  ['👀',['eyes','கண்கள்','आँखें','mata']],['👂',['ears','காதுகள்','कान','telinga']],['👃',['nose','மூக்கு','नाक','hidung']],['👄',['mouth','வாய்','मुँह','mulut']],
+  ['✋',['hand','கை','हाथ','tangan']],['🦶',['foot','பாதம்','पैर','kaki']],['🦷',['teeth','பற்கள்','दाँत','gigi']],['💇',['hair','முடி','बाल','rambut']]]}];
+Object.assign(W,{
+ vcPick:['Pick a word box!','ஒரு வார்த்தைப் பெட்டியைத் தேர்ந்தெடு!','एक शब्द-डिब्बा चुनो!','Pilih satu kotak perkataan!'],
+ vcDo:['{w}! Can you do it too?','{w}! நீயும் செய்வாயா?','{w}! तुम भी करके दिखाओ!','{w}! Boleh kamu buat juga?'],
+ vcShow:['Can you show me your {w}?','உன் {w} எங்கே? காட்டு!','दिखाओ: {w}!','Tunjukkan {w} kamu!'],
+ vcFind:['Find the {w}!','{w} எங்கே? கண்டுபிடி!','{w} ढूँढो!','Cari {w}!'],
+ vcFindA:['Which one is "{w}"?','"{w}" எது?','"{w}" कौन सा है?','Yang mana "{w}"?'],
+ vcOk:['Yes! {w}!','ஆமாம்! {w}!','हाँ! {w}!','Ya! {w}!'],
+ vcStar:['You know so many words!','உனக்கு நிறைய வார்த்தைகள் தெரியும்!','तुम्हें कितने सारे शब्द आते हैं!','Banyaknya perkataan kamu tahu!'],
+ vcMore:['More words','இன்னும் வார்த்தைகள்','और शब्द','Lagi perkataan']
+});
+Object.assign(ZH,{'Animals':'动物','Vehicles':'交通工具','Move with Pip':'和皮皮一起动','My body':'我的身体','Pick a word box!':'选一个词语盒子！','{w}! Can you do it too?':'{w}！你也能做吗？','Can you show me your {w}?':'指一指你的{w}！','Find the {w}!':'找一找{w}！','Which one is "{w}"?':'哪一个是"{w}"？','Yes! {w}!':'对！{w}！','You know so many words!':'你认识好多词啊！','More words':'更多词语','Word Cards':'词语卡片',
+ cat:'猫',dog:'狗',cow:'牛',elephant:'大象',lion:'狮子',monkey:'猴子',fish:'鱼',bird:'鸟',rabbit:'兔子',duck:'鸭子',tiger:'老虎',turtle:'乌龟',car:'汽车',bus:'公交车',train:'火车',aeroplane:'飞机',boat:'船',bicycle:'自行车',motorbike:'摩托车',lorry:'卡车','fire engine':'消防车',helicopter:'直升机',
+ run:'跑',jump:'跳',swim:'游泳',clap:'拍手',dance:'跳舞',sleep:'睡觉',eat:'吃',drink:'喝',wave:'挥手',climb:'爬',read:'读书',sing:'唱歌',eyes:'眼睛',ears:'耳朵',nose:'鼻子',mouth:'嘴巴',hand:'手',foot:'脚',teeth:'牙齿',hair:'头发'});
+function vocab(){runCleanups();clearT();$('#pextra').innerHTML='';$('#pextra').onclick=null;
+ stage.innerHTML=`<div class="gmenu vcm">${VC.map((t,i)=>`<button class="gcard" data-t="${i}" style="background:${t.c}"><span>${t.e}</span>${X(t.n)}</button>`).join('')}</div>`;
+ stage.querySelector('.vcm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;pop();vcTopic(VC[+b.dataset.t],'learn')};
+ say(w('vcPick'))}
+function vcTopic(t,mode){runCleanups();clearT();
+ const tabs=()=>{$('#pextra').innerHTML=`<button class="pill" data-m="back" aria-label="Word boxes">🗂️</button><button class="pill${mode==='learn'?' sel':''}" data-m="learn">${w('learn')}</button><button class="pill${mode==='find'?' sel':''}" data-m="find">${w('findT')}</button>`;
+  $('#pextra').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;pop();if(b.dataset.m==='back')vocab();else vcTopic(t,b.dataset.m)}};
+ tabs();const word=x=>X(x[1]);
+ if(mode==='learn'){let i=0;const order=t.w.map((_,k)=>k);
+  const show=()=>{const x=t.w[order[i]];
+   stage.innerHTML=`<div class="vcl"><button class="vcnav" id="vcp" aria-label="Back">${I.prev}</button><button class="vcard popin" id="vcc" style="--c:${t.c}"><span class="vce${t.act?' vcact':''}">${x[0]}</span><b>${esc(cap(word(x)))}</b></button><button class="vcnav" id="vcn" aria-label="Next">${I.next}</button></div><div class="vcdots">${t.w.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
+   const speak=()=>{const ww=cap(word(x));say(t.act?w('vcDo',{w:ww}):t.body?w('vcShow',{w:word(x)}):ww+'!')};
+   $('#vcc').onclick=()=>{jump($('#vcc'));speak()};
+   $('#vcp').onclick=()=>{pop();i=(i+t.w.length-1)%t.w.length;show()};
+   $('#vcn').onclick=()=>{pop();i=(i+1)%t.w.length;show()};
+   speak()};
+  /* swipe on the card */
+  let sx=null;const sd=e=>{sx=e.clientX},su=e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){pop();i=(i+(dx<0?1:t.w.length-1))%t.w.length;show()}};
+  stage.addEventListener('pointerdown',sd);stage.addEventListener('pointerup',su);cleanups.push(()=>{stage.removeEventListener('pointerdown',sd);stage.removeEventListener('pointerup',su)});
+  show();return}
+ const st={};let busy=false;const nOpt=S.age==='34'?2:3;
+ const round=()=>{busy=false;const a=bag('vc'+t.k,t.w.length);const opts=shuffle([a,...shuffle(t.w.map((_,k)=>k).filter(k=>k!==a)).slice(0,nOpt-1)]);const x=t.w[a];
+  const q=(t.act||t.body)?w('vcFindA',{w:word(x)}):w('vcFind',{w:word(x)});
+  stage.innerHTML=`<div class="find"><button class="vcq" id="vcq">🔊</button><div class="opts vco">${opts.map(k=>`<button class="opt popin" data-k="${k}">${t.w[k][0]}</button>`).join('')}</div></div>`;
+  $('#vcq').onclick=()=>{pop();say(q)};
+  stage.querySelector('.vco').onclick=e=>{const b=e.target.closest('.opt');if(!b||busy)return;
+   if(+b.dataset.k===a){busy=true;b.classList.add('ok');logRight();streakWin(st,w('vcOk',{w:cap(word(x))}),w('vcStar'),round)}
+   else{soft();wob(b);b.classList.add('no');say(X(W.retry)[1]+' '+q)}};
+  say(q)};
+ round()}
+ACTS.push({id:'vocab',n:['Word Cards','வார்த்தை அட்டைகள்','शब्द कार्ड','Kad Perkataan'],c:'#0c8599',tint:'#e3fafc',icon:'<svg viewBox="0 0 100 100"><rect x="14" y="20" width="50" height="64" rx="10" fill="#fff" transform="rotate(-8 39 52)"/><rect x="36" y="16" width="50" height="64" rx="10" fill="#fff"/><circle cx="61" cy="40" r="12" fill="#ffd43b"/><path d="M50 66h22" stroke="#0c8599" stroke-width="6" stroke-linecap="round"/><path d="M53 31l-4-8 9 4M69 31l4-8-9 4" fill="#ffd43b"/></svg>'});
+FN.vocab=vocab;
+['34','45','56'].forEach(k=>{const a=AGE_TILES[k];const i=a.indexOf('abc');a.splice(i<0?2:i+1,0,'vocab')});
+
 /* progress for the grown-up */
 const REP=[['count','L_count'],['shapes','L_shapes'],['abc','L_abc'],['match','L_match'],['feel','L_feel'],['calm','L_calm'],['pattern','L_pattern'],['add','L_add'],['sounds','L_sound'],['story','L_story'],['words','L_words'],['ten','L_ten'],['clock','L_clock'],['code','L_code'],['times','L_times'],['muldiv','L_md8'],['muldiv','L_md9'],['bignum','L_bn8'],['bignum','L_bn9'],['frac','L_frac'],['sci','L_sci'],['sudoku','L_sudo'],['detect','detect'],['story3d','s3d'],...LANGS.flatMap(([k,nn])=>[['Language Corner: '+nn+' words','lc_'+k],['Language Corner: '+nn+' letters','lcw_'+k]]),['Wiggle Worm','worm'],["Pip's Seed Maze",'maze'],['Bubble Pop','bubbles'],['Fruit Catch','catch']];
+
+/* ---- v0.21 Block Garden (Selva's request): an original falling-blocks puzzle. Fill a row and flowers grow. Easy has small pieces, a slow fall and no losing ---- */
+Object.assign(W,{
+ blkName:['Block Garden','கட்டத் தோட்டம்','ब्लॉक बगीचा','Taman Blok'],
+ blkGo:['Fill a whole row! Tap to turn a block.','ஒரு வரிசை முழுவதையும் நிரப்பு! கட்டத்தைத் திருப்பத் தொடு.','पूरी एक पंक्ति भरो! ब्लॉक घुमाने के लिए छुओ।','Penuhkan satu baris! Sentuh untuk pusing blok.'],
+ blkFull:['It is full! Play again?','நிறைந்துவிட்டது! மீண்டும் விளையாடலாமா?','भर गया! फिर से खेलें?','Sudah penuh! Main lagi?'],
+ blkRow:['A row of flowers!','ஒரு வரிசைப் பூக்கள்!','फूलों की एक पंक्ति!','Sebaris bunga!'],
+ blkSpace:["The garden is full! Let's make some space.",'தோட்டம் நிறைந்துவிட்டது! கொஞ்சம் இடம் செய்வோம்.','बगीचा भर गया! चलो थोड़ी जगह बनाएँ।','Taman sudah penuh! Jom buat sedikit ruang.']
+});
+Object.assign(ZH,{'Block Garden':'积木花园','Fill a whole row! Tap to turn a block.':'填满一整行！点一点可以转动积木。','It is full! Play again?':'满了！再玩一次吗？','A row of flowers!':'一排花儿！',"The garden is full! Let's make some space.":'花园满了！我们腾出一点地方吧。'});
+const BLK_P={
+ d2:[[1,1]],i3:[[1,1,1]],l3:[[1,0],[1,1]],
+ O:[[1,1],[1,1]],T:[[1,1,1],[0,1,0]],I:[[1,1,1,1]],L:[[1,0],[1,0],[1,1]],J:[[0,1],[0,1],[1,1]],S:[[0,1,1],[1,1,0]],Z:[[1,1,0],[0,1,1]]};
+const BLK_C={d2:'#ff8787',i3:'#4dabf7',l3:'#ffd43b',O:'#ffd43b',T:'#da77f2',I:'#4dabf7',L:'#ffa94d',J:'#748ffc',S:'#69db7c',Z:'#ff8787'};
+const BLK_SET=[['d2','i3','l3'],['d2','i3','l3','O','T'],['O','T','I','L','J','S','Z'],['O','T','I','L','J','S','Z']];
+const blkRot=m=>m[0].map((_,x)=>m.map(r=>r[x]).reverse());
+function blocks(l=1){
+ runCleanups();clearT();const b=bandI(l),k=l-BANDS[b][1];
+ const [C,Rw]=[[6,10],[8,12],[10,16],[10,18]][b];
+ const {cv,g,cell,gw}=gameShell(C,Rw);
+ const goal=[2,4,6,8][b]+Math.floor(k/3),fallMs=Math.max(180,[950,720,560,420][b]-k*12);
+ let lives=Infinity,rows=0,over=false,acc=0,cur=null,flash=null,parts=[],bag7=[];
+ const grid=Array.from({length:Rw},()=>Array(C).fill(null));
+ const nextType=()=>{if(!bag7.length)bag7=shuffle(BLK_SET[b]);return bag7.pop()};
+ const fits=(m,x,y)=>m.every((r,j)=>r.every((v,i)=>!v||(x+i>=0&&x+i<C&&y+j<Rw&&(y+j<0||!grid[y+j][x+i]))));
+ const hud=()=>setBubble(lvlTag(l)+' · 🌷 '+rows+'/'+goal+hearts(lives));
+ const spawn=()=>{const t=nextType(),m=BLK_P[t];cur={t,m,x:Math.floor((C-m[0].length)/2),y:0};
+  if(!fits(cur.m,cur.x,cur.y)){fullBoard();}};
+ const fullBoard=()=>{over=true;stop();cur=null;draw();tone([[500,.12,0],[400,.12,.12],[300,.25,.24]]);
+  const box=document.createElement('div');box.className='gover popin';box.innerHTML=`<div class="goverb"><div class="goverp">${pip('surprised')}</div><h3>${w('blkFull')}</h3><div class="sbtns"><button class="cta">${w('again')}</button><button class="cta alt">${w('home')}</button></div></div>`;
+  document.body.appendChild(box);cleanups.push(()=>box.remove());say(w('blkFull'));
+  box.onclick=e=>{const b2=e.target.closest('.cta');if(!b2)return;pop();box.remove();if(b2.classList.contains('alt'))goHome();else blocks(l)}};
+ const lock=()=>{cur.m.forEach((r,j)=>r.forEach((v,i)=>{if(v&&cur.y+j>=0)grid[cur.y+j][cur.x+i]=cur.t}));pop();
+  const full=[];for(let y=0;y<Rw;y++)if(grid[y].every(Boolean))full.push(y);
+  cur=null;
+  if(full.length){flash={rows:full,t:.35};tone([[660,.08,0],[880,.08,.08],[1100,.14,.16]]);
+   full.forEach(y=>{for(let x=0;x<C;x++)parts.push({x:x*cell+cell/2,y:y*cell+cell/2,vy:-(40+Math.random()*60),l:1.2,e:['🌷','🌼','🌸','🌻'][Math.floor(Math.random()*4)]})});
+   later(()=>{if(over)return;full.forEach(y=>{grid.splice(y,1);grid.unshift(Array(C).fill(null))});rows+=full.length;hud();flash=null;
+    if(rows>=goal){over=true;stop();draw();winLevel('blocks',l,blocks);return}
+    spawn()},350)}
+  else spawn()};
+ const move=(dx,dy)=>{if(!cur||over)return false;if(fits(cur.m,cur.x+dx,cur.y+dy)){cur.x+=dx;cur.y+=dy;return true}return false};
+ const rotate=()=>{if(!cur||over)return;const m=blkRot(cur.m);for(const o of [0,-1,1,-2,2])if(fits(m,cur.x+o,cur.y)){cur.m=m;cur.x+=o;tone([[700,.04,0]]);return}};
+ const drop=()=>{if(!cur||over)return;while(move(0,1)){}acc=0;lock()};
+ gw.appendChild(controls(cv,d=>{if(d==='l')move(-1,0);else if(d==='r')move(1,0);else if(d==='u')rotate();else if(d==='d')drop();draw()}));
+ {const u=gw.querySelector('.pad [data-d="u"]');if(u){u.textContent='↻';u.setAttribute('aria-label','Turn')}const dn=gw.querySelector('.pad [data-d="d"]');if(dn)dn.setAttribute('aria-label','Drop')}
+ /* a short tap on the garden turns the block */
+ let tx0=0,ty0=0;cv.addEventListener('pointerdown',e=>{tx0=e.clientX;ty0=e.clientY});cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-tx0,e.clientY-ty0)<20){rotate();draw()}});
+ const tile=(x,y,t,a=1)=>{const c=BLK_C[t]||'#adb5bd';g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(x+2,y+2,cell-4,cell-4,cell*.22):g.rect(x+2,y+2,cell-4,cell-4);g.fill();
+  g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(x+cell*.34,y+cell*.3,cell*.14,cell*.09,-.5,0,7);g.fill();
+  g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x+cell*.2,y+cell-cell*.16,cell*.6,cell*.06);g.globalAlpha=1};
+ const draw=()=>{g.fillStyle='#fff8e8';g.fillRect(0,0,C*cell,Rw*cell);
+  g.strokeStyle='rgba(42,33,64,.06)';g.lineWidth=1;for(let x=1;x<C;x++){g.beginPath();g.moveTo(x*cell,0);g.lineTo(x*cell,Rw*cell);g.stroke()}for(let y=1;y<Rw;y++){g.beginPath();g.moveTo(0,y*cell);g.lineTo(C*cell,y*cell);g.stroke()}
+  for(let y=0;y<Rw;y++)for(let x=0;x<C;x++)if(grid[y][x]){if(flash&&flash.rows.includes(y)){g.fillStyle='#fff';g.fillRect(x*cell,y*cell,cell,cell)}else tile(x*cell,y*cell,grid[y][x])}
+  if(cur){let gy=cur.y;while(fits(cur.m,cur.x,gy+1))gy++;
+   if(gy>cur.y)cur.m.forEach((r,j)=>r.forEach((v,i)=>{if(v){g.strokeStyle=BLK_C[cur.t];g.lineWidth=2;g.setLineDash([5,4]);g.strokeRect((cur.x+i)*cell+4,(gy+j)*cell+4,cell-8,cell-8);g.setLineDash([])}}));
+   cur.m.forEach((r,j)=>r.forEach((v,i)=>{if(v&&cur.y+j>=0)tile((cur.x+i)*cell,(cur.y+j)*cell,cur.t)}))}
+  g.font=Math.floor(cell*.8)+'px system-ui';g.textAlign='center';g.textBaseline='middle';parts.forEach(p=>{g.globalAlpha=Math.max(0,Math.min(1,p.l));g.fillText(p.e,p.x,p.y);g.globalAlpha=1})};
+ const stop=rafLoop(dt=>{if(over)return;parts.forEach(p=>{p.y+=p.vy*dt;p.l-=dt});parts=parts.filter(p=>p.l>0);
+  if(cur&&!flash){acc+=dt*1000;if(acc>=fallMs){acc=0;if(!move(0,1))lock()}}draw()});
+ spawn();hud();draw();say(lvlTag(l)+'. '+w('blkGo'),false);
+}
+REP.push(['Block Garden','blocks']);
+
 let repId=KIDS.cur,armK='';
 const minTxt=s=>s<=0?'0 min':s<60?'under 1 min':Math.round(s/60)+' min';
 const renderKids=()=>{if(!KIDS.ids.includes(repId))repId=KIDS.cur;$('#setfor').textContent=KIDS.ids.length>1?' for '+kidName(KIDS.cur):'';$('#pname').value=S.name||'';
@@ -3813,7 +4191,7 @@ const tour=()=>{if(tourOff)tourOff();KIDS.tour=1;saveKids();const steps=tourStep
 $('#help').onclick=()=>{pop();tour()};
 $('#howt').onclick=()=>{$('#parent').classList.remove('on');goHome();tour()};
 const HOWB=[['Picture tiles','Start an activity.'],['House (top left, in an activity)','Go back to the home screen. Your child keeps their place.'],['Pip','In an activity: hear the question again. On the home screen: Pip dances and chats.'],['Level button (coloured, top)','Pick a level. Dots fill up with each right answer. Levels with a lock open one by one.'],['Pink microphone','Talk to Pip. Records 3 seconds, plays it back in a funny voice, saves nothing.'],['Speaker','Change the sound: full, medium, low or off.'],['Child\'s name (top left)','Change child or add a child (up to 6).'],['?','Show the quick tour again.'],['⚙️ Parents (top right)','Tap it, then press and hold the button until it fills. Settings, progress, help and feedback are in here.']];
-const HOWA={picnic:'Pretend play, sharing, one plate for each friend, giving a friend 1 to 4 grapes, and a birthday picnic with candles to count.',npath:'A straight number board game: counting on, number order and size (1-10, or 1-20 from age 5), seeing small amounts on dot dice, and taking turns with Bear or a grown-up. Everyone reaches the end.',colour:'Colours and finger control.',shapes:'Naming and matching shapes.',count:'Counting to 10 and which plate has more.',abc:'Letters and the words that go with them. In Chinese: first characters.',match:'Memory and concentration.',feel:'Naming feelings in everyday moments.',big:'Comparing sizes.',games:'Fun, quick reactions and planning a path.',pattern:'Spotting what comes next.',onemore:'Adding one more.',letterpic:'Matching a letter to a picture.',add:'Adding with pictures, to 10 or 20.',sounds:'Hearing the first sound in a word.',story:'Listening, story order and early reading.',words:'Building words from letters.',ten:'Numbers to 20 as ten and some more.',clock:"Telling the time: o'clock and half past.",calm:'Slow breathing and choosing what helps.',adv:'Solving small puzzles inside a story.',times:'Times tables 2, 3, 4, 5 and 10 with pictures.',studio:'Free drawing and making music.',code:'First coding: putting steps in order.',muldiv:'Times tables, division, sharing and remainders.',bignum:'Place value, comparing, rounding, adding and taking away.',frac:'Fractions, equal fractions and decimals.',sudoku:'Logic: each number once in every row, column and box.',sci:'Animals, materials, body, energy and food facts.',detect:'Reading a short story and finding clues.',langc:'First words in another language: hear, find and read them. Writing letters with a finger.',story3d:'Listening, helping a friend and counting inside a 3D story. Drag to look around.'};
+const HOWA={vocab:'First words in four word boxes: animals, vehicles, actions to copy with Pip, and body parts to point to, with a find game.',picnic:'Pretend play, sharing, one plate for each friend, giving a friend 1 to 4 grapes, and a birthday picnic with candles to count.',npath:'A straight number board game: counting on, number order and size (1-10, or 1-20 from age 5), seeing small amounts on dot dice, and taking turns with Bear or a grown-up. Everyone reaches the end.',colour:'Colours and finger control.',shapes:'Naming and matching shapes.',count:'Counting to 10 and which plate has more.',abc:'Letters and the words that go with them. In Chinese: first characters.',match:'Memory and concentration.',feel:'Naming feelings in everyday moments.',big:'Comparing sizes.',games:'Fun, quick reactions, planning a path, and fitting shapes together in Block Garden.',pattern:'Spotting what comes next.',onemore:'Adding one more.',letterpic:'Matching a letter to a picture.',add:'Adding with pictures, to 10 or 20.',sounds:'Hearing the first sound in a word.',story:'Listening, story order and early reading.',words:'Building words from letters.',ten:'Numbers to 20 as ten and some more.',clock:"Telling the time: o'clock and half past.",calm:'Slow breathing and choosing what helps.',adv:'Solving small puzzles inside a story.',times:'Times tables 2, 3, 4, 5 and 10 with pictures.',studio:'Free drawing and making music.',code:'First coding: putting steps in order.',muldiv:'Times tables, division, sharing and remainders.',bignum:'Place value, comparing, rounding, adding and taking away.',frac:'Fractions, equal fractions and decimals.',sudoku:'Logic: each number once in every row, column and box.',sci:'Animals, materials, body, energy and food facts.',detect:'Reading a short story and finding clues.',langc:'First words in another language: hear, find and read them. Writing letters with a finger.',story3d:'Listening, helping a friend and counting inside a 3D story. Drag to look around.'};
 const AGE_LO={'34':3,'45':4,'56':5,'67':6,'78':7,'89':8,'910':9};
 const renderHow=()=>{$('#howb').innerHTML=HOWB.map(([a,b])=>`<div class="howr"><b>${a}</b><span>${b}</span></div>`).join('');
  $('#howa').innerHTML=ACTS.map(a=>{const g=AGES.filter(k=>AGE_TILES[k].includes(a.id)).map(k=>AGE_LO[k]);if(!g.length||!HOWA[a.id])return'';const rs=[];g.forEach(x=>{const l=rs[rs.length-1];if(l&&l[1]===x)l[1]=x+1;else rs.push([x,x+1])});return`<div class="howr act"><i style="background:${a.c}">${a.icon}</i><span><b>${a.n[0]}</b> <small>ages ${rs.map(x=>x.join('–')).join(', ')}</small><br>${HOWA[a.id]}</span></div>`}).join('')};
@@ -3894,7 +4272,7 @@ $('#rewelcome').onclick=()=>{$('#parent').classList.remove('on');clearT();runCle
 $('#pnameSave').onclick=()=>{S.name=$('#pname').value.trim().slice(0,24);save();renderHome();renderKids();setBubble(nm()?w('hiName',{n:nm()}):w('hello'));$('#pnameSave').textContent='Saved'};
 
 /* ---------- feedback: opens the grown-up's own email app; the app itself sends nothing ---------- */
-{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.20 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
+{let kind='Idea';const body=()=>$('#fbt').value.trim()+`\n\n---\n${kind} · app version 0.21 · ${(OPTS.find(o=>o.k==='age').o.find(x=>x[0]===S.age)||['',''])[1]} · ${LANGS[LI()][1]}`;
  $('#fbk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;kind=b.dataset.f;$('#fbk').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))};
  const need=()=>{if($('#fbt').value.trim())return false;$('#fbn').textContent='Please write a message first.';$('#fbt').focus();return true};
  $('#fbs').onclick=()=>{if(need())return;location.href='mailto:hello@cheerywhale.com?subject='+encodeURIComponent("Pip's Playground: "+kind)+'&body='+encodeURIComponent(body());$('#fbn').textContent='If no email app opened, tap Copy message and send it to hello@cheerywhale.com.'};
